@@ -197,7 +197,7 @@ const AllResellItem = () => {
   return (
     <div>
       {/* Hero Header */}
-      <header className="marketplace-hero-section">
+      <header className="hero">
         <div className="container">
           <h1>Resell MarketPlace</h1>
           <p className="mnit-subtitle">

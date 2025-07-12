@@ -166,7 +166,28 @@ const AddUserProductForm = () => {
           />
         </div>
 
-        <div className="mb-3">
+        {isBook &&(
+          <div className="mb-3">
+          <label className="form-label">Category</label>
+          <select
+            className={`form-select ${validated && !formData.category ? "is-invalid" : ""}`}
+            name="category"
+            value={formData.category}
+            onChange={handleChange}
+            required
+          >
+            <option value="">Select Category</option>
+            <option value="Academics">Academics</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Non-Fiction">Non-Fiction</option>
+            <option value="Others">Others</option>
+          </select>
+          <div className="invalid-feedback">Please select category</div>
+        </div>
+        )}
+
+        {!isBook &&(
+          <div className="mb-3">
           <label className="form-label">Category</label>
           <select
             className={`form-select ${validated && !formData.category ? "is-invalid" : ""}`}
@@ -179,24 +200,13 @@ const AddUserProductForm = () => {
             <option value="Electronics">Electronics</option>
             <option value="Stationery">Stationery</option>
             <option value="Sports">Sports</option>
+            <option value="Clothings">Clothings</option>
+            <option value="Cosmetics">Cosmetics</option>
             <option value="Others">Others</option>
           </select>
           <div className="invalid-feedback">Please select category</div>
         </div>
-
-        <div className="mb-3">
-          <label className="form-label">{isBook ? "Rental Price (₹)" : "Price (₹)"}</label>
-          <input
-            type="number"
-            className={`form-control ${validated && !formData.price ? "is-invalid" : ""}`}
-            name="price"
-            min="0"
-            value={formData.price}
-            onChange={handleChange}
-            required
-          />
-          <div className="invalid-feedback">Please enter price</div>
-        </div>
+        )}
 
         {isBook && (
           <div className="mb-3">
@@ -218,6 +228,20 @@ const AddUserProductForm = () => {
             <div className="invalid-feedback">Please select rental period</div>
           </div>
         )}
+
+        <div className="mb-3">
+          <label className="form-label">{isBook ? "Rental Price (₹)" : "Price (₹)"}</label>
+          <input
+            type="number"
+            className={`form-control ${validated && !formData.price ? "is-invalid" : ""}`}
+            name="price"
+            min="0"
+            value={formData.price}
+            onChange={handleChange}
+            required
+          />
+          <div className="invalid-feedback">Please enter price</div>
+        </div>
 
         {!isBook && (
           <div className="mb-3">

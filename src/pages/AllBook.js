@@ -204,7 +204,7 @@ const AllBook = () => {
   return (
     <div>
       {/* Hero Header */}
-      <header className="marketplace-hero-section">
+      <header className="hero">
         <div className="container">
           <h1>Book MarketPlace</h1>
           <p className="mnit-subtitle">

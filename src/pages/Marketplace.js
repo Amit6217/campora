@@ -132,7 +132,7 @@ const MarketPlace = () => {
       <div className="navbar-spacer"></div>
 
       {/* Hero Header */}
-      <header className="marketplace-hero-section">
+      <header className="hero">
         <div className="container">
           <h1>Welcome to MNIT Marketplace!</h1>
           <p className="mnit-subtitle">Your one-stop marketplace for all campus needs</p>
@@ -230,40 +230,40 @@ const MarketPlace = () => {
         )}
       </main>
 
-      <section class="bg-light py-5">
-        <div class="container">
-          <h2 class="text-center mb-5">How It Works</h2>
-          <div class="row g-4">
-            <div class="col-md-4">
-              <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body text-center p-4">
-                  <div class="display-4 text-primary mb-3">
-                    <i class="fas fa-search"></i>
+      <section className="bg-light py-5">
+        <div className="container">
+          <h2 className="text-center mb-5">How It Works</h2>
+          <div className="row g-4">
+            <div className="col-md-4">
+              <div className="card h-100 border-0 shadow-sm">
+                <div className="card-body text-center p-4">
+                  <div className="display-4 text-primary mb-3">
+                    <i className="fas fa-search"></i>
                   </div>
-                  <h3 class="h5 mb-3">Browse Items</h3>
-                  <p class="text-muted mb-0">Find what you need from thousands of listings</p>
+                  <h3 className="h5 mb-3">Browse Items</h3>
+                  <p className="text-muted mb-0">Find what you need from thousands of listings</p>
                 </div>
               </div>
             </div>
-            <div class="col-md-4">
-              <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body text-center p-4">
-                  <div class="display-4 text-success mb-3">
-                    <i class="fab fa-whatsapp"></i>
+            <div className="col-md-4">
+              <div className="card h-100 border-0 shadow-sm">
+                <div className="card-body text-center p-4">
+                  <div className="display-4 text-success mb-3">
+                    <i className="fab fa-whatsapp"></i>
                   </div>
-                  <h3 class="h5 mb-3">Contact Seller</h3>
-                  <p class="text-muted mb-0">Chat directly with sellers via WhatsApp</p>
+                  <h3 className="h5 mb-3">Contact Seller</h3>
+                  <p className="text-muted mb-0">Chat directly with sellers via WhatsApp</p>
                 </div>
               </div>
             </div>
-            <div class="col-md-4">
-              <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body text-center p-4">
-                  <div class="display-4 text-info mb-3">
-                    <i class="fas fa-handshake"></i>
+            <div className="col-md-4">
+              <div className="card h-100 border-0 shadow-sm">
+                <div className="card-body text-center p-4">
+                  <div className="display-4 text-info mb-3">
+                    <i className="fas fa-handshake"></i>
                   </div>
-                  <h3 class="h5 mb-3">Meet & Buy</h3>
-                  <p class="text-muted mb-0">Meet on campus and complete the transaction</p>
+                  <h3 className="h5 mb-3">Meet & Buy</h3>
+                  <p className="text-muted mb-0">Meet on campus and complete the transaction</p>
                 </div>
               </div>
             </div>
