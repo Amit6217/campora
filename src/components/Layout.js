@@ -102,7 +102,7 @@ const Layout = ({
                 <li className="nav-item dropdown">
                   <a
                     className="nav-link dropdown-toggle"
-                    href="#"
+                    href="/#"
                     id="userDropdown"
                     role="button"
                     data-bs-toggle="dropdown"

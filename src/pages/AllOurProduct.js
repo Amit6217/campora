@@ -74,10 +74,10 @@ const AllOurProduct = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [successMessage, setSuccessMessage] = useState("");
-  const [deletingId, setDeletingId] = useState(null);
-  const [selectedProductId, setSelectedProductId] = useState(null);
-  const [showInactive, setShowInactive] = useState(false); // admin toggle
+  const [successMessage, ] = useState("");
+  const [, ] = useState(null);
+  const [, setSelectedProductId] = useState(null);
+  const [showInactive, ] = useState(false); // admin toggle
 
   const navigate = useNavigate();
 

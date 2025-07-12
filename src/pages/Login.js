@@ -14,7 +14,7 @@ const Login = () => {
   const [errors, setErrors] = useState([]);
   const [success, setSuccess] = useState("");
   const [isValidated, setIsValidated] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
   // Redirect if already logged in

@@ -10,7 +10,7 @@ const ProductCard = ({
   currentUser = null,
   onToggleActive,
 }) => {
-  const [isActive, setIsActive] = useState(product.isActive);
+  const [, ] = useState(product.isActive);
   return (
     <div className="product-card">
       <div className="product-image">
