@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Helmet } from "react-helmet";
 import { useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 
@@ -142,6 +143,9 @@ const MarketPlace = () => {
 
   return (
     <div className="marketplace-page">
+      <Helmet>
+        <title>marketplace-campora</title>
+      </Helmet>
       <div className="navbar-spacer"></div>
 
       {/* Hero Header */}

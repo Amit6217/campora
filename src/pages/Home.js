@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Chatbot from '../components/Chatbot';
+import { Helmet } from 'react-helmet';
 
 const Home = () => {
   useEffect(() => {
@@ -109,7 +110,10 @@ const Home = () => {
 
   return (
     <>
-      {/* Add padding to prevent content from being hidden under fixed navbar */}
+      <Helmet>
+        <title>Campora-one stop solution for MNIT Students</title>
+      </Helmet>      
+      
       <div className="navbar-spacer"></div>
 
       {/* Hero Section */}

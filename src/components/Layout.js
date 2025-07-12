@@ -3,7 +3,7 @@ import { Link, Outlet } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 
 const Layout = ({
-  title = "MNIT Student Hub",
+  title = "Campora-one stop solution for MNIT Students",
   currentUser = null,
   flashMessages = {},
 }) => {

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+// import { Helmet } from "react-helmet";
 
 const Clubs = () => {
   const culturalSliderRef = useRef(null);
@@ -214,6 +215,9 @@ const Clubs = () => {
 
   return (
     <div className="clubs-page">
+      {/* <Helmet>
+        <title>Clubs & sports-campora</title>
+      </Helmet> */}
       <div className="navbar-spacer"></div>
 
       {/* Hero Section */}

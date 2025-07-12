@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
+import { Helmet } from "react-helmet";
 
 const Login = () => {
   const { login, user } = useAuth();
@@ -17,15 +18,15 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   // Redirect if already logged in
- useEffect(() => {
-  if (user) {
-    if (user.role === "admin") {
-      navigate("/admin/marketplace");
-    } else {
-      navigate("/");
+  useEffect(() => {
+    if (user) {
+      if (user.role === "admin") {
+        navigate("/admin/marketplace");
+      } else {
+        navigate("/");
+      }
     }
-  }
-}, [user, navigate]);
+  }, [user, navigate]);
 
   const handleChange = (e) => {
     setFormData({
@@ -103,7 +104,9 @@ const Login = () => {
 
   return (
     <div className="login-page">
-      {/* Modern Login Page */}
+      <Helmet>
+        <title>Login-campora</title>
+      </Helmet>
       <section
         className="auth-hero py-5"
         style={{
@@ -210,9 +213,8 @@ const Login = () => {
 
                   <form
                     onSubmit={handleSubmit}
-                    className={`needs-validation ${
-                      isValidated ? "was-validated" : ""
-                    }`}
+                    className={`needs-validation ${isValidated ? "was-validated" : ""
+                      }`}
                     noValidate
                   >
                     <div className="mb-3">

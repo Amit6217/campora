@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { Helmet } from "react-helmet";
 
 const Freelancer = () => {
   const [isAdmin] = useState(false);
@@ -204,6 +205,9 @@ const Freelancer = () => {
   ];
   return (
     <div className="freelancer-page">
+      <Helmet>
+        <title>freelancer & sports-campora</title>
+      </Helmet>
       <div className="navbar-spacer"></div>
 
       {/* Header Section */}
@@ -343,9 +347,8 @@ const Freelancer = () => {
               {/* Category */}
               <div className="mb-2">
                 <select
-                  className={`form-select ${
-                    validated && !formData.category ? "is-invalid" : ""
-                  }`}
+                  className={`form-select ${validated && !formData.category ? "is-invalid" : ""
+                    }`}
                   name="category"
                   value={formData.category}
                   onChange={handleChange}
@@ -366,9 +369,8 @@ const Freelancer = () => {
               <input
                 type="text"
                 name="name"
-                className={`form-control mb-2 ${
-                  validated && !formData.name ? "is-invalid" : ""
-                }`}
+                className={`form-control mb-2 ${validated && !formData.name ? "is-invalid" : ""
+                  }`}
                 placeholder="Full Name"
                 value={formData.name}
                 onChange={handleChange}
@@ -379,9 +381,8 @@ const Freelancer = () => {
               <input
                 type="email"
                 name="email"
-                className={`form-control mb-2 ${
-                  validated && !formData.email ? "is-invalid" : ""
-                }`}
+                className={`form-control mb-2 ${validated && !formData.email ? "is-invalid" : ""
+                  }`}
                 placeholder="Email ID"
                 value={formData.email}
                 onChange={handleChange}
@@ -413,12 +414,11 @@ const Freelancer = () => {
               <input
                 type="tel"
                 name="phone"
-                className={`form-control mb-2 ${
-                  validated &&
-                  (!formData.phone || !/^\d{10}$/.test(formData.phone))
+                className={`form-control mb-2 ${validated &&
+                    (!formData.phone || !/^\d{10}$/.test(formData.phone))
                     ? "is-invalid"
                     : ""
-                }`}
+                  }`}
                 placeholder="Phone Number"
                 value={formData.phone}
                 onChange={handleChange}

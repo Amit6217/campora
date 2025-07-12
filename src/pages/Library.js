@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import departments from "./libraryDepartments"; // or './data/libraryDepartments' if you move the file
+import { Helmet } from "react-helmet";
 
 const Library = () => {
   const [selectedDepartment, setSelectedDepartment] = useState("ic");
@@ -38,6 +39,9 @@ const Library = () => {
 
   return (
     <div className="library-page">
+      <Helmet>
+        <title>Library-campora</title>
+      </Helmet>
       <div className="navbar-spacer"></div>
 
       {/* Hero Header */}
@@ -64,9 +68,8 @@ const Library = () => {
             {Object.entries(departments).map(([deptId, dept]) => (
               <button
                 key={deptId}
-                className={`dept-btn ${
-                  selectedDepartment === deptId ? "active" : ""
-                }`}
+                className={`dept-btn ${selectedDepartment === deptId ? "active" : ""
+                  }`}
                 onClick={() => handleDepartmentChange(deptId)}
               >
                 <i className={`fas ${dept.icon}`}></i>
@@ -86,9 +89,8 @@ const Library = () => {
                 ).map((sem) => (
                   <button
                     key={sem}
-                    className={`sem-tab ${
-                      selectedSemester === sem ? "active" : ""
-                    }`}
+                    className={`sem-tab ${selectedSemester === sem ? "active" : ""
+                      }`}
                     onClick={() => handleSemesterChange(sem)}
                   >
                     Sem {sem}

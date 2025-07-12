@@ -1,5 +1,5 @@
 import React from "react";
-import { Helmet } from "react-helmet";
+// import { Helmet } from "react-helmet";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faHome,
@@ -33,21 +33,9 @@ const MNITFreshersGuide = () => {
 
   return (
     <div className="mnit-freshers-guide">
-      <Helmet>
-        <title>MNIT Jaipur Freshers Guide</title>
-        <link
-          rel="stylesheet"
-          href="https://unpkg.com/aos@2.3.1/dist/aos.css"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
-        />
-        <link
-          href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
-          rel="stylesheet"
-        />
-      </Helmet>
+      {/* <Helmet>
+        <title>campora Freshers Guide</title>
+      </Helmet> */}
 
       {/* Hero Section */}
       <section className="hero-section py-5">
