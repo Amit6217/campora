@@ -1,0 +1,334 @@
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+
+const MarketPlace = () => {
+  const [currentUser, setCurrentUser] = useState(null); // You can set from auth later
+  const [isAdmin, setIsAdmin] = useState(false); // You can update this from auth later
+
+  const [ourProducts, setOurProducts] = useState([]);
+  const [books, setBooks] = useState([]);
+  const [resellProducts, setResellProducts] = useState([]);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const navigate = useNavigate();
+
+  const handleAddBook = () => {
+    navigate("/marketplace/add?type=book");
+  };
+
+  const handleAddResellItem = () => {
+    navigate("/marketplace/add?type=resell");
+  };
+
+  const fetchAllProducts = async () => {
+    setLoading(true);
+    setError("");
+
+    try {
+      const [ourRes, bookRes, resellRes] = await Promise.all([
+        axios.get(
+          `${process.env.REACT_APP_BACKEND_URL}/marketplace/our-products`,
+          {
+            withCredentials: true,
+          }
+        ),
+        axios.get(
+          `${process.env.REACT_APP_BACKEND_URL}/marketplace/book-rentals`,
+          {
+            withCredentials: true,
+          }
+        ),
+        axios.get(`${process.env.REACT_APP_BACKEND_URL}/marketplace/resell`, {
+          withCredentials: true,
+        }),
+      ]);
+
+      setOurProducts(
+        Array.isArray(ourRes.data) ? ourRes.data : ourRes.data.ourProducts || []
+      );
+      setBooks(
+        Array.isArray(bookRes.data.products) ? bookRes.data.products : []
+      );
+
+      setResellProducts(
+        Array.isArray(resellRes.data.resellProducts)
+          ? resellRes.data.resellProducts
+          : []
+      );
+
+      setCurrentUser(resellRes.data.currentUser || null); // Optional
+      setIsAdmin(resellRes.data.isAdmin || false); // Optional
+    } catch (err) {
+      console.error("Error fetching data:", err);
+      setError("Failed to fetch marketplace data.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAllProducts();
+  }, []);
+
+  const ProductCard = ({ product, isRental = true, onDelete }) => (
+    <div className="product-card">
+      <div className="product-image">
+        <img src={product.imageUrl} alt={product.name} />
+        <span className="category-badge">{product.category}</span>
+      </div>
+      <div className="product-info">
+        <h3 className="product-title">{product.name}</h3>
+        <p className="description">{product.description}</p>
+        <div className="price">
+          ₹{product.price}
+          {isRental && product.rentalPeriod
+            ? ` (/${product.rentalPeriod})`
+            : ""}
+        </div>
+        <a
+          href={`https://wa.me/${product.phone}`}
+          className="btn btn-outline-success contact-seller"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i className="fab fa-whatsapp me-2"></i>Contact Seller
+        </a>
+        {isAdmin ||
+          (currentUser &&
+            product.owner &&
+            product.owner._id === currentUser._id)}
+      </div>
+    </div>
+  );
+
+  const faqItems = [
+    {
+      id: "faq1",
+      question: "What can I do on the MNIT Marketplace?",
+      answer: "You can buy, sell, rent, or resell products and services within the MNIT community.Explore our products, book rentals, and resell sections to find what you need orlist your own items!",
+    },
+    {
+      id: "faq2",
+      question: "How do I list a product or book for rent?",
+      answer: 'Just click on the "List a Product" or "Rent a Book" button in the relevant section,fill out the form, and your listing will appear for others to see and contact you.',
+    },
+    {
+      id: "faq3",
+      question: "Is the marketplace safe and exclusive to MNIT?",
+      answer: 'Yes! Only MNIT students and staff can access and list on the marketplace. All users are verified, and transactions are encouraged to be done on campus for safety.',
+    },
+    {
+      id: "faq4",
+      question: "How do I contact a seller or buyer?",
+      answer: 'Each listing has WhatsApp and sometimes Instagram links. Click to connect directly and discuss your needs or offers!',
+    },
+  ];
+
+  return (
+    <div className="marketplace-page">
+      <div className="navbar-spacer"></div>
+
+      {/* Hero Header */}
+      <header className="marketplace-hero-section">
+        <div className="container">
+          <h1>Welcome to MNIT Marketplace!</h1>
+          <p className="mnit-subtitle">Your one-stop marketplace for all campus needs</p>
+          <p>Discover new products, rent books, and resell your items</p>
+        </div>
+      </header>
+
+      <main className="container py-5">
+        {error && <div className="alert alert-danger">{error}</div>}
+        {loading ? (
+          <p>Loading products...</p>
+        ) : (
+          <>
+            {/* Our Products */}
+            <section className="mb-5">
+              <div className="d-flex justify-content-between align-items-center mb-4">
+                <h2 className="h3 mb-0">
+                  <i className="fas fa-box text-primary me-2"></i>Our Products
+                </h2>
+                <div style={{ display: "flex", gap: "5px" }}>
+
+                  <button
+                    className="btn btn-outline-primary"
+                    onClick={() => navigate("/marketplace/our-products")}
+                  >
+                    View All <i className="fas fa-arrow-right ms-2"></i>
+                  </button>
+                </div>
+              </div>
+              <div className="marketplace-grid">
+                {ourProducts.filter((p) => p.isActive).slice(0, 3).map((product) => (
+                  <ProductCard key={product._id} product={product} />
+                ))}
+              </div>
+            </section>
+
+            {/* Book Rentals */}
+            <section className="mb-5">
+              <div className="d-flex justify-content-between align-items-center mb-4">
+                <h2 className="h3 mb-0">
+                  <i className="fas fa-book text-success me-2"></i>Book Rentals
+                </h2>
+                <div style={{ display: "flex", gap: "5px" }}>
+                  <button
+                    className="btn btn-outline-primary"
+                    onClick={handleAddBook}
+                  >
+                    Add New Book <i className="fas fa-arrow-right ms-2"></i>
+                  </button>
+                  <button
+                    className="btn btn-outline-primary"
+                    onClick={() => navigate("/marketplace/book")}
+                  >
+                    View All <i className="fas fa-arrow-right ms-2"></i>
+                  </button>
+                </div>
+              </div>
+              <div className="marketplace-grid">
+                {books.filter((p) => p.isActive).slice(0, 3).map((product) => (
+                  <ProductCard key={product._id} product={product} isRental />
+                ))}
+              </div>
+            </section>
+
+            {/* Resell Products */}
+            <section className="mb-5">
+              <div className="d-flex justify-content-between align-items-center mb-4">
+                <h2 className="h3 mb-0">
+                  <i className="fas fa-exchange-alt text-info me-2"></i>
+                  Resell Items
+                </h2>
+                <div style={{ display: "flex", gap: "5px" }}>
+                  <button
+                    className="btn btn-outline-primary"
+                    onClick={handleAddResellItem}
+                  >
+                    Add New Resell Item{" "}
+                    <i className="fas fa-arrow-right ms-2"></i>
+                  </button>
+                  <button
+                    className="btn btn-outline-primary"
+                    onClick={() => navigate("/marketplace/resell-item")}
+                  >
+                    View All <i className="fas fa-arrow-right ms-2"></i>
+                  </button>
+                </div>
+              </div>
+              <div className="marketplace-grid">
+                {resellProducts.filter((p) => p.isActive).slice(0, 3).map((product) => (
+                  <ProductCard key={product._id} product={product} />
+                ))}
+              </div>
+            </section>
+          </>
+        )}
+      </main>
+
+      <section class="bg-light py-5">
+        <div class="container">
+          <h2 class="text-center mb-5">How It Works</h2>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div class="display-4 text-primary mb-3">
+                    <i class="fas fa-search"></i>
+                  </div>
+                  <h3 class="h5 mb-3">Browse Items</h3>
+                  <p class="text-muted mb-0">Find what you need from thousands of listings</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div class="display-4 text-success mb-3">
+                    <i class="fab fa-whatsapp"></i>
+                  </div>
+                  <h3 class="h5 mb-3">Contact Seller</h3>
+                  <p class="text-muted mb-0">Chat directly with sellers via WhatsApp</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                  <div class="display-4 text-info mb-3">
+                    <i class="fas fa-handshake"></i>
+                  </div>
+                  <h3 class="h5 mb-3">Meet & Buy</h3>
+                  <p class="text-muted mb-0">Meet on campus and complete the transaction</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="container my-5">
+        <div className="row justify-content-center">
+          <div className="col-lg-8">
+            <div className="card shadow border-0 rounded-4">
+              <div className="card-body p-4">
+                <h3
+                  className="fw-bold mb-3 text-center"
+                  style={{ color: "#141E61" }}
+                >
+                  Want to know about us?{" "}
+                  <span style={{ color: "#FFC107" }}>Check it out!</span>
+                </h3>
+                <div className="accordion accordion-flush" id="faqAccordion">
+                  {faqItems.map((item) => (
+                    <div key={item.id} className="accordion-item">
+                      <h2
+                        className="accordion-header"
+                        id={`${item.id}-heading`}
+                      >
+                        <button
+                          className="accordion-button collapsed fw-semibold"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target={`#${item.id}`}
+                          aria-expanded="false"
+                          aria-controls={item.id}
+                        >
+                          {item.question}
+                        </button>
+                      </h2>
+                      <div
+                        id={item.id}
+                        className="accordion-collapse collapse"
+                        aria-labelledby={`${item.id}-heading`}
+                        data-bs-parent="#faqAccordion"
+                      >
+                        <div className="accordion-body">{item.answer}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <link rel="stylesheet" href="/css/market.css" />
+
+      <style>{`
+        .card:hover {
+          transform: translateY(-6px) scale(1.03);
+          box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+          transition: all 0.2s;
+        }
+      `}</style>
+    </div>
+  );
+};
+
+export default MarketPlace;

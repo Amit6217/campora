@@ -1,0 +1,668 @@
+/* ===== Variables ===== */
+:root {
+    --primary-color: #1a237e;
+    --secondary-color: #0d47a1;
+    --accent-color: #00bcd4; /* Bright accent */
+    --text-color: #222;
+    --light-bg: #f8fafc;
+    --white: #fff;
+    --shadow: 0 4px 12px -2px rgba(0,0,0,0.10);
+    --transition: all 0.3s cubic-bezier(.4,0,.2,1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--light-bg);
+}
+
+section{
+    padding: 100px 0;
+}
+
+.max-width{
+    max-width: 1300px;
+    padding: 0 80px;
+    margin: auto;
+}
+
+.about, .services, .skills, .teams, .contact, footer{
+    font-family: 'Poppins', sans-serif;
+}
+
+.about .about-content,
+.services .serv-content,
+.skills .skills-content,
+.contact .contact-content{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+section .title{
+    position: relative;
+    text-align: center;
+    font-size: 40px;
+    font-weight: 500;
+    margin-bottom: 60px;
+    padding-bottom: 20px;
+    font-family: 'Ubuntu', sans-serif;
+}
+
+section .title::before{
+    content: "";
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    width: 180px;
+    height: 3px;
+    background: #111;
+    transform: translateX(-50%);
+}
+
+section .title::after{
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    font-size: 20px;
+    color: crimson;
+    padding: 0 5px;
+    background: #fff;
+    transform: translateX(-50%);
+}
+
+/* ===== 1 Section ===== */
+
+.home {
+    background: url("/images/background2.jpg") no-repeat center center;
+    background-size: cover; 
+    background-attachment: fixed; 
+    height: 65vh; 
+    padding-top: var(--navbar-height); 
+    box-sizing: border-box; 
+    width: 100%;
+    color: var(--text-color);
+    font-family: 'Ubuntu', sans-serif;
+    display: flex;
+    align-items: center; 
+    border-radius: 1rem;
+}
+
+.home .max-width {
+    width: 100%;
+    max-width: 1300px; 
+    margin: 0 center; 
+    padding: 0 20px; 
+    box-sizing: border-box; 
+    display: flex;
+    justify-content: flex-start; 
+    align-items: right; 
+}
+
+.home .home-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px; 
+    text-align: left; 
+    max-width: 500px; 
+    z-index: 2;
+    position: relative; 
+}
+
+.home .home-content .text-1 {
+    font-size: clamp(1rem, 2vw + 0.3rem, 1.5rem); /* Min 1rem, Max 1.5rem, scales with VW */
+    color: var(--text-color);
+    font-weight: normal;
+}
+
+.home .home-content .text-2 {
+    font-size: clamp(2rem, 5vw + 0.5rem, 3.5rem); 
+    font-weight: 700;
+    color: black;
+    margin-left: -1px; 
+    line-height: 1.05; 
+}
+
+.home .home-content .text-3 {
+    font-size: clamp(1.2rem, 3vw + 0.3rem, 2rem); 
+    color: var(--text-color);
+    margin: 4px 0; /* Reduced margin */
+    display: flex;
+    gap: 5px; /* Reduced gap */
+}
+
+.home .home-content .text-3 span {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.home .home-content a {
+    display: inline-block; 
+    background: transparent; 
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    font-size: 1rem; 
+    padding: 10px 25px; 
+    width: fit-content; 
+    min-width: 120px; 
+    margin-top: 20px;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: var(--transition); 
+    text-decoration: none;
+    text-align: center; 
+}
+
+.home .home-content a:hover {
+    background: var(--accent-color); 
+    color: var(--white); 
+    box-shadow: 0 0 10px rgba(41, 98, 255, 0.4);
+}
+
+button {
+    background-color: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 25px;
+    transition: var(--transition);
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background-color: var(--accent-color);
+    color: var(--white);
+}
+
+/* Clubs Guide Cards */
+.clubs-section .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.clubs-section .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.clubs-section .card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1.5rem;
+}
+
+.clubs-section .card h3 {
+    font-size: 1.3rem;
+    margin: 1rem 0;
+    color: var(--primary-color);
+}
+
+.clubs-section .card p {
+    color: #555;
+    margin-bottom: 1rem;
+}
+
+.clubs-section .btn-success {
+    margin-top: auto;
+    width: 100%;
+    font-weight: 500;
+}
+
+.clubs-section i {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.scrollable-clubs-container {
+    max-height: 500px; 
+    overflow-y: auto;
+    padding-right: 15px;
+    margin-top: 1rem; 
+    border: 1px solid #e0e0e0;
+    border-radius: 8px; 
+    padding: 1rem; 
+    scrollbar-width: thin; 
+    scrollbar-color: #007bff #f1f1f1; 
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollable-clubs-container::-webkit-scrollbar {
+    width: 8px; /* Width of the vertical scrollbar */
+}
+.scrollable-clubs-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+.scrollable-clubs-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+.scrollable-clubs-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+.scrollable-clubs-container .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+.scrollable-clubs-container .col-md-6,
+.scrollable-clubs-container .col-lg-4 {
+    padding-left: calc(var(--bs-gutter-x) * .5);
+    padding-right: calc(var(--bs-gutter-x) * .5);
+}
+
+.about {
+    padding: 140px 0 100px; /* Increased top padding */
+    font-family: 'Ubuntu', sans-serif;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.max-width {
+    max-width: 1300px;
+    padding: 0 20px;
+    margin: auto;
+}
+
+/* Section Title */
+.title {
+    position: relative;
+    text-align: center;
+    font-size: 42px;
+    font-weight: 600;
+    margin-bottom: 80px; /* Increased space below title */
+    padding-bottom: 20px;
+    color: var(--white);
+}
+
+.title::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 180px;
+    height: 3px;
+    background: var(--white);
+    transform: translateX(-50%);
+}
+
+.title::after {
+    content: "why join us";
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    font-size: 20px;
+    color: var(--accent-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    padding: 5px 10px;
+    border-radius: 10px;
+    transform: translateX(-50%);
+}
+
+/* Club Cards Wrapper */
+.club-cards-wrapper {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: visible; /* Important for hover */
+    scroll-snap-type: x mandatory;
+    gap: 30px;
+    padding: 0 20px 20px;
+    position: relative;
+    z-index: 1;
+    scrollbar-width: thin;
+}
+
+/* Scrollbar styling */
+.club-cards-wrapper::-webkit-scrollbar {
+    height: 6px;
+}
+.club-cards-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    transition: background 0.3s ease;
+}
+.club-cards-wrapper::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+.club-cards-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Individual Club Card */
+.club-card {
+    flex: 0 0 auto;
+    width: 300px;
+    scroll-snap-align: start;
+    background: var(--light-bg);
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.club-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Circular Images */
+.club-card img {
+    height: 150px;
+    width: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    border: 4px solid var(--accent-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.club-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.club-card p {
+    font-size: 15px;
+    margin-bottom: 20px;
+    color: #444;
+    line-height: 1.6;
+}
+
+.club-card a {
+    background: var(--accent-color);
+    color: var(--white);
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: var(--transition);
+    text-decoration: none;
+    margin-top: auto;
+    border: none;
+}
+
+.club-card a:hover {
+    background: #1a237e;
+    box-shadow: 0 0 10px rgba(41, 98, 255, 0.5);
+}
+
+/* === Clubs & Sports Section Modernization === */
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.3rem;
+}
+.section-title i {
+    color: var(--accent-color) !important;
+}
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--accent-color);
+    border-radius: 2px;
+    margin: 0.5rem auto 0 auto;
+}
+
+.clubs-section {
+    background: var(--light-bg);
+}
+
+.card {
+    border-radius: 1.25rem !important;
+    border: none;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    background: var(--white);
+}
+.card .icon-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+    box-shadow: 0 2px 8px rgba(0,188,212,0.08);
+}
+.card .icon-circle.bg-info {
+    background: var(--accent-color) !important;
+}
+.card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 8px 24px -4px rgba(0,188,212,0.18);
+}
+.card-title {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+.card-text {
+    color: var(--text-color);
+    font-size: 1rem;
+}
+.btn-info {
+    background: var(--accent-color) !important;
+    border: none;
+    color: #fff !important;
+    font-weight: 500;
+    transition: var(--transition);
+}
+.btn-info:hover, .btn-info:focus {
+    background: #0097a7 !important;
+    color: #fff !important;
+    box-shadow: 0 2px 8px rgba(0,188,212,0.18);
+}
+
+/* About/Secretary Cards */
+.about-section .card {
+    flex-direction: row;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    gap: 1.25rem;
+    min-height: 120px;
+}
+.about-section .card img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--accent-color);
+}
+.about-section .card .fab {
+    color: var(--accent-color);
+    transition: color 0.2s;
+}
+.about-section .card .fab:hover {
+    color: var(--primary-color);
+}
+
+/* Sticky Nav */
+.clubs-nav {
+    box-shadow: var(--shadow);
+    background: var(--white) !important;
+    border-bottom: 2px solid var(--accent-color);
+}
+.clubs-nav .nav-link {
+    color: var(--primary-color) !important;
+    font-weight: 500;
+    margin: 0 0.5rem;
+    transition: color 0.2s;
+}
+.clubs-nav .nav-link:hover, .clubs-nav .nav-link.active {
+    color: var(--accent-color) !important;
+    text-decoration: underline;
+}
+
+/* Hero Section */
+.home-content {
+    background: rgba(255,255,255,0);
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 24px -4px rgba(0,188,212,0.10);
+}
+
+/* ===================== MEDIA QUERIES ===================== */
+@media (min-width: 768px) { /* Medium devices (tablets) */
+    .club-card-scroll {
+        width: 300px; /* Adjust width to show more on larger screens if desired */
+    }
+}
+@media (min-width: 992px) { /* Large devices (desktops) */
+    .club-card-scroll {
+        width: 320px; /* Approx 3 cards visible */
+    }
+}
+@media (min-width: 1200px) { /* Extra large devices (large desktops) */
+    .club-card-scroll {
+        width: 360px; /* Adjust as needed */
+    }
+}
+@media (max-width: 768px) {
+    .home{
+        height: 45vh;
+        padding: 2rem 1rem;
+    }
+    .home .max-width {
+        padding: 0 15px; 
+    }
+    .home .home-content {
+        max-width: 100%; 
+        align-items: flex-start; 
+        text-align: left;
+    }
+    .home .home-content a {
+        margin-left: 0; 
+        margin-right: auto;
+    }
+    .about {
+        padding: 100px 0;
+    }
+    .club-card {
+        width: 280px;
+        padding: 20px;
+    }
+    .club-cards-wrapper {
+        gap: 20px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    .title {
+        font-size: 36px;
+    }
+    .title::after {
+        font-size: 18px;
+    }
+    .section-title {
+        font-size: 1.5rem;
+    }
+    .about-section .card {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        padding: 1rem;
+    }
+}
+@media (max-width: 576px) {
+    .home .max-width {
+        padding: 0 10px; 
+    }
+    .club-card {
+        width: calc(100vw - 60px);
+    }
+    .club-cards-wrapper {
+        padding-left: 15px;
+        padding-right: 15px;
+        gap: 20px;
+    }
+    /* Optional: Hide scrollbar on mobile */
+    .club-cards-wrapper::-webkit-scrollbar {
+        display: none;
+    }
+    .club-cards-wrapper {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .clubs-nav .navbar-brand {
+        font-size: 1.1rem;
+    }
+    .about-section .card img {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Add/Update for clubs.ejs inline styles */
+
+.slider {
+    height: 350px;
+  scroll-behavior: smooth;
+  gap: 1.5rem;
+}
+
+.slider-arrow {
+  z-index: 2;
+}
+
+.secretary-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+/* Ensure all slider cards have the same size */
+.club-card-scroll {
+  min-width: 320px;
+  max-width: 350px;
+  width: 340px;
+  height: 370px;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+}
+
+.club-card-scroll .card-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .club-card-scroll {
+    min-width: 260px;
+    max-width: 90vw;
+    width: 90vw;
+    height: 320px;
+  }
+}
