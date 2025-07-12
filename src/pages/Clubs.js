@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from 'react';
 
 const Clubs = () => {
   const culturalSliderRef = useRef(null);
@@ -7,17 +7,12 @@ const Clubs = () => {
 
   useEffect(() => {
     // Typing animation effect
-    const words = [
-      "Cultural Clubs",
-      "Sports Team",
-      "Technical Clubs",
-      "Cultural Events",
-    ];
+    const words = ["Cultural Clubs", "Sports Team", "Technical Clubs", "Cultural Events"];
     let i = 0;
     let timer;
 
     function typingEffect() {
-      const typingElement = document.querySelector(".typing");
+      const typingElement = document.querySelector('.typing');
       if (typingElement) {
         const currentWord = words[i];
         let j = 0;
@@ -29,7 +24,7 @@ const Clubs = () => {
             setTimeout(type, 150);
           } else {
             setTimeout(() => {
-              typingElement.innerHTML = "";
+              typingElement.innerHTML = '';
               i = (i + 1) % words.length;
               setTimeout(typingEffect, 250);
             }, 2000);
@@ -50,7 +45,7 @@ const Clubs = () => {
       const scrollAmount = 300;
       sliderRef.current.scrollBy({
         left: direction * scrollAmount,
-        behavior: "smooth",
+        behavior: 'smooth'
       });
     }
   };
@@ -59,135 +54,117 @@ const Clubs = () => {
     {
       icon: "fas fa-music",
       title: "Classical Music and Dance Club",
-      description:
-        "Promotes Indian classical music and dance through performances and events. Spic Macay events are also organized by this club, inviting you to rediscover traditions.",
-      whatsapp: "https://chat.whatsapp.com/example1",
+      description: "Promotes Indian classical music and dance through performances and events. Spic Macay events are also organized by this club, inviting you to rediscover traditions.",
+      whatsapp: "https://chat.whatsapp.com/example1"
     },
     {
       icon: "fas fa-paint-brush",
       title: "Creative Arts Club",
-      description:
-        "Fosters a love for fine arts in both traditional and digital forms through sketching, exhibitions, workshops, and art competitions.",
-      whatsapp: "https://chat.whatsapp.com/example2",
+      description: "Fosters a love for fine arts in both traditional and digital forms through sketching, exhibitions, workshops, and art competitions.",
+      whatsapp: "https://chat.whatsapp.com/example2"
     },
     {
       icon: "fas fa-theater-masks",
       title: "Dance Club",
-      description:
-        "Perform and learn various dance styles (excluding Indian classical), showcasing talent at national-level events. Jazz to contemporary, explore different variations.",
-      whatsapp: "https://chat.whatsapp.com/example3",
+      description: "Perform and learn various dance styles (excluding Indian classical), showcasing talent at national-level events. Jazz to contemporary, explore different variations.",
+      whatsapp: "https://chat.whatsapp.com/example3"
     },
     {
       icon: "fas fa-comments",
       title: "Debating Club",
-      description:
-        "Sharpen your public speaking and critical thinking skills through discussions, extempore, and debates, empowering students with confidence and broad knowledge.",
-      whatsapp: "#",
+      description: "Sharpen your public speaking and critical thinking skills through discussions, extempore, and debates, empowering students with confidence and broad knowledge.",
+      whatsapp: "#"
     },
     {
       icon: "fas fa-microphone",
       title: "Drama Club",
-      description:
-        "Express yourself through theatrical performances, script writing, and stage productions. Participate in inter-college drama competitions.",
-      whatsapp: "https://chat.whatsapp.com/example5",
+      description: "Express yourself through theatrical performances, script writing, and stage productions. Participate in inter-college drama competitions.",
+      whatsapp: "https://chat.whatsapp.com/example5"
     },
     {
       icon: "fas fa-camera",
       title: "Photography Club",
-      description:
-        "Capture moments and tell stories through the lens. Learn photography techniques, participate in photo walks, and showcase your work.",
-      whatsapp: "https://chat.whatsapp.com/example6",
-    },
+      description: "Capture moments and tell stories through the lens. Learn photography techniques, participate in photo walks, and showcase your work.",
+      whatsapp: "https://chat.whatsapp.com/example6"
+    }
   ];
 
   const technicalClubs = [
     {
       icon: "fas fa-database",
       title: "Data Science Club",
-      description:
-        "Increase campus awareness of data science. Focuses on data mining, big data, data visualization, blockchain, machine learning, and AI through workshops and competitions.",
-      whatsapp: "https://chat.whatsapp.com/example7",
+      description: "Increase campus awareness of data science. Focuses on data mining, big data, data visualization, blockchain, machine learning, and AI through workshops and competitions.",
+      whatsapp: "https://chat.whatsapp.com/example7"
     },
     {
       icon: "fas fa-code",
       title: "Web Development Club",
-      description:
-        "Learn and apply web development skills through projects, workshops, and competitions. Build responsive and dynamic websites.",
-      whatsapp: "https://chat.whatsapp.com/example8",
+      description: "Learn and apply web development skills through projects, workshops, and competitions. Build responsive and dynamic websites.",
+      whatsapp: "https://chat.whatsapp.com/example8"
     },
     {
       icon: "fas fa-robot",
       title: "Robotics Club",
-      description:
-        "Design, build, and program robots for various competitions and projects. Learn about automation, AI, and engineering.",
-      whatsapp: "https://chat.whatsapp.com/example9",
+      description: "Design, build, and program robots for various competitions and projects. Learn about automation, AI, and engineering.",
+      whatsapp: "https://chat.whatsapp.com/example9"
     },
     {
       icon: "fas fa-mobile-alt",
       title: "App Development Club",
-      description:
-        "Create innovative mobile applications for Android and iOS platforms. Learn modern frameworks and publish your apps.",
-      whatsapp: "https://chat.whatsapp.com/example10",
+      description: "Create innovative mobile applications for Android and iOS platforms. Learn modern frameworks and publish your apps.",
+      whatsapp: "https://chat.whatsapp.com/example10"
     },
     {
       icon: "fas fa-shield-alt",
       title: "Cybersecurity Club",
-      description:
-        "Learn about cybersecurity, ethical hacking, and information security. Participate in capture-the-flag competitions.",
-      whatsapp: "https://chat.whatsapp.com/example11",
+      description: "Learn about cybersecurity, ethical hacking, and information security. Participate in capture-the-flag competitions.",
+      whatsapp: "https://chat.whatsapp.com/example11"
     },
     {
       icon: "fas fa-brain",
       title: "AI & ML Club",
-      description:
-        "Explore artificial intelligence and machine learning through hands-on projects, research, and industry collaboration.",
-      whatsapp: "https://chat.whatsapp.com/example12",
-    },
+      description: "Explore artificial intelligence and machine learning through hands-on projects, research, and industry collaboration.",
+      whatsapp: "https://chat.whatsapp.com/example12"
+    }
   ];
 
   const sportsClubs = [
     {
       icon: "fas fa-basketball-ball",
       title: "Basketball",
-      description:
-        "Join the MNIT Basketball Club for regular practice, tournaments, and inter-college competitions. All skill levels welcome!",
-      whatsapp: "#",
+      description: "Join the MNIT Basketball Club for regular practice, tournaments, and inter-college competitions. All skill levels welcome!",
+      whatsapp: "#"
     },
     {
       icon: "fas fa-football-ball",
       title: "Football",
-      description:
-        "Join the MNIT Football Club for regular practice, tournaments, and inter-college competitions. All skill levels welcome!",
-      whatsapp: "#",
+      description: "Join the MNIT Football Club for regular practice, tournaments, and inter-college competitions. All skill levels welcome!",
+      whatsapp: "#"
     },
     {
       icon: "fas fa-volleyball-ball",
       title: "Volleyball",
-      description:
-        "Join the MNIT Volleyball Club for regular practice, tournaments, and inter-college competitions. All skill levels welcome!",
-      whatsapp: "#",
+      description: "Join the MNIT Volleyball Club for regular practice, tournaments, and inter-college competitions. All skill levels welcome!",
+      whatsapp: "#"
     },
     {
       icon: "fa-solid fa-table-tennis-paddle-ball",
       title: "Table Tennis",
-      description:
-        "Join the MNIT Table Tennis Club for regular practice, tournaments, and inter-college competitions. All skill levels welcome!",
-      whatsapp: "#",
+      description: "Join the MNIT Table Tennis Club for regular practice, tournaments, and inter-college competitions. All skill levels welcome!",
+      whatsapp: "#"
     },
     {
       icon: "fas fa-running",
       title: "Athletics",
-      description:
-        "Track and field events, marathons, and fitness training. Represent MNIT in various athletic competitions.",
-      whatsapp: "#",
+      description: "Track and field events, marathons, and fitness training. Represent MNIT in various athletic competitions.",
+      whatsapp: "#"
     },
     {
       icon: "fas fa-swimmer",
       title: "Swimming",
-      description:
-        "Swimming training, competitions, and water sports activities. Improve your technique and participate in aquatic events.",
-      whatsapp: "#",
-    },
+      description: "Swimming training, competitions, and water sports activities. Improve your technique and participate in aquatic events.",
+      whatsapp: "#"
+    }
   ];
 
   const ClubCard = ({ club }) => (
@@ -198,26 +175,14 @@ const Clubs = () => {
         </div>
         <h5 className="card-title fw-bold">{club.title}</h5>
         <p className="card-text">{club.description}</p>
-        <a
-          href={club.whatsapp}
-          className="btn btn-info text-white w-100"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a href={club.whatsapp} className="btn btn-info text-white w-100" target="_blank" rel="noopener noreferrer">
           Join WhatsApp
         </a>
       </div>
     </div>
   );
 
-  const SliderSection = ({
-    title,
-    icon,
-    description,
-    clubs,
-    sliderRef,
-    sliderId,
-  }) => (
+  const SliderSection = ({ title, icon, description, clubs, sliderRef, sliderId }) => (
     <section className="clubs-section py-5">
       <div className="container">
         <h2 className="section-title text-center mb-4">
@@ -257,9 +222,7 @@ const Clubs = () => {
           <div className="home-content">
             <div className="text-1">Welcome to</div>
             <div className="text-2">MNIT JAIPUR</div>
-            <div className="text-3">
-              Become member of <span className="typing"></span>
-            </div>
+            <div className="text-3">Become member of <span className="typing"></span></div>
           </div>
         </div>
       </section>
@@ -278,30 +241,17 @@ const Clubs = () => {
       <section className="about-section py-5">
         <div className="container">
           <h3 className="section-title text-center mb-4">
-            <i className="fas fa-user-friends me-2 text-info"></i> Meet the
-            Cultural Club Secretaries
+            <i className="fas fa-user-friends me-2 text-info"></i> Meet the Cultural Club Secretaries
           </h3>
           <div className="row g-4 justify-content-center">
             <div className="col-md-6 col-lg-4">
               <div className="card flex-row align-items-center shadow-sm border-0 rounded-4 p-2">
-                <img
-                  src="/images/user.jpg"
-                  alt="General Secretary Name 1"
-                  className="rounded-circle me-3 secretary-img"
-                />
+                <img src="/images/user.jpg" alt="General Secretary Name 1" className="rounded-circle me-3 secretary-img" />
                 <div>
                   <h6 className="fw-bold mb-1">Name 1</h6>
                   <p className="mb-1 small">Gen Sec, Cultural Club</p>
-                  <p className="mb-2 small text-secondary">
-                    Hello! I'm Name 1, the Gen Sec of the Cultural Club. Join us
-                    to explore creativity and be part of our vibrant community!
-                  </p>
-                  <a
-                    href="https://instagram.com/your_instagram_id"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-info"
-                  >
+                  <p className="mb-2 small text-secondary">Hello! I'm Name 1, the Gen Sec of the Cultural Club. Join us to explore creativity and be part of our vibrant community!</p>
+                  <a href="https://instagram.com/your_instagram_id" target="_blank" rel="noopener noreferrer" className="text-info">
                     <i className="fab fa-instagram fa-lg"></i>
                   </a>
                 </div>
@@ -326,31 +276,17 @@ const Clubs = () => {
       <section className="about-section py-5">
         <div className="container">
           <h3 className="section-title text-center mb-4">
-            <i className="fas fa-user-friends me-2 text-info"></i> Meet the
-            Technical Club Secretaries
+            <i className="fas fa-user-friends me-2 text-info"></i> Meet the Technical Club Secretaries
           </h3>
           <div className="row g-4 justify-content-center">
             <div className="col-md-6 col-lg-4">
               <div className="card flex-row align-items-center shadow-sm border-0 rounded-4 p-2">
-                <img
-                  src="/images/user.jpg"
-                  alt="General Secretary Name 1"
-                  className="rounded-circle me-3 secretary-img"
-                />
+                <img src="/images/user.jpg" alt="General Secretary Name 1" className="rounded-circle me-3 secretary-img" />
                 <div>
                   <h6 className="fw-bold mb-1">Name 1</h6>
                   <p className="mb-1 small">Gen Sec, Technical Club</p>
-                  <p className="mb-2 small text-secondary">
-                    Hello! I'm Name 1, the Gen Sec of the Technical Club. Join
-                    us to explore technology and be part of our innovative
-                    community!
-                  </p>
-                  <a
-                    href="https://instagram.com/your_instagram_id"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-info"
-                  >
+                  <p className="mb-2 small text-secondary">Hello! I'm Name 1, the Gen Sec of the Technical Club. Join us to explore technology and be part of our innovative community!</p>
+                  <a href="https://instagram.com/your_instagram_id" target="_blank" rel="noopener noreferrer" className="text-info">
                     <i className="fab fa-instagram fa-lg"></i>
                   </a>
                 </div>

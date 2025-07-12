@@ -179,12 +179,22 @@ const Freelancer = () => {
     {
       id: "faq1",
       question: "What is Campus Freelance?",
-      answer: "Campus Freelance is a platform for MNIT students...",
+      answer: "Campus Freelance is a platform for MNIT students to offer and find freelance services within the campus community. Whether you need a designer, coder, tutor, or any other skill, you can find help here!",
     },
     {
       id: "faq2",
       question: "How do I join as a freelancer?",
-      answer: 'Click "Join Now" and fill the form.',
+      answer: 'Simply click the "Join Now" button above, fill out your details, you will get confirmation mail regarding your aaproval or rejection. You can showcase your skills, experience, and connect with others easily.',
+    },
+    {
+      id: "faq3",
+      question: "Is there any fee to use this platform?",
+      answer: 'No, Campus Freelance is completely free for MNIT students. Our goal is to help you connect and grow your skills and network.',
+    },
+    {
+      id: "faq4",
+      question: "How can I contact a freelancer?",
+      answer: 'Each freelancer profile has WhatsApp and Instagram links. Just click to connect directly and discuss your project or requirements!',
     },
   ];
   return (
@@ -193,7 +203,7 @@ const Freelancer = () => {
 
       {/* Header Section */}
       <section
-        className="freelancer-header hero py-5 text-center"
+        className="freelancer-header hero py-5 text-center rounded-4"
         style={{
           background: "linear-gradient(135deg, #1a237e, #ffc107)",
           color: "#fff",

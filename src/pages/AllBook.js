@@ -47,23 +47,6 @@ const ProductCard = ({
           >
             <i className="fab fa-whatsapp me-2"></i>Contact Seller
           </a>
-
-          {isOwner && (
-            <span
-              style={{
-                cursor: "pointer",
-                color: `${product.isActive ? "#1fd655" : "red"}`,
-                fontSize: "1.5rem",
-              }}
-              onClick={() => {
-                console.log("Toggling status for", product._id);
-                onToggleActive(product._id);
-              }}
-              title={product.isActive ? "Hide from Public" : "Show to Public"}
-            >
-              {product.isActive ? <FaEye /> : <FaEyeSlash />}
-            </span>
-          )}
         </div>
 
         {isOwner && (
@@ -274,6 +257,8 @@ const AllBook = () => {
                     product={product}
                     isRental
                     currentUser={currentUser}
+                    onDeleteClick={setSelectedProductId}
+                    onToggleActive={toggleActiveStatus}
                   />
                 ))}
               </div>

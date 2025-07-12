@@ -29,6 +29,7 @@ body {
     color: var(--white);
     padding: 6rem 0 3rem;
     text-align: center;
+    height: 50vh;
     border-radius: 1rem;
 }
 
