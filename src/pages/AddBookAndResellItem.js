@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 const AddUserProductForm = () => {
@@ -26,6 +26,8 @@ const AddUserProductForm = () => {
   const [loading, setLoading] = useState(false);
   const [validated, setValidated] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
+
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     const { name, value, type: inputType, files } = e.target;
@@ -96,20 +98,11 @@ const AddUserProductForm = () => {
 
       const result = await response.json();
       console.log("Success:", result);
-      setSuccessMessage("Item listed successfully!");
-      setFormData({
-        name: "",
-        description: "",
-        category: "",
-        price: "",
-        condition: "",
-        image: null,
-        phone: "",
-        author: "",
-        rentalPeriod: "",
-        isActive: true,
+      // Redirect to marketplace with success message
+      navigate("/marketplace", {
+        state: { successMessage: "Item listed successfully!" }
       });
-      setValidated(false);
+      return; // Prevent further code execution
     } catch (err) {
       setError(err.message);
     } finally {

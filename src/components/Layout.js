@@ -244,7 +244,7 @@ const Layout = ({
                   <i className="fab fa-twitter me-3"></i>
                 </a>
                 <a
-                  href="https://www.instagram.com/project_escape_01"
+                  href="https://www.instagram.com/campora_online"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -273,11 +273,11 @@ const Layout = ({
                   </p>
                 </a>
                 <p>
-                  <i className="fas fa-phone"></i> +91 141-1234567
+                  <i className="fas fa-envelope"></i> teamcampora@gmail.com
                 </p>
-                <p>
-                  <i className="fas fa-envelope"></i> support@mnitconnect.com
-                </p>
+                <h6> <Link to="/AboutUs">
+                  About Us
+                </Link></h6>
               </address>
             </div>
           </div>

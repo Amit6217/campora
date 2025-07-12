@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 
 const MarketPlace = () => {
@@ -12,6 +12,11 @@ const MarketPlace = () => {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const location = useLocation();
+  const [successMessage, setSuccessMessage] = useState(
+    location.state?.successMessage || ""
+  );
 
   const navigate = useNavigate();
 
@@ -72,6 +77,14 @@ const MarketPlace = () => {
   useEffect(() => {
     fetchAllProducts();
   }, []);
+
+  // Clear the message after showing it once (optional)
+  useEffect(() => {
+    if (successMessage) {
+      const timer = setTimeout(() => setSuccessMessage(""), 4000);
+      return () => clearTimeout(timer);
+    }
+  }, [successMessage]);
 
   const ProductCard = ({ product, isRental = true, onDelete }) => (
     <div className="product-card">
@@ -141,6 +154,9 @@ const MarketPlace = () => {
       </header>
 
       <main className="container py-5">
+        {successMessage && (
+          <div className="alert alert-success">{successMessage}</div>
+        )}
         {error && <div className="alert alert-danger">{error}</div>}
         {loading ? (
           <p>Loading products...</p>

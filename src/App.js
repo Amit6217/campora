@@ -20,6 +20,7 @@ import Clubs from "./pages/Clubs";
 import Freelancer from "./pages/Freelancer";
 import FreshersGuide from "./pages/FreshersGuide";
 import AllOurProduct from "./pages/AllOurProduct";
+import AboutUs from "./pages/AboutUs";
 
 // Admin Pages
 import AdminLogin from "./pages/Admin/AdminLogin";
@@ -135,6 +136,14 @@ function AppContent() {
           element={
             <ProtectedRoute allowedRoles={["user", "admin"]}>
               <AddUserProductForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="aboutus"
+          element={
+            <ProtectedRoute allowedRoles={["user", "admin"]}>
+              <AboutUs />
             </ProtectedRoute>
           }
         />

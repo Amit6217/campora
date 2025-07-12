@@ -462,7 +462,7 @@ const MNITFreshersGuide = () => {
                       allowFullScreen
                     ></iframe>
                   </div>
-                  <a href="#" className="btn btn-primary">
+                  <a href="/home" className="btn btn-primary">
                     View Guide
                   </a>
                 </div>
@@ -493,7 +493,7 @@ const MNITFreshersGuide = () => {
                       allowFullScreen
                     ></iframe>
                   </div>
-                  <a href="#" className="btn btn-primary">
+                  <a href="/home" className="btn btn-primary">
                     View Guide
                   </a>
                 </div>

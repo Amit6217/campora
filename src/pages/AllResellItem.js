@@ -1,6 +1,5 @@
 import React, { useEffect, useState, useMemo } from "react";
 import axios from "axios";
-import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({

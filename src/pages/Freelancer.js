@@ -83,7 +83,7 @@ const Freelancer = () => {
         },
       });
 
-      setSuccessMessage("Freelancer submitted successfully!");
+      setSuccessMessage("Form submitted check your mail!");
       setFormData({
         name: "",
         tagline: "",
@@ -95,8 +95,13 @@ const Freelancer = () => {
         email: "",
       });
       setValidated(false);
-      setShowPopup(false);
       fetchFreelancers();
+
+      // Wait 2 seconds before closing the modal so user sees the message
+      setTimeout(() => {
+        setShowPopup(false);
+        setSuccessMessage("");
+      }, 2000);
     } catch (err) {
       const msg =
         err.response?.data?.message || err.message || "Submission failed";
@@ -124,7 +129,7 @@ const Freelancer = () => {
           <p className="card-text mb-2">{freelancer.tagline}</p>
           {freelancer.experience && (
             <div className="mb-2">
-              <i className="fas fa-briefcase me-1"></i> {freelancer.experience}
+              <i className="fas fa-briefcase me-1"></i> {freelancer.experience}+ months
             </div>
           )}
           <div className="d-flex gap-2 w-100 mt-auto justify-content-center">
@@ -377,7 +382,7 @@ const Freelancer = () => {
                 className={`form-control mb-2 ${
                   validated && !formData.email ? "is-invalid" : ""
                 }`}
-                placeholder="Email Address"
+                placeholder="Email ID"
                 value={formData.email}
                 onChange={handleChange}
                 required
@@ -396,10 +401,10 @@ const Freelancer = () => {
 
               {/* Experience */}
               <input
-                type="text"
+                type="number"
                 name="experience"
                 className="form-control mb-2"
-                placeholder="Experience"
+                placeholder="Experience(in months)"
                 value={formData.experience}
                 onChange={handleChange}
               />
