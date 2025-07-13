@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, Outlet } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 
@@ -9,6 +9,7 @@ const Layout = ({
 }) => {
   const { logout } = useAuth();
   const [alerts, setAlerts] = useState(flashMessages);
+  const navbarCollapseRef = useRef(null);
 
   const handleLogout = async () => {
     await logout();
@@ -36,12 +37,30 @@ const Layout = ({
     setAlerts((prev) => ({ ...prev, [type]: null }));
   };
 
+  // Collapse navbar on link click (for mobile)
+  const handleNavLinkClick = () => {
+    if (window.innerWidth < 992 && navbarCollapseRef.current) {
+      // Bootstrap 5 uses Collapse class
+      const collapseEl = navbarCollapseRef.current;
+      if (collapseEl.classList.contains("show")) {
+        // Use Bootstrap's collapse API if available
+        if (window.bootstrap && window.bootstrap.Collapse) {
+          const bsCollapse = window.bootstrap.Collapse.getOrCreateInstance(collapseEl);
+          bsCollapse.hide();
+        } else {
+          // Fallback: remove 'show' class
+          collapseEl.classList.remove("show");
+        }
+      }
+    }
+  };
+
   return (
     <div className="app-wrapper">
       {/* Navbar */}
       <nav className="navbar navbar-expand-lg ocean-navbar shadow-sm fixed-top">
         <div className="container">
-          <Link className="navbar-brand d-flex align-items-center" to="/">
+          <Link className="navbar-brand d-flex align-items-center" to="/" onClick={handleNavLinkClick}>
             <img
               src="/images/campora-logo.png"
               alt="Campora Logo"
@@ -65,35 +84,35 @@ const Layout = ({
           >
             <span className="navbar-toggler-icon"></span>
           </button>
-          <div className="collapse navbar-collapse" id="navbarNav">
+          <div className="collapse navbar-collapse" id="navbarNav" ref={navbarCollapseRef}>
             <ul className="navbar-nav ms-auto align-items-center">
               <li className="nav-item">
-                <Link className="nav-link" to="/">
+                <Link className="nav-link" to="/" onClick={handleNavLinkClick}>
                   <i className="fas fa-home"></i> Home
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/library">
+                <Link className="nav-link" to="/library" onClick={handleNavLinkClick}>
                   <i className="fas fa-book"></i> Library
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/marketplace">
+                <Link className="nav-link" to="/marketplace" onClick={handleNavLinkClick}>
                   <i className="fas fa-store"></i> Marketplace
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/freshersguide">
+                <Link className="nav-link" to="/freshersguide" onClick={handleNavLinkClick}>
                   <i className="fas fa-graduation-cap"></i> Freshers Zone
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/clubs">
+                <Link className="nav-link" to="/clubs" onClick={handleNavLinkClick}>
                   <i className="fas fa-users"></i> Clubs
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/freelancer">
+                <Link className="nav-link" to="/freelancer" onClick={handleNavLinkClick}>
                   <i className="fas fa-user-tie"></i> Campus Freelance
                 </Link>
               </li>
@@ -125,7 +144,7 @@ const Layout = ({
                       <hr className="dropdown-divider" />
                     </li>
                     <li>
-                      <button className="dropdown-item" onClick={handleLogout}>
+                      <button className="dropdown-item" onClick={async () => { await handleLogout(); handleNavLinkClick(); }}>
                         <i className="fas fa-sign-out-alt me-2"></i>Logout
                       </button>
                     </li>
@@ -134,12 +153,12 @@ const Layout = ({
               ) : (
                 <>
                   <li className="nav-item">
-                    <Link className="nav-link" to="/register">
+                    <Link className="nav-link" to="/register" onClick={handleNavLinkClick}>
                       Register
                     </Link>
                   </li>
                   <li className="nav-item">
-                    <Link className="nav-link" to="/login">
+                    <Link className="nav-link" to="/login" onClick={handleNavLinkClick}>
                       Login
                     </Link>
                   </li>

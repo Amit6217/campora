@@ -8,6 +8,7 @@ import { AuthProvider, useAuth } from "./contexts/AuthContext";
 // Layouts
 import Layout from "./components/Layout";
 import AdminLayout from "./components/AdminLayout";
+import ScrollToTop from "./components/ScrollToTop";
 
 // User Pages
 import Home from "./pages/Home";
@@ -241,6 +242,7 @@ function App() {
   return (
     <AuthProvider>
       <Router>
+        <ScrollToTop />
         <AppContent />
       </Router>
     </AuthProvider>
