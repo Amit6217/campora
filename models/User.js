@@ -10,13 +10,12 @@ const userSchema = new mongoose.Schema(
       unique: true,
       match: /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/,
     },
-    // Username (unique, 3-30 chars)
-    username: {
+    // Name (not unique, 3-60 chars)
+    name: {
       type: String,
       required: true,
-      unique: true,
       minlength: 3,
-      maxlength: 30,
+      maxlength: 60,
     },
     // Department (CSE, ECE, etc.)
     department: {
@@ -78,7 +77,7 @@ const userSchema = new mongoose.Schema(
 );
 
 // Full-text search on email and username
-userSchema.index({ username: "text", email: "text" });
+userSchema.index({ email: "text" });
 
 // Add passport-local-mongoose plugin
 userSchema.plugin(passportLocalMongoose, {

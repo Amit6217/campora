@@ -20,12 +20,12 @@ const validateRegistration = [
     .matches(/^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/)
     .withMessage("Must be a valid MNIT email address"),
 
-  body("username")
+  body("name")
     .trim()
     .notEmpty()
-    .withMessage("Username is required")
-    .isLength({ min: 3, max: 30 })
-    .withMessage("Username must be 3-30 characters"),
+    .withMessage("Name is required")
+    .isLength({ min: 3, max: 60 })
+    .withMessage("Name must be 3-60 characters"),
 
   body("password")
     .trim()
@@ -86,7 +86,7 @@ router.post("/register", validateRegistration, async (req, res) => {
         .join(", "),
     });
   }
-  const { email, username, password, department, phone } = req.body;
+  const { email, name, password, department, phone } = req.body;
   const year = Number(req.body.year);
   try {
     let user = await User.findOne({ email });
@@ -101,7 +101,7 @@ router.post("/register", validateRegistration, async (req, res) => {
     const otpExpires = Date.now() + 15 * 60 * 1000; // 15 minutes
     user = new User({
       email,
-      username,
+      name,
       department,
       year,
       phone,
@@ -203,7 +203,7 @@ router.post("/login", async (req, res) => {
       user: {
         id: user._id,
         email: user.email,
-        username: user.username,
+        name: user.name,
         department: user.department,
         year: user.year,
         role: user.role,
@@ -252,7 +252,7 @@ router.get("/me",isLoggedIn, (req, res) => {
     user: {
       id: req.user._id,
       email: req.user.email,
-      username: req.user.username,
+      name: req.user.name,
       department: req.user.department,
       year: req.user.year,
       role: req.user.role, // ✅ Add this line
