@@ -125,8 +125,8 @@ router.post("/register", validateRegistration, async (req, res) => {
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: email,
-      subject: "MNIT Hub - Email Verification OTP",
-      text: `Your OTP for MNIT Hub registration is: ${otp}. It is valid for 15 minutes.`,
+      subject: "Campora - Email Verification OTP",
+      text: `Welcome to campora \n\nYour OTP for Campora registration is: ${otp}. It is valid for 15 minutes.`,
     };
     await transporter.sendMail(mailOptions);
 
@@ -331,8 +331,8 @@ router.post("/forgot-password", async (req, res) => {
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: email,
-      subject: "MNIT Hub - Password Reset OTP",
-      text: `Your OTP for MNIT Hub password reset is: ${otp}. It is valid for 15 minutes.`,
+      subject: "Campora- Password Reset OTP",
+      text: `Your OTP for Campora password reset is: ${otp}. It is valid for 15 minutes.`,
     };
     await transporter.sendMail(mailOptions);
     return res.status(200).json({
