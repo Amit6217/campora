@@ -112,7 +112,7 @@ const Register = () => {
       try {
         const result = await register({
           email: formData.email,
-          username: formData.firstName + " " + formData.lastName,
+          name: formData.firstName + " " + formData.lastName,
           password: formData.password,
           department: formData.branch,
           year: parseInt(formData.year),
