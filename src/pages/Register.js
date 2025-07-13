@@ -8,14 +8,12 @@ const Register = () => {
   const { register, verifyOTP, user } = useAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
+    Name: "",
     email: "",
     password: "",
     confirmPassword: "",
     branch: "",
     year: "",
-    rollNumber: "",
     phoneNumber: "",
     role: "user", // ✅ default role
   });
@@ -48,10 +46,11 @@ const Register = () => {
   ];
 
   const years = [
-    { value: 2021, label: "2021 (4th Year)" },
-    { value: 2022, label: "2022 (3rd Year)" },
-    { value: 2023, label: "2023 (2nd Year)" },
-    { value: 2024, label: "2024 (1st Year)" },
+    { value: 2025, label: "2025 (1st Year)" },
+    { value: 2024, label: "2024 (2st Year)" },
+    { value: 2023, label: "2023 (3nd Year)" },
+    { value: 2022, label: "2022 (4rd Year)" },
+    { value: 2021, label: "2021 (5th Year)" },
   ];
 
   const handleChange = (e) => {
@@ -64,8 +63,7 @@ const Register = () => {
   const validateForm = () => {
     const newErrors = [];
 
-    if (!formData.firstName.trim()) newErrors.push("First name is required");
-    if (!formData.lastName.trim()) newErrors.push("Last name is required");
+    if (!formData.Name.trim()) newErrors.push("Name is required");
 
     const emailPattern = /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/;
     if (!formData.email) {
@@ -86,7 +84,6 @@ const Register = () => {
 
     if (!formData.branch) newErrors.push("Please select your branch");
     if (!formData.year) newErrors.push("Please select your year");
-    if (!formData.rollNumber.trim()) newErrors.push("Roll number is required");
 
     const phonePattern = /^[6-9]\d{9}$/;
     if (!formData.phoneNumber) {
@@ -112,7 +109,7 @@ const Register = () => {
       try {
         const result = await register({
           email: formData.email,
-          name: formData.firstName + " " + formData.lastName,
+          name: formData.Name,
           password: formData.password,
           department: formData.branch,
           year: parseInt(formData.year),
@@ -303,7 +300,7 @@ const Register = () => {
                   className="display-4 fw-bold mb-3"
                   style={{ textShadow: "2px 2px 4px rgba(0,0,0,0.3)" }}
                 >
-                  Join MNIT Hub!
+                  Join Campora
                 </h1>
                 <p
                   className="lead mb-4"
@@ -397,50 +394,26 @@ const Register = () => {
                     noValidate
                   >
                     {/* Name Fields */}
-                    <div className="row">
-                      <div className="col-md-6 mb-3">
-                        <label
-                          htmlFor="firstName"
-                          className="form-label fw-semibold"
-                          style={{ color: "#1a237e" }}
-                        >
-                          <i className="fas fa-user me-2"></i>First Name
-                        </label>
-                        <input
-                          type="text"
-                          className="form-control form-control-lg rounded-3"
-                          id="firstName"
-                          name="firstName"
-                          value={formData.firstName}
-                          onChange={handleChange}
-                          required
-                          placeholder="Enter first name"
-                        />
-                        <div className="invalid-feedback">
-                          Please enter your first name.
-                        </div>
-                      </div>
-                      <div className="col-md-6 mb-3">
-                        <label
-                          htmlFor="lastName"
-                          className="form-label fw-semibold"
-                          style={{ color: "#1a237e" }}
-                        >
-                          Last Name
-                        </label>
-                        <input
-                          type="text"
-                          className="form-control form-control-lg rounded-3"
-                          id="lastName"
-                          name="lastName"
-                          value={formData.lastName}
-                          onChange={handleChange}
-                          required
-                          placeholder="Enter last name"
-                        />
-                        <div className="invalid-feedback">
-                          Please enter your last name.
-                        </div>
+                    <div className="mb-3">
+                      <label
+                        htmlFor="Name"
+                        className="form-label fw-semibold"
+                        style={{ color: "#1a237e" }}
+                      >
+                        <i className="fas fa-user me-2"></i>Name
+                      </label>
+                      <input
+                        type="text"
+                        className="form-control form-control-lg rounded-3"
+                        id="Name"
+                        name="Name"
+                        value={formData.Name}
+                        onChange={handleChange}
+                        required
+                        placeholder="Enter your Name"
+                      />
+                      <div className="invalid-feedback">
+                        Please enter your Name.
                       </div>
                     </div>
 
@@ -597,51 +570,27 @@ const Register = () => {
                     </div>
 
                     {/* Additional Info */}
-                    <div className="row">
-                      <div className="col-md-6 mb-4">
-                        <label
-                          htmlFor="rollNumber"
-                          className="form-label fw-semibold"
-                          style={{ color: "#1a237e" }}
-                        >
-                          <i className="fas fa-id-card me-2"></i>Roll Number
-                        </label>
-                        <input
-                          type="text"
-                          className="form-control form-control-lg rounded-3"
-                          id="rollNumber"
-                          name="rollNumber"
-                          value={formData.rollNumber}
-                          onChange={handleChange}
-                          required
-                          placeholder="Enter roll number"
-                        />
-                        <div className="invalid-feedback">
-                          Please enter your roll number.
-                        </div>
-                      </div>
-                      <div className="col-md-6 mb-4">
-                        <label
-                          htmlFor="phoneNumber"
-                          className="form-label fw-semibold"
-                          style={{ color: "#1a237e" }}
-                        >
-                          <i className="fas fa-phone me-2"></i>Phone Number
-                        </label>
-                        <input
-                          type="tel"
-                          className="form-control form-control-lg rounded-3"
-                          id="phoneNumber"
-                          name="phoneNumber"
-                          value={formData.phoneNumber}
-                          onChange={handleChange}
-                          required
-                          pattern="[6-9][0-9]{9}"
-                          placeholder="Enter phone number"
-                        />
-                        <div className="invalid-feedback">
-                          Please enter a valid 10-digit phone number.
-                        </div>
+                    <div className="mb-3">
+                      <label
+                        htmlFor="phoneNumber"
+                        className="form-label fw-semibold"
+                        style={{ color: "#1a237e" }}
+                      >
+                        <i className="fas fa-phone me-2"></i>Phone Number
+                      </label>
+                      <input
+                        type="tel"
+                        className="form-control form-control-lg rounded-3"
+                        id="phoneNumber"
+                        name="phoneNumber"
+                        value={formData.phoneNumber}
+                        onChange={handleChange}
+                        required
+                        pattern="[6-9][0-9]{9}"
+                        placeholder="Enter phone number"
+                      />
+                      <div className="invalid-feedback">
+                        Please enter a valid 10-digit phone number.
                       </div>
                     </div>
 

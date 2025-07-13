@@ -121,7 +121,7 @@ const Home = () => {
         <div className="container">
           <div className="row align-items-center">
             <div className="col-lg-6 hero-content">
-              <h1 className="display-4 fw-bold mb-4">Welcome to MNIT Student Hub</h1>
+              <h1 className="display-4 fw-bold mb-4">Welcome to Campora</h1>
               <p className="lead mb-4">Your one-stop platform for academic resources, campus life, and student
                 services. Connect, learn, and grow with the MNIT community.</p>
             </div>
