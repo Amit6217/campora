@@ -209,8 +209,8 @@ const Layout = ({
       {/* Footer */}
       <footer className="ocean-footer py-4 mt-auto text-white bg-primary">
         <div className="container">
-          <div className="row justify-content-md-center">
-            <div className="col">
+          <div className="row">
+            <div className="col-5">
               <h5>Quick Links</h5>
               <ul className="list-unstyled">
                 <li>
@@ -245,7 +245,7 @@ const Layout = ({
                 </li>
               </ul>
             </div>
-            <div className="col">
+            <div className="col-7">
               <h5>Connect With Us</h5>
               <ul className="list-unstyled">
                 <li><a

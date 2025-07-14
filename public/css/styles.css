@@ -536,8 +536,7 @@ footer.bg-primary h5 {
     }
 
     .location-point {
-        margin-left: 30px;
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem;
     }
 
     .location-card {
@@ -557,7 +556,7 @@ footer.bg-primary h5 {
 
     .explore-title {
         font-size: 2rem;
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem;
     }
 
     .features-section .row>div {
