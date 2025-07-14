@@ -140,23 +140,27 @@ const AddUserProductForm = () => {
             <label className="form-label">Author</label>
             <input
               type="text"
-              className="form-control"
+            className={`form-select ${validated && !formData.author ? "is-invalid" : ""}`}
               name="author"
               value={formData.author}
               onChange={handleChange}
+              required
             />
+            <div className="invalid-feedback">Please enter Author Name</div>
           </div>
         )}
 
         <div className="mb-3">
           <label className="form-label">Description</label>
           <textarea
-            className="form-control"
+            className={`form-select ${validated && !formData.description ? "is-invalid" : ""}`}
             name="description"
             rows="3"
             value={formData.description}
             onChange={handleChange}
+            required
           />
+          <div className="invalid-feedback">Please provide brif description</div>
         </div>
 
         {isBook &&(

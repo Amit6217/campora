@@ -127,7 +127,7 @@ const Layout = ({
                     data-bs-toggle="dropdown"
                   >
                     <i className="fas fa-user-circle me-1"></i>
-                    {currentUser.username || currentUser.email}
+                    {currentUser.name || currentUser.email}
                   </a>
                   <ul className="dropdown-menu" aria-labelledby="userDropdown">
                     <li>
@@ -209,8 +209,8 @@ const Layout = ({
       {/* Footer */}
       <footer className="ocean-footer py-4 mt-auto text-white bg-primary">
         <div className="container">
-          <div className="row">
-            <div className="col-md-4 mb-3">
+          <div className="row justify-content-md-center">
+            <div className="col">
               <h5>Quick Links</h5>
               <ul className="list-unstyled">
                 <li>
@@ -245,59 +245,31 @@ const Layout = ({
                 </li>
               </ul>
             </div>
-            <div className="col-md-4 mb-3">
+            <div className="col">
               <h5>Connect With Us</h5>
-              <div className="social-links">
-                <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <i className="fab fa-facebook me-3"></i>
-                </a>
-                <a
-                  href="https://twitter.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <i className="fab fa-twitter me-3"></i>
-                </a>
-                <a
+              <ul className="list-unstyled">
+                <li><a
                   href="https://www.instagram.com/campora_online"
                   target="_blank"
-                  rel="noopener noreferrer"
-                >
+                  rel="noopener noreferrer">
                   <i className="fab fa-instagram me-3"></i>
-                </a>
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <i className="fab fa-linkedin me-3"></i>
-                </a>
-              </div>
-            </div>
-            <div className="col-md-4 mb-3">
-              <h5>Contact Info</h5>
-              <address>
-                <a
+                  campora_online</a></li>
+                <li><a
                   href="https://www.google.com/maps/place/MNIT+Jaipur"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <p>
-                    <i className="fas fa-map-marker-alt"></i> MNIT Jaipur,
-                    Rajasthan
-                  </p>
-                </a>
-                <p>
-                  <i className="fas fa-envelope"></i> teamcampora@gmail.com
-                </p>
-                <h6> <Link to="/AboutUs">
-                  About Us
-                </Link></h6>
-              </address>
+                  <i className="fas fa-map-marker-alt me-3"></i> MNIT Jaipur,
+                  Rajasthan
+                </a></li>
+                <li><a href="mailto:teamcampora@gmail.com">
+                  <i className="fas fa-envelope me-3"></i> teamcampora@gmail.com
+                </a></li>
+                <li><a href="/AboutUs">
+                  <i className="fas fa-users me-3"></i>
+                  AboutUs</a></li>
+
+              </ul>
             </div>
           </div>
           <hr className="bg-light" />

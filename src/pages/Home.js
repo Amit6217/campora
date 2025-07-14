@@ -139,7 +139,7 @@ const Home = () => {
       <section className="features-section py-5" id="features">
         <div className="container">
           <div className="row g-4 justify-content-center">
-            <div className="col-md-4">
+            <div className="col-lg-3 col-md-4 col-6">
               <Link to="/library" className="feature-card-link">
                 <div className="feature-card modern-card">
                   <div className="feature-icon">
@@ -150,7 +150,7 @@ const Home = () => {
                 </div>
               </Link>
             </div>
-            <div className="col-md-4">
+            <div className="col-lg-3 col-md-4 col-6">
               <Link to="/marketplace" className="feature-card-link">
                 <div className="feature-card modern-card">
                   <div className="feature-icon">
@@ -161,7 +161,7 @@ const Home = () => {
                 </div>
               </Link>
             </div>
-            <div className="col-md-4">
+            <div className="col-lg-3 col-md-4 col-6">
               <Link to="/freshersguide" className="feature-card-link">
                 <div className="feature-card modern-card">
                   <div className="feature-icon">
@@ -172,7 +172,7 @@ const Home = () => {
                 </div>
               </Link>
             </div>
-            <div className="col-md-4">
+            <div className="col-lg-3 col-md-4 col-6">
               <Link to="/clubs" className="feature-card-link">
                 <div className="feature-card modern-card">
                   <div className="feature-icon">
@@ -183,7 +183,7 @@ const Home = () => {
                 </div>
               </Link>
             </div>
-            <div className="col-md-4">
+            <div className="col-lg-3 col-md-4 col-6">
               <Link to="/freelancer" className="feature-card-link">
                 <div className="feature-card modern-card">
                   <div className="feature-icon">
@@ -207,51 +207,13 @@ const Home = () => {
               <div className="timeline-line"></div>
               {/* First row */}
               <div className="row">
-                {locations.slice(0, 3).map((location, index) => (
-                  <div key={index} className="col-md-4">
+                {locations.slice(0, 12).map((location, index) => (
+                  <div key={index} className="col-lg-3 col-md-4 col-6">
                     <div className="location-point">
                       <div className="location-card">
                         <img src={location.image} alt={location.name} className="location-image" loading="lazy" />
                         <h3 className="location-title">{location.name}</h3>
-                        <p className="location-description">{location.description}</p>
-                        <a className="location-link" href={location.mapUrl} target="_blank" rel="noopener noreferrer">
-                          <p className="location-distance">
-                            <i className="fas fa-map-marker-alt"></i> {location.distance}
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              {/* Second row */}
-              <div className="row mt-4">
-                {locations.slice(3, 6).map((location, index) => (
-                  <div key={index + 3} className="col-md-4">
-                    <div className="location-point">
-                      <div className="location-card">
-                        <img src={location.image} alt={location.name} className="location-image" loading="lazy" />
-                        <h3 className="location-title">{location.name}</h3>
-                        <p className="location-description">{location.description}</p>
-                        <a className="location-link" href={location.mapUrl} target="_blank" rel="noopener noreferrer">
-                          <p className="location-distance">
-                            <i className="fas fa-map-marker-alt"></i> {location.distance}
-                          </p>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              {/* Third row */}
-              <div className="row mt-4">
-                {locations.slice(6, 9).map((location, index) => (
-                  <div key={index + 6} className="col-md-4">
-                    <div className="location-point">
-                      <div className="location-card">
-                        <img src={location.image} alt={location.name} className="location-image" loading="lazy" />
-                        <h3 className="location-title">{location.name}</h3>
-                        <p className="location-description">{location.description}</p>
+                        <p className="location-description mobhide">{location.description}</p>
                         <a className="location-link" href={location.mapUrl} target="_blank" rel="noopener noreferrer">
                           <p className="location-distance">
                             <i className="fas fa-map-marker-alt"></i> {location.distance}

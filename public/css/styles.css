@@ -151,7 +151,8 @@ body {
     border-radius: 1rem;
     text-align: center;
     box-shadow: 0 8px 32px rgba(20, 30, 97, 0.10);
-    height: 60vh;
+    min-height: 60vh;
+    height: fit-content;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -258,6 +259,7 @@ body {
 }
 
 .feature-card.modern-card {
+    height: fit-content;
     background: #fff;
     border-radius: 20px;
     box-shadow: 0 10px 40px rgba(26, 35, 126, 0.12), 0 2px 8px rgba(26, 35, 126, 0.10);
@@ -266,7 +268,6 @@ body {
     transition: transform 0.3s cubic-bezier(.4, 2, .6, 1), box-shadow 0.3s;
     position: relative;
     overflow: hidden;
-    min-height: 320px;
     animation: cardFadeIn 0.8s ease;
 }
 
@@ -357,7 +358,8 @@ body {
     overflow: hidden;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    height: 100%;
+    min-height: 24rem;
+    height: fit-content;
 }
 
 .location-link {
@@ -422,20 +424,12 @@ footer.bg-primary a {
 }
 
 footer.bg-primary a:hover {
+    color: #ffc107;
     text-decoration: underline;
 }
 
 footer.bg-primary h5 {
     color: white;
-}
-
-footer.bg-primary .social-links a {
-    color: white;
-    font-size: 1.25rem;
-}
-
-footer.bg-primary .social-links a:hover {
-    color: #ffc107;
 }
 
 /* ==========================================================================
@@ -495,12 +489,19 @@ footer.bg-primary .social-links a:hover {
         padding: 1rem 0;
     }
 
+    .hero-section {
+        min-height: 30vh;
+        height: fit-content;    
+        padding: 2rem 1rem;
+    }
+
     .hero-content h1 {
         font-size: 2.5rem;
     }
 
     .feature-card.modern-card {
-        height: 280px;
+        min-height: 18rem;
+        height: fit-content;
         padding: 1.5rem 1rem 1rem 1rem;
     }
 
@@ -509,9 +510,26 @@ footer.bg-primary .social-links a:hover {
         height: 48px;
         font-size: 1.5rem;
     }
+    .location-card {
+        min-height: 26rem;
+    }
+
 }
 
-@media (max-width: 768px) {
+@media (max-width: 770px) {
+    .hero-section {
+        height: fit-content;
+        padding: 2rem 1rem;
+
+        h1{
+            font-size: 1.5rem;
+        }
+
+        p{
+            font-size: 0.8rem;
+        }
+    }
+
     .timeline-line {
         left: 30px;
         display: none;
@@ -523,17 +541,14 @@ footer.bg-primary .social-links a:hover {
     }
 
     .location-card {
-        margin-left: 20px;
-        margin: 0 auto;
-    }
+        min-height: 20rem;
 
-    .hero-section {
-        height: 45vh;
-        padding: 2rem 1rem;
-    }
-
-    .hero-content h1 {
-        font-size: 1.8rem;
+        h3{
+            font-size: 1.1rem;
+        }
+        p{
+            font-size: 0.8rem;
+        }
     }
 
     .section-card {
@@ -550,23 +565,25 @@ footer.bg-primary .social-links a:hover {
     }
 
     .feature-card.modern-card {
-        min-height: 180px;
+        min-height: 16rem;
+        height: fit-content;
+
+        h3{
+            font-size: 1.1rem;
+        }
+        p{
+            font-size: 0.8rem;
+        }
     }
-
-    /* .hero-section.library-hero {
-        height:2vh;
-        min-height: 120px;
-        padding: 1.2rem 0 0.7rem 0;
+    .mobhide {
+        display: none;
     }
-} */
-
-  
-
-/* ==========================================================================
-   Legacy Styles (Hidden)
-   ========================================================================== */
-.core-sections,
-.section-card,
-.section-icon {
-    display: none !important;
-}
+    footer.bg-primary{
+        h5{
+            font-size: 1rem;
+        }
+        a{
+            font-size: 0.8rem;
+        }
+    }
+} 
