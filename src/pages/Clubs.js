@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-// import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet";
 
 const Clubs = () => {
   const culturalSliderRef = useRef(null);
@@ -149,7 +149,7 @@ const Clubs = () => {
       whatsapp: "#"
     },
     {
-      icon: "fa-solid fa-table-tennis-paddle-ball",
+      icon: "fa-table-tennis-paddle-ball",
       title: "Table Tennis",
       description: "Join the MNIT Table Tennis Club for regular practice, tournaments, and inter-college competitions. All skill levels welcome!",
       whatsapp: "#"
@@ -215,9 +215,9 @@ const Clubs = () => {
 
   return (
     <div className="clubs-page">
-      {/* <Helmet>
+      <Helmet>
         <title>Clubs & sports-campora</title>
-      </Helmet> */}
+      </Helmet>
       <div className="navbar-spacer"></div>
 
       {/* Hero Section */}

@@ -28,10 +28,10 @@ body {
 .hero {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: var(--white);
-    padding: 4rem 0 2.5rem 0;
+    padding: 15vh 0 15vh 0;
     text-align: center;
     border-radius: 1rem;
-    min-height: 60vh;
+    min-height: 40vh;
     height: fit-content;
 }
 

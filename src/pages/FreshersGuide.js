@@ -1,5 +1,5 @@
 import React from "react";
-// import { Helmet } from "react-helmet";
+import { Helmet } from "react-helmet";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faHome,
@@ -33,9 +33,9 @@ const MNITFreshersGuide = () => {
 
   return (
     <div className="mnit-freshers-guide">
-      {/* <Helmet>
+      <Helmet>
         <title>campora Freshers Guide</title>
-      </Helmet> */}
+      </Helmet>
 
       {/* Hero Section */}
       <section className="hero-section py-5">
@@ -900,14 +900,15 @@ const MNITFreshersGuide = () => {
           </h2>
           <div className="row g-4 justify-content-center">
             <div className="col-md-6 col-lg-3" data-aos="fade-up">
-              <div className="community-card mx-auto" data-join-link="#">
+              <div className="community-card mx-auto">
                 <FontAwesomeIcon
                   icon={faRocket}
                   className="fa-3x mb-3 text-primary"
                 />
                 <h3>Entrepreneurship</h3>
                 <p>Connect with startup founders, join pitch events.</p>
-                <button className="btn btn-primary">Join WhatsApp</button>
+                <a href="https://chat.whatsapp.com/LjHLQrhPD43GvdLXYkRxeU" target="_blank" rel="noreferrer">
+                  <button className="btn btn-primary">Join WhatsApp</button></a>
               </div>
             </div>
             <div
@@ -915,14 +916,15 @@ const MNITFreshersGuide = () => {
               data-aos="fade-up"
               data-aos-delay="100"
             >
-              <div className="community-card mx-auto" data-join-link="#">
+              <div className="community-card mx-auto">
                 <FontAwesomeIcon
                   icon={faCode}
                   className="fa-3x mb-3 text-primary"
                 />
                 <h3>Tech Community</h3>
                 <p>For coders, developers, and hackathon participants.</p>
-                <button className="btn btn-primary">Join WhatsApp</button>
+                <a href="https://chat.whatsapp.com/LjHLQrhPD43GvdLXYkRxeU" target="_blank" rel="noreferrer">
+                  <button className="btn btn-primary">Join WhatsApp</button></a>
               </div>
             </div>
           </div>

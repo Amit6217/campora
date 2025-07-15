@@ -455,9 +455,6 @@ button:hover {
     font-size: 2rem;
     box-shadow: 0 2px 8px rgba(0,188,212,0.08);
 }
-.card .icon-circle.bg-info {
-    background: var(--accent-color) !important;
-}
 .card:hover {
     transform: translateY(-6px) scale(1.03);
     box-shadow: 0 8px 24px -4px rgba(0,188,212,0.18);

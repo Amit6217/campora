@@ -255,7 +255,7 @@ const Layout = ({
                   <i className="fab fa-instagram me-3"></i>
                   campora_online</a></li>
                 <li><a
-                  href="https://www.google.com/maps/place/MNIT+Jaipur"
+                  href="https://www.google.com/maps/place/Malaviya+National+Institute+of+Technology+Jaipur+(MNIT)https://www.google.com/maps/place/Malaviya+National+Institute+of+Technology+Jaipur+(MNIT)/@26.8639724,75.8107776,777m/data=!3m2!1e3!4b1!4m6!3m5!1s0x396db66fe2879c7f:0xdfc843bf9b6f869a!8m2!3d26.8639724!4d75.8107776!16zL20vMDZ3N2Zs"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

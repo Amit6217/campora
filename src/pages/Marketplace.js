@@ -149,10 +149,10 @@ const MarketPlace = () => {
       <div className="navbar-spacer"></div>
 
       {/* Hero Header */}
-      <header className="hero">
-        <div className="container">
-          <h1>Welcome to MNIT Marketplace!</h1>
-          <p className="mnit-subtitle">Your one-stop marketplace for all campus needs</p>
+      <header className="hero bubble-hero text-white d-flex align-items-center">
+        <div className="container text-center">
+          <h1 className="fw-bold display-5 mb-3">Welcome to MNIT Marketplace!</h1>
+          <p className="mnit-subtitle mb-2">Your one-stop marketplace for all campus needs</p>
           <p>Discover new products, rent books, and resell your items</p>
         </div>
       </header>
@@ -200,7 +200,7 @@ const MarketPlace = () => {
                     className="btn btn-outline-primary"
                     onClick={handleAddBook}
                   >
-                    Add New Book <i className="fas fa-arrow-right ms-2"></i>
+                    Add Book <i className="fas fa-plus"></i>
                   </button>
                   <button
                     className="btn btn-outline-primary"
@@ -229,8 +229,8 @@ const MarketPlace = () => {
                     className="btn btn-outline-primary"
                     onClick={handleAddResellItem}
                   >
-                    Add New Resell Item{" "}
-                    <i className="fas fa-arrow-right ms-2"></i>
+                    Add Item{" "}
+                    <i className="fas fa-plus ms-2"></i>
                   </button>
                   <button
                     className="btn btn-outline-primary"

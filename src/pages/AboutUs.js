@@ -5,42 +5,42 @@ const makers = [
   {
     name: "Amit Kumar",
     avatar: "/images/team/amit.webp",
-    bio: "MNIT second year CSE student Full Stack Developer & Team Lead. Architected the platform and led the team to success.",
+    bio: "MNIT second year CSE student. Full Stack Developer",
     instagram: "https://www.instagram.com/amit_.6217",
     linkedin: "https://www.linkedin.com/in/amit-kumar-546506324"
   },
   {
     name: "Rishi Kataria",
     avatar: "/images/team/rishi.jpg",
-    bio: "MNIT second year CSE student Backend Developer. Built robust APIs and managed the database systems.",
+    bio: "MNIT second year CSE student. Full Stack Developer",
     instagram: "https://www.instagram.com/_the_sage_00",
     linkedin: "https://www.linkedin.com/in/rishi-kataria-14998331b"
   },
   {
     name: "Anshuman Singh",
     avatar: "/images/team/anshuman.jpg",
-    bio: "MNIT second year AIDE studentFrontend Developer & UI/UX Designer. Crafted beautiful and user-friendly interfaces.",
+    bio: "MNIT second year AIDE student. Machine Learning enthusiast.",
     instagram: "https://www.instagram.com/anshumansingh_22",
     linkedin: "https://www.linkedin.com/in/anshuman-rajawat-87753a314"
   },
   {
     name: "Ritesh",
     avatar: "/images/team/ritesh.jpg",
-    bio: "MNIT second year Chemical student DevOps Engineer. Automated deployments and ensured smooth operations.",
+    bio: "MNIT second year Chemical student. UI/UX Designer & Marketing Head",
     instagram: "https://www.instagram.com/riteshrks16",
     linkedin: "https://www.linkedin.com/in/ritesh-kumar-singh-188b9a255"
   },
   {
     name: "Shivam Pareek",
     avatar: "/images/team/shivam.jpg",
-    bio: "MNIT second year CSE student Mobile Developer. Developed the mobile app and cross-platform features.",
+    bio: "MNIT second year CSE student. Backend Devloper",
     instagram: "#",
     linkedin: "#"
   },
   {
     name: "Yash Kumar Sharma",
     avatar: "/images/team/yash.jpg",
-    bio: "MNIT second year chemical student Security & QA. Ensured the platform is secure and bug-free.",
+    bio: "MNIT second year chemical student. Marketing Advisor",
     instagram: "#",
     linkedin: "#"
   }
@@ -60,7 +60,7 @@ const AboutUs = () => (
     </Helmet>
     {/* Hero Section */}
     <section className="about-hero-section mb-5">
-      <div className="container py-5">
+      <div className="container py-3">
         <div className="row justify-content-center align-items-center">
           <div className="col-lg-10 text-center">
             <h1 className="display-3 fw-bold mb-3 text-white">Meet the Campora Team</h1>
@@ -70,11 +70,11 @@ const AboutUs = () => (
       </div>
     </section>
     {/* Team Cards Section */}
-    <section className="container py-5">
+    <section className="container py-3 ">
       <h2 className="text-center mb-5 fw-bold" style={{ color: '#141E61' }}>Our Team</h2>
       <div className="row justify-content-center g-4">
         {makers.map((maker, idx) => (
-          <div className="col-md-4 col-lg-3 d-flex flex-column align-items-center" key={maker.name}>
+          <div className="col-md-4 col-lg-3 col-6 d-flex flex-column align-items-center" key={maker.name}>
             <div className="uiverse-img-card">
               <img src={maker.avatar} alt={maker.name} className="uiverse-img-bg" />
               <div className="uiverse-img-overlay">
@@ -88,7 +88,7 @@ const AboutUs = () => (
             </div>
             <div className="uiverse-card-bio mt-3 text-center">
               <strong>{maker.name}</strong>
-              <div>{maker.bio}</div>
+              <p>{maker.bio}</p>
             </div>
           </div>
         ))}

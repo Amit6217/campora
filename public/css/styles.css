@@ -3,7 +3,7 @@
    ========================================================================== */
    :root {
     --primary-color: #141E61;
-    --secondary-color: #2962ff;
+    --secondary-color: #1648cf;
     --accent-color: #141E61;
     --light-bg: #f5f5f5;
     --text-color: #fff;
@@ -144,14 +144,14 @@ body {
    ========================================================================== */
 .hero-section {
     background: var(--hero-bg);
-    padding: 4rem 0 2.5rem 0;
+    padding: 5vh 0 5vh 0;
     position: relative;
     overflow: hidden;
     color: white;
     border-radius: 1rem;
     text-align: center;
     box-shadow: 0 8px 32px rgba(20, 30, 97, 0.10);
-    min-height: 60vh;
+    min-height: 40vh;
     height: fit-content;
     display: flex;
     align-items: center;
