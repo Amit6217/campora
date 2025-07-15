@@ -3,7 +3,7 @@
    ========================================================================== */
    :root {
     --primary-color: #141E61;
-    --secondary-color: #141E61;
+    --secondary-color: #2962ff;
     --accent-color: #141E61;
     --light-bg: #f5f5f5;
     --text-color: #fff;
@@ -518,6 +518,7 @@ footer.bg-primary h5 {
 
 @media (max-width: 770px) {
     .hero-section {
+        min-height: 18rem;
         height: fit-content;
         padding: 2rem 1rem;
 
@@ -528,6 +529,10 @@ footer.bg-primary h5 {
         p{
             font-size: 0.8rem;
         }
+    }
+
+    p{
+        font-size: 0.8rem;
     }
 
     .timeline-line {

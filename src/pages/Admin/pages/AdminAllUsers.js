@@ -69,7 +69,7 @@ const AllUsers = () => {
           <thead className="table-primary">
             <tr>
               <th>#</th>
-              <th>Username</th>
+              <th>Name</th>
               <th>Email</th>
               <th>Department</th>
               <th>Phone No.</th>
@@ -95,17 +95,17 @@ const AllUsers = () => {
                     <td>
                       {isEditing ? (
                         <input
-                          value={editedUser.username}
+                          value={editedUser.name}
                           onChange={(e) =>
                             setEditedUser({
                               ...editedUser,
-                              username: e.target.value,
+                              name: e.target.value,
                             })
                           }
                           className="form-control"
                         />
                       ) : (
-                        user.username
+                        user.name
                       )}
                     </td>
                     <td>

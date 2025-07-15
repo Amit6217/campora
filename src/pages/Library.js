@@ -46,17 +46,15 @@ const Library = () => {
 
       {/* Hero Header */}
       <header className="hero bubble-hero text-white d-flex align-items-center">
-        <div className="container py-5 text-center">
+        <div className="container text-center">
           <h1 className="fw-bold display-5 mb-3">
             Welcome Future Leaders of MNIT Jaipur!
           </h1>
-          <p className="mnit-subtitle fs-5 mb-2">
+          <p className="mnit-subtitle mb-2">
             This Academic Library Portal is designed exclusively for MNIT Jaipur
-            students.
+            students.<br/>Access study materials, books, and papers for all departments.
           </p>
-          <p className="fs-5 mb-0">
-            Access study materials, books, and papers for all departments.
-          </p>
+
         </div>
       </header>
 

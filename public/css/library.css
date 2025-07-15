@@ -1,6 +1,6 @@
 /* Variables */
 :root {
-    --primary-color: #1a237e;
+    --primary-color: #141E61;
     --secondary-color: #0d47a1;
     --accent-color: #2962ff;
     --text-color: #333;
@@ -23,18 +23,20 @@ body {
     line-height: 1.6;
     background-color: var(--light-bg);
 }
+
 /* Hero Section */
 .hero {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: var(--white);
-    padding: 8rem 0 4rem;
+    padding: 4rem 0 2.5rem 0;
     text-align: center;
     border-radius: 1rem;
-    height: 50vh;
+    min-height: 60vh;
+    height: fit-content;
 }
 
 .hero h1 {
-    font-size: 3rem;
+    font-size: 2.8rem;
     font-weight: 800;
     margin-bottom: 1rem;
 }
@@ -78,20 +80,20 @@ body {
 
 .dept-btn span {
     font-weight: 600;
-    color: var(--text-color);
+    color: black;
 }
 
-.dept-btn:hover, 
+.dept-btn:hover,
 .dept-btn.active {
     transform: translateY(-5px);
     background: var(--primary-color);
 }
 
-.dept-btn:hover i, 
+.dept-btn:hover i,
 .dept-btn:hover span,
-.dept-btn.active i, 
+.dept-btn.active i,
 .dept-btn.active span {
-    color: var(--white);
+    color: white;
 }
 
 /* Department Content */
@@ -181,57 +183,40 @@ body {
     transition: var(--transition);
 }
 
-/* Footer */
-footer {
-    background: var(--primary-color);
-    color: var(--white);
-    padding: 3rem 2rem;
-}
-
-footer a {
-    text-decoration: none;
-}
-
-footer a:hover {
-    text-decoration: underline;
-}
-
-.social-icons a {
-    color: var(--white);
-    font-size: 1.5rem;
-    margin: 0 0.5rem;
-    transition: var(--transition);
-}
-
-.social-icons a:hover {
-    color: var(--accent-color);
-}
-
 /* Animations */
 @keyframes fadeIn {
     from {
         opacity: 0;
         transform: translateY(10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
+@media (max-width:991px){
     .hero{
-        padding: 1rem 1rem;
-        height: 45vh;
+        min-height: 30vh;
+        height: fit-content;    
+        padding: 2rem 1rem;
     }
-    
-    .hero h1 {
-        font-size: 2rem;
-    }
+}
 
-    .hero p {
-        font-size: 1rem;
+/* Responsive Design */
+@media (max-width: 770px) {
+    .hero {
+        min-height: 18rem;
+        height: fit-content;
+        padding: 2rem 1rem;
+        h1 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            font-size: 0.8rem;
+        }
     }
 
     .department-nav {
@@ -258,7 +243,7 @@ footer a:hover {
     .subject-grid {
         grid-template-columns: 1fr;
     }
-} 
+}
 
 /* Compact Floating Cloud Card */
 .floating-cloud-card {
@@ -416,54 +401,73 @@ footer a:hover {
 
 /* Animations */
 @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-8px); }
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
 @keyframes glow {
-    from { box-shadow: 0 0 15px rgba(255, 193, 7, 0.3); }
-    to { box-shadow: 0 0 25px rgba(255, 193, 7, 0.5); }
+    from {
+        box-shadow: 0 0 15px rgba(255, 193, 7, 0.3);
+    }
+
+    to {
+        box-shadow: 0 0 25px rgba(255, 193, 7, 0.5);
+    }
 }
 
 @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
 }
 
 /* Responsive Design */
-@media (max-width: 768px) {
+@media (max-width: 770px) {
     .floating-cloud-card {
         bottom: 10px;
         right: 5px;
         top: auto;
         width: 150px;
     }
-    
+
     .cloud-content {
         padding: 10px 10px 10px;
         border-radius: 15px 15px 15px 5px;
     }
-    
+
     .cloud-title {
         font-size: 1rem;
     }
-    
+
     .cloud-text {
         font-size: 0.8rem;
     }
-    
+
     .cloud-features {
         gap: 10px;
     }
-    
+
     .cloud-feature {
         padding: 5px 8px;
     }
-    
+
     .cloud-feature span {
         font-size: 0.7rem;
     }
-    
+
     .cloud-cta {
         padding: 7px 15px;
         font-size: 0.8rem;

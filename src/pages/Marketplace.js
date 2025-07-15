@@ -88,7 +88,7 @@ const MarketPlace = () => {
   }, [successMessage]);
 
   const ProductCard = ({ product, isRental = true, onDelete }) => (
-    <div className="product-card">
+    <div className="product-card col-lg-3 col-md-4 col-6">
       <div className="product-image">
         <img src={product.imageUrl} alt={product.name} />
         <span className="category-badge">{product.category}</span>
@@ -169,9 +169,9 @@ const MarketPlace = () => {
             {/* Our Products */}
             <section className="mb-5">
               <div className="d-flex justify-content-between align-items-center mb-4">
-                <h2 className="h3 mb-0">
+                <h3 className="mb-0">
                   <i className="fas fa-box text-primary me-2"></i>Our Products
-                </h2>
+                </h3>
                 <div style={{ display: "flex", gap: "5px" }}>
 
                   <button
@@ -183,7 +183,7 @@ const MarketPlace = () => {
                 </div>
               </div>
               <div className="marketplace-grid">
-                {ourProducts.filter((p) => p.isActive).slice(0, 3).map((product) => (
+                {ourProducts.filter((p) => p.isActive).slice(0, 4).map((product) => (
                   <ProductCard key={product._id} product={product} />
                 ))}
               </div>
@@ -192,9 +192,9 @@ const MarketPlace = () => {
             {/* Book Rentals */}
             <section className="mb-5">
               <div className="d-flex justify-content-between align-items-center mb-4">
-                <h2 className="h3 mb-0">
+                <h3 className="mb-0">
                   <i className="fas fa-book text-success me-2"></i>Book Rentals
-                </h2>
+                </h3>
                 <div style={{ display: "flex", gap: "5px" }}>
                   <button
                     className="btn btn-outline-primary"
@@ -211,7 +211,7 @@ const MarketPlace = () => {
                 </div>
               </div>
               <div className="marketplace-grid">
-                {books.filter((p) => p.isActive).slice(0, 3).map((product) => (
+                {books.filter((p) => p.isActive).slice(0, 4).map((product) => (
                   <ProductCard key={product._id} product={product} isRental />
                 ))}
               </div>
@@ -220,10 +220,10 @@ const MarketPlace = () => {
             {/* Resell Products */}
             <section className="mb-5">
               <div className="d-flex justify-content-between align-items-center mb-4">
-                <h2 className="h3 mb-0">
+                <h3 className="mb-0">
                   <i className="fas fa-exchange-alt text-info me-2"></i>
                   Resell Items
-                </h2>
+                </h3>
                 <div style={{ display: "flex", gap: "5px" }}>
                   <button
                     className="btn btn-outline-primary"
@@ -241,7 +241,7 @@ const MarketPlace = () => {
                 </div>
               </div>
               <div className="marketplace-grid">
-                {resellProducts.filter((p) => p.isActive).slice(0, 3).map((product) => (
+                {resellProducts.filter((p) => p.isActive).slice(0, 4).map((product) => (
                   <ProductCard key={product._id} product={product} />
                 ))}
               </div>

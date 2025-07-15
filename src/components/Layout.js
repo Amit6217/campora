@@ -275,8 +275,7 @@ const Layout = ({
           <hr className="bg-light" />
           <div className="text-center">
             <p className="mb-0">
-              &copy; {new Date().getFullYear()} MNIT Student Hub. All rights
-              reserved.
+              &copy; {new Date().getFullYear()} Campora All rights are reserved.
             </p>
           </div>
         </div>

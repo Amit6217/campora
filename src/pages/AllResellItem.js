@@ -28,7 +28,6 @@ const ProductCard = ({
             ? ` (/${product.rentalPeriod})`
             : ""}
         </div>
-
         <div
           style={{
             display: "flex",
@@ -45,7 +44,6 @@ const ProductCard = ({
             <i className="fab fa-whatsapp me-2"></i>Contact Seller
           </a>
         </div>
-
         {isOwner && (
           <div className="mt-2">
             <button
@@ -381,7 +379,6 @@ const AllResellItem = () => {
           </div>
         </section>
         {/* CSS */}
-        <link rel="stylesheet" href="/css/market.css" />
         <style>{`
         .marketplace-grid {
           display: grid;
@@ -477,7 +474,9 @@ const AllResellItem = () => {
         }
       `}</style>
       </div>
+      <link rel="stylesheet" href="/css/market.css" />
     </div>
+    
   );
 };
 
