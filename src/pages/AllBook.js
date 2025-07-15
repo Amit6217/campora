@@ -16,7 +16,7 @@ const ProductCard = ({
       <div className="product-image">
         <img src={product.imageUrl} alt={product.name} />
         <span className="category-badge">
-          {isRental ? "Book" : product.category || "Resell"}
+          {product.category}
         </span>
       </div>
       <div className="product-info">
@@ -211,7 +211,7 @@ const AllBook = () => {
         </div>
       </header>
 
-      <div className="container py-5">
+      <div className="container py-3">
         <h1 className="mb-4">Book Marketplace</h1>
 
         {loading ? (

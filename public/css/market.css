@@ -179,9 +179,19 @@ body {
     z-index: 2;
     letter-spacing: 0.03em;
 }
+.condition-badge {
+    background: var(--primary-color);
+    color: #fff;
+    font-size: 0.78rem;
+    padding: 0.3em 0.9em;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(41, 98, 255, 0.08);
+    z-index: 2;
+    letter-spacing: 0.03em;
+}
 
 .product-info {
-    padding: 1.1rem 1.2rem 1.3rem;
+    padding: 1rem 1rem 1rem;
     display: flex;
     flex-direction: column;
     flex: 1 1 auto;
@@ -207,7 +217,7 @@ body {
     max-height: 2.7rem;
     overflow: hidden;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     white-space: normal;
     word-break: break-word;
@@ -285,11 +295,30 @@ body {
 
     .product-card {
         max-width: 200px;
-        width: 100%
+        width: 100%;
+        padding: 0;
+        h3{
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+        p{
+            font-size: 0.8rem;
+            margin-bottom: 0.3rem;
+        }
+        .price{
+            font-size: 0.8rem;
+            margin-bottom: 0.3rem;
+        }
+        .btn{
+            font-size: 0.8rem;
+            margin-bottom: 0.3rem;
+            margin-top: 0.3rem;
+        }
     }
 
     .product-info {
-        padding: 0.8rem 0.7rem 1rem;
+        margin-top: 0.5rem;
+        padding: 0.5rem 0.7rem 0.5rem;
     }
 
     main{

@@ -21,6 +21,7 @@ const ProductCard = ({
         <h3 className="product-title" style={{ color: "#1a237e" }}>
           {product.name}
         </h3>
+        <span className="condition-badge">{product.condition}</span>
         <p className="description">{product.description}</p>
         <div className="price" style={{ color: "#FFC107" }}>
           ₹{product.price}
@@ -476,7 +477,7 @@ const AllResellItem = () => {
       </div>
       <link rel="stylesheet" href="/css/market.css" />
     </div>
-    
+
   );
 };
 

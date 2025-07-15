@@ -157,7 +157,7 @@ const MarketPlace = () => {
         </div>
       </header>
 
-      <main className="container py-5">
+      <main className="container py-3">
         {successMessage && (
           <div className="alert alert-success">{successMessage}</div>
         )}
