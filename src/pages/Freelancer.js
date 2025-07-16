@@ -23,12 +23,14 @@ const Freelancer = () => {
   const [successMessage, setSuccessMessage] = useState("");
 
   const categories = [
-    { key: "design", name: "Design & Creative", icon: "bi-palette" },
-    { key: "development", name: "Development & Tech", icon: "bi-code-slash" },
-    { key: "writing", name: "Writing & Content", icon: "bi-pen" },
-    { key: "tutoring", name: "Tutoring & Teaching", icon: "bi-book" },
-    { key: "marketing", name: "Marketing & Business", icon: "bi-graph-up" },
-    { key: "photography", name: "Photography & Video", icon: "bi-camera" },
+    { key: "tutoring", name: "Tutor & Teachers", icon: "bi-book" },
+    { key: "development", name: "Web Developers", icon: "bi-code-slash" },
+    { key: "photography", name: "Photographer", icon: "bi-camera" },
+    { key: "editor", name: "Video Editors", icon: "bi-film" },
+    { key: "design", name: "Graphics & Canva Designers", icon: "bi-palette" },
+    { key: "writing", name: "Writing Assistants", icon: "bi-pen" },
+    { key: "marketing", name: "Marketing & Finance Consultants", icon: "bi-graph-up" },
+    { key: "painter", name: "Artists & Painters", icon: "bi-brush-fill" },
   ];
 
   const fetchFreelancers = async () => {
@@ -65,7 +67,9 @@ const Freelancer = () => {
       !formData.name ||
       !formData.category ||
       !formData.phone ||
-      !/^\d{10}$/.test(formData.phone)
+      !/^\d{10}$/.test(formData.phone)||
+      !formData.email ||
+      !formData.instagram
     ) {
       return;
     }
@@ -113,13 +117,13 @@ const Freelancer = () => {
   };
 
   const FreelancerCard = ({ freelancer }) => (
-    <div className="col-12 col-sm-6 col-md-4 col-lg-3">
+    <div className="col-6 col-md-4 col-lg-3">
       <div className="freelancer-card card h-100 border-0 shadow-sm text-center">
         <img
-          src={
-            freelancer.avatar?.startsWith("http")
-              ? freelancer.avatar
-              : `data:image/jpeg;base64,${freelancer.avatar}`
+          src={freelancer.avatar ? (freelancer.avatar?.startsWith("http")
+            ? freelancer.avatar
+            : `data:image/jpeg;base64,${freelancer.avatar}`) : `/images/user.jpg`
+
           }
           className="card-img-top mx-auto mt-3 rounded-circle"
           alt={freelancer.name}
@@ -206,7 +210,7 @@ const Freelancer = () => {
   return (
     <div className="freelancer-page">
       <Helmet>
-        <title>freelancer & sports-campora</title>
+        <title>freelancer -campora</title>
       </Helmet>
       <div className="navbar-spacer"></div>
 
@@ -395,7 +399,7 @@ const Freelancer = () => {
                 type="text"
                 name="tagline"
                 className="form-control mb-2"
-                placeholder="Tagline"
+                placeholder="Tagline or Description"
                 value={formData.tagline}
                 onChange={handleChange}
               />
@@ -433,11 +437,13 @@ const Freelancer = () => {
               <input
                 type="text"
                 name="instagram"
-                className="form-control mb-2"
+                className={`form-control mb-2 ${validated &&
+                  !formData.instagram ? "is-invalid" : ""}`}
                 placeholder="Instagram Username"
                 value={formData.instagram}
                 onChange={handleChange}
               />
+              <div className="invalid-feedback">Please enter your Instagram Id</div>
 
               {/* Avatar */}
               <input
@@ -459,44 +465,7 @@ const Freelancer = () => {
           </div>
         </div>
       )}
-
-      {/* CSS styles for modal */}
-      <style>{`
-        .modal-overlay {
-          position: fixed;
-          top: 0; left: 0;
-          width: 100vw; height: 100vh;
-          background: rgba(0,0,0,0.5);
-          display: flex; align-items: center; justify-content: center;
-          z-index: 1000;
-        }
-
-        .modal-content {
-          background: white;
-          padding: 2rem;
-          border-radius: 12px;
-          width: 90%;
-          max-width: 400px;
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-          position: relative;
-        }
-
-        .close-button {
-          position: absolute;
-          top: 10px;
-          right: 15px;
-          background: none;
-          border: none;
-          font-size: 24px;
-          font-weight: bold;
-          color: #888;
-          cursor: pointer;
-        }
-
-        .close-button:hover {
-          color: #000;
-        }
-      `}</style>
+      <link href="/css/freelancer.css" rel="stylesheet"/>"
     </div>
   );
 };

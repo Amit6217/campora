@@ -159,7 +159,7 @@ const Library = () => {
 
               <div className="cloud-message">
                 <p className="cloud-text">Tired of writing assignments?</p>
-                <p className="cloud-text">Get expert writers!</p>
+                <p className="cloud-text">Get Writing Assistants</p>
               </div>
 
               <div className="cloud-features">

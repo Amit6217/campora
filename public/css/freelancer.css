@@ -1,201 +1,129 @@
-/* ==========================================================================
-   Freelancer Section
-   ========================================================================== */
-.freelancer-header {
-    background: var(--hero-bg);
-    color: white;
-    padding: 3rem 0 2rem;
-    text-align: center;
-    border-radius: 1rem;
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
 }
 
-.freelancer-header h1 {
-    font-size: 2.8rem;
-    font-weight: 800;
-    margin-bottom: 0.5rem;
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
 }
 
-.freelancer-header p {
-    font-size: 1.2rem;
-    opacity: 0.95;
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: #888;
+    cursor: pointer;
 }
 
+.close-button:hover {
+    color: #000;
+}
+
+/* Uniform freelancer card size and tagline clamp */
 .freelancer-card {
-    border-radius: 18px;
-    box-shadow: 0 6px 24px rgba(26, 35, 126, 0.10);
-    border: 1.5px solid #e3e6f0;
-    background: #fff;
-    margin-bottom: 2rem;
-    padding-bottom: 1rem;
+    min-height: 300px;
+    max-width: 300px;
+    width: 100%;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: flex-start;
-}
-
-.freelancer-card .card-img-top {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 4px solid #ffc107;
-    margin-top: 1.2rem;
-    margin-bottom: 0.7rem;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(20,30,97,0.10);
+    transition: transform 0.18s cubic-bezier(.4, 0, .2, 1), box-shadow 0.18s cubic-bezier(.4, 0, .2, 1);
+    overflow: hidden;
 }
 
 .freelancer-card .card-body {
-    padding-top: 0.5rem;
-    padding-bottom: 1rem;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 1rem 1rem;
 }
 
 .freelancer-card .card-title {
-    font-size: 1.18rem;
-    font-weight: 700;
-    color: var(--primary-color);
-}
-
-.freelancer-card .btn-outline-success {
-    border-radius: 20px;
+    font-size: 1.13rem;
     font-weight: 600;
-    font-size: 1rem;
-    margin-top: 0.7rem;
-    padding: 0.4rem 1.2rem;
-}
-
-.freelancer-card .btn-outline-success:hover {
-    background: #25d366;
-    color: #fff;
-    border-color: #25d366;
-}
-
-.freelancer-card .text-muted {
-    font-size: 0.95rem;
-    color: #6c757d !important;
+    margin-bottom: 0.4rem;
+    color: #141E61;
+    text-overflow: ellipsis;
+    white-space: normal;
+    word-break: break-word;
+    overflow: hidden;
 }
 
 .freelancer-card .card-text {
-    font-size: 1.01rem;
-    margin-bottom: 0.5rem;
-}
-
-.freelancer-section .row.g-4 {
-    row-gap: 2rem;
-    column-gap: 0.5rem;
-    justify-content: center;
-}
-
-.freelancer-section h2.h4 {
-    color: #1a237e;
-    font-weight: 700;
-    margin-bottom: 1.1rem;
-    margin-top: 1.5rem;
-}
-
-/* ==========================================================================
-   Freelancer Join Form & Card Clarity
-   ========================================================================== */
-.freelancer-section .card {
-    border-radius: 18px;
-    box-shadow: 0 6px 24px rgba(26, 35, 126, 0.10);
-    border: 1.5px solid #e3e6f0;
-    background: #fff;
-    margin-bottom: 2rem;
-}
-
-.freelancer-section .card-body {
-    padding: 2.2rem 2rem 1.5rem 2rem;
-}
-
-.freelancer-section .form-label {
-    font-weight: 600;
-    color: var(--primary-color);
-    margin-bottom: 0.3rem;
-}
-
-.freelancer-section .form-control,
-.freelancer-section .form-select {
-    border-radius: 12px;
-    border: 1.5px solid #cfd8dc;
-    font-size: 1.08rem;
-    padding: 0.7rem 1.1rem;
+    color: #222;
     margin-bottom: 0.7rem;
-    background: #f8fafc;
-    transition: border-color 0.2s;
+    font-size: 0.93rem;
+    opacity: 0.85;
+    max-height: 4.7rem;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    word-break: break-word;
 }
 
-.freelancer-section .form-control:focus,
-.freelancer-section .form-select:focus {
-    border-color: var(--secondary-color);
-    box-shadow: 0 0 0 0.15rem rgba(255, 193, 7, 0.15);
-}
-
-.freelancer-section .btn-warning {
-    background: linear-gradient(90deg, #ffc107 60%, #ffd700 100%);
-    color: #1a237e;
-    font-weight: 700;
-    border-radius: 12px;
-    border: none;
-    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.10);
+.freelancer-card .btn {
+    font-size: 0.97rem;
+    border-radius: 8px;
     transition: background 0.2s, color 0.2s;
 }
 
-.freelancer-section .btn-warning:hover {
-    background: linear-gradient(90deg, #ffd700 60%, #ffc107 100%);
+.freelancer-card .btn-outline-success:hover {
+    background: #25D366;
     color: #fff;
+    border-color: #25D366;
 }
 
-/* ==========================================================================
-   Miscellaneous
-   ========================================================================== */
-::-webkit-scrollbar {
-    width: 8px;
-    background: var(--light-bg);
+.freelancer-card .btn-outline-primary:hover {
+    background: #405DE6;
+    color: #fff;
+    border-color: #405DE6;
 }
 
-::-webkit-scrollbar-thumb {
-    background: var(--primary-color);
-    border-radius: 8px;
-}
-
-/* Nav buttons: blue background, white text */
-.navbar .btn,
-.navbar .btn-primary,
-.navbar .btn-accent {
-    background: #141E61 !important;
-    color: #fff !important;
-    border-radius: 8px;
-    font-weight: 600;
-    border: none;
-    box-shadow: 0 2px 8px rgba(20, 30, 97, 0.10);
-    transition: background 0.2s, color 0.2s;
-}
-
-.navbar .btn:hover,
-.navbar .btn-primary:hover,
-.navbar .btn-accent:hover {
-    background: #0F044C !important;
-    color: #fff !important;
-}
-
-/* Freelancer mail button: blue background, white text */
-.freelancer-card .btn-mail {
-    background: #141E61 !important;
-    color: #fff !important;
-    border-radius: 8px;
-    font-weight: 600;
-    border: none;
-    box-shadow: 0 2px 8px rgba(20, 30, 97, 0.10);
-    transition: background 0.2s, color 0.2s;
-    padding: 0.4rem 1.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.freelancer-card .btn-mail:hover {
-    background: #0F044C !important;
-    color: #fff !important;
+/* Responsive styles for mobile */
+@media (max-width: 768px) {
+    .freelancer-card {
+        min-height: 220px;
+        max-width: 180px;
+        padding: 0;
+    }
+    .freelancer-card .card-body {
+        padding: 0.5rem 0.7rem 0.5rem;
+    }
+    .freelancer-card .card-title {
+        font-size: 1rem;
+    }
+    .freelancer-card .card-text {
+        font-size: 0.8rem;
+        max-height: 3.7rem;
+        -webkit-line-clamp: 3;
+    }
+    .freelancer-card .btn {
+        font-size: 0.85rem;
+        padding: 0.3rem 0.5rem;
+    }
 }
