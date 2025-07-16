@@ -14,7 +14,6 @@ const freelancerSchema = new mongoose.Schema(
     experience: {
       type: Number,
       trim: true,
-      default:0,
     },
     phone: {
       type: String,
@@ -29,18 +28,19 @@ const freelancerSchema = new mongoose.Schema(
     },
     avatar: {
       type: String,
-      default: "/images/default-avatar.png",
     },
     category: {
       type: String,
       required: true,
       enum: [
-        "design",
-        "development",
-        "writing",
         "tutoring",
-        "marketing",
+        "development",
         "photography",
+        "editor",
+        "design",
+        "marketing",
+        "painter",
+        "writing",
       ],
     },
     status: {
