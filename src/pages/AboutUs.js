@@ -37,13 +37,6 @@ const makers = [
     instagram: "#",
     linkedin: "#"
   },
-  {
-    name: "Yash Kumar Sharma",
-    avatar: "/images/team/yash.jpg",
-    bio: "MNIT second year chemical student. Marketing Advisor",
-    instagram: "#",
-    linkedin: "#"
-  }
 ];
 
 const instagramSvg = (

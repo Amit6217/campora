@@ -439,7 +439,7 @@ body {
     .floating-cloud-card {
         bottom: 10px;
         right: 5px;
-        top: auto;
+        /* top: auto; */
         width: 150px;
     }
 

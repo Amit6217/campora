@@ -337,16 +337,6 @@ body {
     padding: 20px 0;
 }
 
-.timeline-line {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 2px;
-    height: 100%;
-    background: #1a237e;
-    transform: translateX(-50%);
-}
-
 .location-point {
     position: relative;
     margin-bottom: 30px;
@@ -533,11 +523,6 @@ footer.bg-primary h5 {
 
     p{
         font-size: 0.8rem;
-    }
-
-    .timeline-line {
-        left: 30px;
-        display: none;
     }
 
     .location-point {

@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
 
-const Chatbot = () => {
+const Chatbot = ({ onClose }) => {
   const [messages, setMessages] = useState([
-    { from: 'bot', text: "Poof! I'm Genie, your magical MNIT assistant. I know everything about MNIT campus, academics, and student life. Ask me anything!" }
+    {
+      id: Date.now(),
+      from: 'bot',
+      text: "Poof! I'm Genie, your magical Campora assistant. I know everything about MNIT campus, academics, and student life. Ask me anything!",
+      timestamp: new Date(),
+    },
   ]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -11,7 +16,13 @@ const Chatbot = () => {
     e.preventDefault();
     if (!input.trim()) return;
 
-    const userMsg = { from: 'user', text: input };
+    const userMsg = {
+      id: Date.now(),
+      from: 'user',
+      text: input,
+      timestamp: new Date(),
+    };
+
     setMessages((msgs) => [...msgs, userMsg]);
     setLoading(true);
 
@@ -19,41 +30,70 @@ const Chatbot = () => {
       const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/chatbot`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: input })
+        body: JSON.stringify({ message: input }),
       });
+
       const data = await res.json();
-      setMessages((msgs) => [...msgs, { from: 'bot', text: data.reply }]);
+      const botMsg = {
+        id: Date.now() + 1,
+        from: 'bot',
+        text: data.reply,
+        timestamp: new Date(),
+      };
+
+      setMessages((msgs) => [...msgs, botMsg]);
     } catch (err) {
-      setMessages((msgs) => [...msgs, { from: 'bot', text: 'Error contacting Genie. Please try again.' }]);
+      setMessages((msgs) => [
+        ...msgs,
+        {
+          id: Date.now() + 1,
+          from: 'bot',
+          text: 'Error contacting Genie. Please try again.',
+          timestamp: new Date(),
+        },
+      ]);
     }
+
     setInput('');
     setLoading(false);
   };
 
   return (
-    <div style={{ maxWidth: 400, margin: '0 auto', padding: 16 }}>
-      <div style={{ border: '1px solid #ccc', borderRadius: 8, padding: 16, minHeight: 300, marginBottom: 8 }}>
-        {messages.map((msg, idx) => (
-          <div key={idx} style={{ textAlign: msg.from === 'user' ? 'right' : 'left', margin: '8px 0' }}>
-            <span style={{ background: msg.from === 'user' ? '#e0ffe0' : '#f0f0f0', padding: 8, borderRadius: 4 }}>
-              {msg.text}
-            </span>
+    <div className="chatbot-container">
+      <div className="chatbot-header">
+        <span id="chatbot-avatar">
+          <img src="/images/genie (1).png" alt="Genie" style={{ width: 32, height: 32 }} />
+        </span>
+        <span>Genie</span>
+        <button className="chatbot-close" onClick={onClose}>
+          &times;
+        </button>
+      </div>
+
+      <div id="chatbot-body">
+        {messages.map((message) => (
+          <div key={message.id} className={`message ${message.from}`}>
+            <div className="message-content">{message.text}</div>
+            <div className="message-time">{new Date(message.timestamp).toLocaleTimeString()}</div>
           </div>
         ))}
-        {loading && <div>Genie is typing...</div>}
+        {loading && <div className="message bot">Genie is thinking...</div>}
       </div>
-      <form onSubmit={sendMessage} style={{ display: 'flex' }}>
+
+      <div className="chatbot-footer">
         <input
+          type="text"
+          id="chatbot-input"
+          placeholder="Type your message..."
           value={input}
-          onChange={e => setInput(e.target.value)}
-          disabled={loading}
-          placeholder="Ask Genie anything..."
-          style={{ flex: 1, padding: 8, borderRadius: 4, border: '1px solid #ccc' }}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && sendMessage(e)}
         />
-        <button type="submit" disabled={loading || !input.trim()} style={{ marginLeft: 8 }}>
-          Send
+        <button onClick={sendMessage}>
+          <i className="fas fa-paper-plane"></i>
         </button>
-      </form>
+      </div>
+      <link rel="stylesheet" href="/css/chatbot.css" />
     </div>
   );
 };

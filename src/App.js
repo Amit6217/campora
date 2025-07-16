@@ -9,6 +9,7 @@ import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import Layout from "./components/Layout";
 import AdminLayout from "./components/AdminLayout";
 import ScrollToTop from "./components/ScrollToTop";
+import ChatbotWithLauncher from "./components/ChatbotWithLauncher";
 
 // User Pages
 import Home from "./pages/Home";
@@ -243,6 +244,7 @@ function App() {
     <AuthProvider>
       <Router>
         <ScrollToTop />
+        <ChatbotWithLauncher />
         <AppContent />
       </Router>
     </AuthProvider>

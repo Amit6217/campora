@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Chatbot from '../components/Chatbot';
 import { Helmet } from 'react-helmet';
 
 const Home = () => {
@@ -204,7 +203,6 @@ const Home = () => {
           <div className="explore-content">
             <h2 className="explore-title">Discover the Pink City</h2>
             <div className="timeline-container">
-              <div className="timeline-line"></div>
               {/* First row */}
               <div className="row">
                 {locations.slice(0, 12).map((location, index) => (
@@ -228,9 +226,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
-      {/* Chatbot Component */}
-      <Chatbot />
 
       {/* Include the chatbot CSS */}
       <link rel="stylesheet" href="/css/chatbot.css" />

@@ -40,7 +40,7 @@ const Register = () => {
     { value: "EE", label: "Electrical Engineering" },
     { value: "CHEM", label: "Chemical Engineering" },
     { value: "META", label: "Metallurgical & Materials Engineering" },
-    { value: "AIDE", label: "AI & Data Science" },
+    { value: "AIDE", label: "AI & Data Engineering" },
     { value: "ARCHI", label: "Architecture" },
     { value: "Others", label: "Others" },
   ];
