@@ -1,125 +1,60 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
 const Chatbot = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState([
+    { from: 'bot', text: "Poof! I'm Genie, your magical MNIT assistant. I know everything about MNIT campus, academics, and student life. Ask me anything!" }
+  ]);
   const [input, setInput] = useState('');
-  const [showGenie, setShowGenie] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    // Add welcome message when chatbot is first opened
-    if (isOpen && messages.length === 0) {
-      setMessages([
-        {
-          id: 1,
-          text: "Hello! I'm your MNIT Hub assistant. How can I help you today?",
-          sender: 'bot',
-          timestamp: new Date().toISOString()
-        }
-      ]);
+  const sendMessage = async (e) => {
+    e.preventDefault();
+    if (!input.trim()) return;
+
+    const userMsg = { from: 'user', text: input };
+    setMessages((msgs) => [...msgs, userMsg]);
+    setLoading(true);
+
+    try {
+      const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/chatbot`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: input })
+      });
+      const data = await res.json();
+      setMessages((msgs) => [...msgs, { from: 'bot', text: data.reply }]);
+    } catch (err) {
+      setMessages((msgs) => [...msgs, { from: 'bot', text: 'Error contacting Genie. Please try again.' }]);
     }
-  }, [isOpen, messages.length]);
-
-  const toggleChatbot = () => {
-    if (!isOpen) {
-      setShowGenie(true);
-      setTimeout(() => {
-        setShowGenie(false);
-        setIsOpen(true);
-      }, 800);
-    } else {
-      setIsOpen(false);
-    }
-  };
-
-  const sendMessage = () => {
-    if (input.trim() === '') return;
-
-    const userMessage = {
-      id: Date.now(),
-      text: input,
-      sender: 'user',
-      timestamp: new Date().toISOString()
-    };
-
-    setMessages(prev => [...prev, userMessage]);
     setInput('');
-
-    // Simulate bot response
-    setTimeout(() => {
-      const botMessage = {
-        id: Date.now() + 1,
-        text: "Thanks for your message! This is a demo chatbot. In a real implementation, this would connect to a backend service.",
-        sender: 'bot',
-        timestamp: new Date().toISOString()
-      };
-      setMessages(prev => [...prev, botMessage]);
-    }, 1000);
-  };
-
-  const handleKeyPress = (e) => {
-    if (e.key === 'Enter') {
-      sendMessage();
-    }
+    setLoading(false);
   };
 
   return (
-    <>
-      {/* Floating Chatbot Widget */}
-      <div id="chatbot-container" className={isOpen ? 'open' : ''}>
-        {/* Genie Entrance Animation Element */}
-        {showGenie && (
-          <>
-            <div id="veil" style={{ display: 'block' }}></div>
-            <div id="genie-entrance" style={{ display: 'block' }}>
-              <img src="/images/genie (1).png" alt="Genie" style={{ width: '64px', height: '64px', filter: 'brightness(0) invert(1)' }} />
-            </div>
-          </>
-        )}
-        
-        {isOpen && (
-          <>
-            <div className="chatbot-header">
-              <span id="chatbot-avatar">
-                <img src="/images/genie (1).png" alt="Genie" style={{ width: '32px', height: '32px', filter: 'brightness(0) invert(1)' }} />
-              </span>
-              <span>Genie</span>
-              <button className="chatbot-close" onClick={() => setIsOpen(false)}>&times;</button>
-            </div>
-            <div id="chatbot-body">
-              {messages.map(message => (
-                <div key={message.id} className={`message ${message.sender}`}>
-                  <div className="message-content">
-                    {message.text}
-                  </div>
-                  <div className="message-time">
-                    {new Date(message.timestamp).toLocaleTimeString()}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="chatbot-footer">
-              <input
-                type="text"
-                id="chatbot-input"
-                placeholder="Type your message..."
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyPress={handleKeyPress}
-              />
-              <button onClick={sendMessage}>
-                <i className="fas fa-paper-plane"></i>
-              </button>
-            </div>
-          </>
-        )}
+    <div style={{ maxWidth: 400, margin: '0 auto', padding: 16 }}>
+      <div style={{ border: '1px solid #ccc', borderRadius: 8, padding: 16, minHeight: 300, marginBottom: 8 }}>
+        {messages.map((msg, idx) => (
+          <div key={idx} style={{ textAlign: msg.from === 'user' ? 'right' : 'left', margin: '8px 0' }}>
+            <span style={{ background: msg.from === 'user' ? '#e0ffe0' : '#f0f0f0', padding: 8, borderRadius: 4 }}>
+              {msg.text}
+            </span>
+          </div>
+        ))}
+        {loading && <div>Genie is typing...</div>}
       </div>
-      
-      {/* Floating Button */}
-      <button id="chatbot-toggle-btn" className="chatbot-toggle" onClick={toggleChatbot}>
-        <img src="/images/magic-lamp (1).png" alt="Lamp" style={{ width: '32px', height: '32px', filter: 'brightness(0) invert(1)' }} />
-      </button>
-    </>
+      <form onSubmit={sendMessage} style={{ display: 'flex' }}>
+        <input
+          value={input}
+          onChange={e => setInput(e.target.value)}
+          disabled={loading}
+          placeholder="Ask Genie anything..."
+          style={{ flex: 1, padding: 8, borderRadius: 4, border: '1px solid #ccc' }}
+        />
+        <button type="submit" disabled={loading || !input.trim()} style={{ marginLeft: 8 }}>
+          Send
+        </button>
+      </form>
+    </div>
   );
 };
 
