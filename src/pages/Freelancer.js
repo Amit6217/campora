@@ -144,7 +144,7 @@ const Freelancer = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <i className="fab fa-whatsapp me-1"></i>WhatsApp
+              <i className="fab fa-whatsapp"></i>
             </a>
             <a
               href={`https://instagram.com/${freelancer.instagram}`}
@@ -173,8 +173,8 @@ const Freelancer = () => {
   );
 
   const CategorySection = ({ category, freelancers }) => (
-    <div className="mb-4">
-      <h2 className="h4 mb-3" style={{ marginLeft: "3rem" }}>
+    <div className="mb-4 category-section">
+      <h2 className="h4 mb-3" style={{ marginLeft: "1rem" }}>
         <i className={`bi ${category.icon} me-2`}></i> {category.name}
       </h2>
       <div className="row g-4">
@@ -240,7 +240,7 @@ const Freelancer = () => {
             <h4 className="fw-bold mb-2" style={{ color: "#141E61" }}>
               Want to Join Us?
             </h4>
-            <p className="mb-3" style={{ fontSize: "1.08rem" }}>
+            <p className="mb-3">
               Share your details and connect with us directly!
             </p>
             <div className="d-flex justify-content-center align-items-center">
@@ -253,7 +253,6 @@ const Freelancer = () => {
                   backgroundColor: "green",
                   color: "white",
                   fontWeight: "bold",
-                  fontSize: "22px",
                   cursor: "pointer",
                 }}
               >
@@ -280,7 +279,7 @@ const Freelancer = () => {
 
       {/* FAQ Section */}
       <section className="container my-5">
-        <div className="row justify-content-center">
+        <div className="row faq justify-content-center">
           <div className="col-lg-8">
             <div className="card shadow border-0 rounded-4">
               <div className="card-body p-4">

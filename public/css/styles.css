@@ -1,7 +1,7 @@
 /* ==========================================================================
    Unified Deep Blue Theme (All #141E61)
    ========================================================================== */
-   :root {
+:root {
     --primary-color: #141E61;
     --secondary-color: #1648cf;
     --accent-color: #141E61;
@@ -481,7 +481,7 @@ footer.bg-primary h5 {
 
     .hero-section {
         min-height: 30vh;
-        height: fit-content;    
+        height: fit-content;
         padding: 2rem 1rem;
     }
 
@@ -500,6 +500,7 @@ footer.bg-primary h5 {
         height: 48px;
         font-size: 1.5rem;
     }
+
     .location-card {
         min-height: 26rem;
     }
@@ -512,16 +513,16 @@ footer.bg-primary h5 {
         height: fit-content;
         padding: 2rem 1rem;
 
-        h1{
+        h1 {
             font-size: 1.5rem;
         }
 
-        p{
+        p {
             font-size: 0.8rem;
         }
     }
 
-    p{
+    p {
         font-size: 0.8rem;
     }
 
@@ -532,10 +533,11 @@ footer.bg-primary h5 {
     .location-card {
         min-height: 20rem;
 
-        h3{
+        h3 {
             font-size: 1.1rem;
         }
-        p{
+
+        p {
             font-size: 0.8rem;
         }
     }
@@ -557,21 +559,25 @@ footer.bg-primary h5 {
         min-height: 16rem;
         height: fit-content;
 
-        h3{
+        h3 {
             font-size: 1.1rem;
         }
-        p{
+
+        p {
             font-size: 0.8rem;
         }
     }
+
     .mobhide {
         display: none;
     }
-    footer.bg-primary{
-        h5{
+
+    footer.bg-primary {
+        h5 {
             font-size: 1rem;
         }
-        a{
+
+        a {
             font-size: 0.8rem;
         }
     }

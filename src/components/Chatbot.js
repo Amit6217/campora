@@ -27,7 +27,7 @@ const Chatbot = ({ onClose }) => {
     setLoading(true);
 
     try {
-      const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/api/chatbot`, {
+      const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/bot/chatbot`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: input }),
