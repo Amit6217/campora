@@ -16,7 +16,7 @@ const libraryRoutes = require("./routes/library");
 const freshersGuideRoutes = require("./routes/freshersguide");
 const freelancerRoutes = require("./routes/freelancerRoutes");
 const clubsRoutes = require("./routes/clubs");
-const apiRoutes = require("./routes/api");
+const botRoutes = require("./routes/bot");
 const adminUsersRoutes = require("./routes/adminUsers");
 
 // ====== Cloudinary Config ======
@@ -80,7 +80,7 @@ app.use("/marketplace", marketplaceRoutes);
 app.use("/library", libraryRoutes);
 app.use("/freshersguide", freshersGuideRoutes);
 app.use("/clubs", clubsRoutes);
-app.use("/api", apiRoutes);
+app.use("/bot", botRoutes);
 
 // ====== Root Route ======
 app.get("/", (req, res) => {
