@@ -103,8 +103,9 @@ const MarketPlace = () => {
             : ""}
         </div>
         <a
-          href={`https://wa.me/${product.phone}`}
-          className="btn btn-outline-success contact-seller"
+          href={`https://wa.me/${product.phone}?text=${encodeURIComponent(
+            `Hi, I am interested in your ${product.name} listed on Campora Marketplace for price ₹${product.price}. Is it still available?`
+          )}`} className="btn btn-success contact-seller"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -183,7 +184,7 @@ const MarketPlace = () => {
                 </div>
               </div>
               <div className="marketplace-grid">
-                {ourProducts.filter((p) => p.isActive).slice(0, 4).map((product) => (
+                {ourProducts.filter((p) => p.isActive).reverse().slice(0, 4).map((product) => (
                   <ProductCard key={product._id} product={product} />
                 ))}
               </div>
@@ -211,7 +212,7 @@ const MarketPlace = () => {
                 </div>
               </div>
               <div className="marketplace-grid">
-                {books.filter((p) => p.isActive).slice(0, 4).map((product) => (
+                {books.filter((p) => p.isActive).slice(0, 4).reverse().map((product) => (
                   <ProductCard key={product._id} product={product} isRental />
                 ))}
               </div>
@@ -241,7 +242,7 @@ const MarketPlace = () => {
                 </div>
               </div>
               <div className="marketplace-grid">
-                {resellProducts.filter((p) => p.isActive).slice(0, 4).map((product) => (
+                {resellProducts.filter((p) => p.isActive).slice(0, 4).reverse().map((product) => (
                   <ProductCard key={product._id} product={product} />
                 ))}
               </div>

@@ -225,7 +225,7 @@ const AllResellItem = () => {
                   <p>You haven't uploaded any resell items yet.</p>
                 ) : (
                   <div className="marketplace-grid mb-5">
-                    {myItems.map((product) => (
+                    {myItems.slice().reverse().map((product) => (
                       <ProductCard
                         key={product._id}
                         product={product}

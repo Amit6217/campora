@@ -250,7 +250,7 @@ const AllBook = () => {
               <p>No books available.</p>
             ) : (
               <div className="marketplace-grid">
-                {allBooks.map((product) => (
+                {allBooks.slice().reverse().map((product) => (
                   <ProductCard
                     key={product._id}
                     product={product}

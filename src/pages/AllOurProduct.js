@@ -146,7 +146,7 @@ const AllOurProduct = () => {
             ) : (
               <div className="marketplace-grid">
                 {products
-                  .filter((product) => showInactive || product.isActive)
+                  .filter((product) => showInactive || product.isActive).reverse()
                   .map((product) => (
                     <ProductCard
                       key={product._id}
