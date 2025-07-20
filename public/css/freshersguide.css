@@ -7,7 +7,7 @@
     bottom: 0;
     background: url('../../assets/images/hero-image-background.jpg');
     opacity: 0.2;
-    border-radius: 1rem;
+    border-radius:0 0 5% 5%;
 }
 
 .hero-image {

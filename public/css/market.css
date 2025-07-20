@@ -32,7 +32,7 @@ body {
     text-align: center;
     min-height: 40vh;
     height: fit-content;
-    border-radius: 1rem;
+    border-radius:0 0 5% 5%;
 }
 
 .hero h1 {

@@ -7,7 +7,7 @@ const makers = [
     avatar: "/images/team/amit.webp",
     bio: "MNIT second year CSE student. Full Stack Developer",
     instagram: "https://www.instagram.com/amit_.6217",
-    linkedin: "https://www.linkedin.com/in/amit-kumar-546506324"
+    linkedin: "https://www.linkedin.com/in/amit6217"
   },
   {
     name: "Rishi Kataria",

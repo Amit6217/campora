@@ -148,7 +148,7 @@ body {
     position: relative;
     overflow: hidden;
     color: white;
-    border-radius: 1rem;
+    border-radius:0 0 5% 5%;
     text-align: center;
     box-shadow: 0 8px 32px rgba(20, 30, 97, 0.10);
     min-height: 40vh;

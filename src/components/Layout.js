@@ -202,7 +202,7 @@ const Layout = ({
       </div>
 
       {/* Main Content */}
-      <main className="container-fluid py-4">
+      <main>
         <Outlet />
       </main>
 

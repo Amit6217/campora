@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 
 const Chatbot = ({ onClose }) => {
   const [messages, setMessages] = useState([
@@ -9,12 +9,24 @@ const Chatbot = ({ onClose }) => {
       timestamp: new Date(),
     },
   ]);
+  const messagesEndRef = useRef(null); // for scrolling
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
 
   const sendMessage = async (e) => {
     e.preventDefault();
     if (!input.trim()) return;
+    setInput(''); // clear input
+    scrollToBottom(); // scroll to bottom
 
     const userMsg = {
       id: Date.now(),
@@ -78,6 +90,7 @@ const Chatbot = ({ onClose }) => {
           </div>
         ))}
         {loading && <div className="message bot">Genie is thinking...</div>}
+        <div ref={messagesEndRef} />
       </div>
 
       <div className="chatbot-footer">

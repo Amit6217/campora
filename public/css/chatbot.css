@@ -47,9 +47,7 @@
 }
 
 #chatbot-avatar img {
-  /* border-radius: 50%; */
-  background:transparent;
-  /* border: 2px solid #ffc107; */
+  background: transparent;
   padding: 0.05rem;
   box-shadow: 0 2px 8px rgba(20, 30, 97, 0.10);
 }
@@ -76,12 +74,11 @@
 
 /* Chatbot body (messages area) */
 #chatbot-body {
-  background:transparent;
+  background: transparent;
   padding: 1.1rem 1rem 0.7rem 1rem;
   flex: 1 1 auto;
+  /* Grow and shrink as needed */
   overflow-y: auto;
-  max-height: 340px;
-  min-height: 160px;
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
@@ -205,30 +202,30 @@
   z-index: 1000;
   animation: genieFloat 2.5s ease-in-out infinite;
 }
-.launcher-button:hover{
+
+.launcher-button:hover {
   background-color: #b68900;
 }
 
 /* Responsive styles */
 @media (max-width: 600px) {
   .chatbot-container {
+    background-color: #fff;
     right: 0;
     left: 0;
     bottom: 0;
     width: 100vw;
-    max-width: 100vw;
+    height: 100vh;
     border-radius: 0;
     box-shadow: 0 -2px 24px rgba(20, 30, 97, 0.13);
-  }
-
-  .chatbot-header,
-  .chatbot-footer {
-    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    /* Ensure flex works on mobile too */
   }
 
   #chatbot-body {
-    max-height: 40vh;
-    min-height: 120px;
+    flex: 1 1 auto;
     padding: 0.7rem 0.5rem;
+    overflow-y: auto;
   }
 }
