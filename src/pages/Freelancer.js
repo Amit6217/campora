@@ -140,7 +140,7 @@ const Freelancer = () => {
           <div className="d-flex gap-2 w-100 mt-auto justify-content-center">
             <a
               href={`https://wa.me/${freelancer.phone}`}
-              className="btn btn-outline-success btn-sm flex-fill"
+              className="btn btn-success btn-sm flex-fill"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -148,12 +148,19 @@ const Freelancer = () => {
             </a>
             <a
               href={`https://instagram.com/${freelancer.instagram}`}
-              className="btn btn-outline-primary btn-sm flex-fill"
+              className="btn btn-primary btn-sm flex-fill"
               target="_blank"
               rel="noopener noreferrer"
             >
               <i className="fab fa-instagram"></i>
             </a>
+            <a
+              href={`mailto:${freelancer.email}`}
+              className="btn btn-secondary btn-sm flex-fill"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+            <i className="fa-solid fa-envelope"></i>            </a>
             {isAdmin && (
               <button
                 className="btn btn-outline-danger btn-sm flex-fill"

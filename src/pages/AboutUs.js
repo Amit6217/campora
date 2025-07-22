@@ -56,7 +56,7 @@ const AboutUs = () => (
       <div className="container py-3">
         <div className="row justify-content-center align-items-center">
           <div className="col-lg-10 text-center">
-            <h1 className="display-3 fw-bold mb-3 text-white">Meet the Campora Team</h1>
+            <h1 className="display-3 fw-bold mb-3 text-white">Meet the Team Escape</h1>
             <p className="lead text-white-50 mb-4" style={{ fontSize: '1.3rem' }}>We are a passionate group of MNIT students dedicated to building the best campus experience platform. Our mission is to connect, empower, and inspire the student community through technology and teamwork.</p>
           </div>
         </div>
@@ -79,7 +79,7 @@ const AboutUs = () => (
                 </a>
               </div>
             </div>
-            <div className="uiverse-card-bio mt-3 text-center">
+            <div className="uiverse-card-bio text-center">
               <strong>{maker.name}</strong>
               <p>{maker.bio}</p>
             </div>

@@ -37,8 +37,9 @@ const ProductCard = ({
           }}
         >
           <a
-            href={`https://wa.me/${product.phone}`}
-            className="btn btn-success contact-seller"
+            href={`https://wa.me/${product.phone}?text=${encodeURIComponent(
+              `Hi, I am interested in your ${product.name} listed on Campora Marketplace for price ₹${product.price}. Is it still available?`
+            )}`} className="btn btn-success contact-seller"
             target="_blank"
             rel="noopener noreferrer"
           >

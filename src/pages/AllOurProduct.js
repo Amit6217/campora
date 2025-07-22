@@ -30,8 +30,9 @@ const ProductCard = ({ product, isRental = false }) => {
           }}
         >
           <a
-            href={`https://wa.me/${product.phone}`}
-            className="btn btn-success contact-seller"
+            href={`https://wa.me/${product.phone}?text=${encodeURIComponent(
+              `Hi, I am interested in your ${product.name} listed on Campora Marketplace for price ₹${product.price}. Is it still available?`
+            )}`} className="btn btn-success contact-seller"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -74,10 +75,10 @@ const AllOurProduct = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [successMessage, ] = useState("");
-  const [, ] = useState(null);
+  const [successMessage,] = useState("");
+  const [,] = useState(null);
   const [, setSelectedProductId] = useState(null);
-  const [showInactive, ] = useState(false); // admin toggle
+  const [showInactive,] = useState(false); // admin toggle
 
   const navigate = useNavigate();
 

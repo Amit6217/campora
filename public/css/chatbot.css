@@ -20,6 +20,7 @@
   right: 32px;
   width: 340px;
   max-width: 95vw;
+  max-height: 60vh;
   background: #ffffffa0;
   border-radius: 18px;
   box-shadow: 0 8px 32px rgba(20, 30, 97, 0.18), 0 1.5px 8px rgba(20, 30, 97, 0.10);
@@ -215,6 +216,7 @@
     left: 0;
     bottom: 0;
     width: 100vw;
+    max-height: 90%;
     height: 90%;
     border-radius: 0;
     box-shadow: 0 -2px 24px rgba(20, 30, 97, 0.13);
