@@ -210,12 +210,12 @@
 /* Responsive styles */
 @media (max-width: 600px) {
   .chatbot-container {
-    background-color: #fff;
+    background-color: transparent;
     right: 0;
     left: 0;
     bottom: 0;
     width: 100vw;
-    height: 100vh;
+    height: 90%;
     border-radius: 0;
     box-shadow: 0 -2px 24px rgba(20, 30, 97, 0.13);
     display: flex;
@@ -224,6 +224,7 @@
   }
 
   #chatbot-body {
+    background-color: #fff;
     flex: 1 1 auto;
     padding: 0.7rem 0.5rem;
     overflow-y: auto;

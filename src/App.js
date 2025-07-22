@@ -62,12 +62,12 @@ function AppContent() {
   return (
     <Routes>
       {/* ========= Public & User Layout ========= */}
+      <Route path="login" element={<Login />} />
+      <Route path="register" element={<Register />} />
+      <Route path="forgot-password" element={<ForgotPassword />} />
+
       <Route path="/" element={<Layout currentUser={user} />}>
         <Route index element={<Home />} />
-        <Route path="login" element={<Login />} />
-        <Route path="register" element={<Register />} />
-        <Route path="forgot-password" element={<ForgotPassword />} />
-
         {/* Protected User Routes */}
         <Route
           path="library"

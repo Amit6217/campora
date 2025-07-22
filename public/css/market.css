@@ -32,7 +32,7 @@ body {
     text-align: center;
     min-height: 40vh;
     height: fit-content;
-    border-radius:0 0 5% 5%;
+    border-radius: 0 0 5% 5%;
 }
 
 .hero h1 {
@@ -138,6 +138,16 @@ body {
     height: 100%;
     position: relative;
     cursor: pointer;
+
+    .btn {
+        margin-bottom: 0.3rem;
+        margin-top: 0.3rem;
+        font-size: 1rem;
+
+        i {
+            font-size: 0.85rem;
+        }
+    }
 }
 
 .product-card:hover {
@@ -180,6 +190,7 @@ body {
     z-index: 2;
     letter-spacing: 0.03em;
 }
+
 .condition-badge {
     background: var(--primary-color);
     color: #fff;
@@ -213,15 +224,17 @@ body {
 .description {
     color: var(--text-color);
     margin-bottom: 0.7rem;
-    font-size: 0.93rem;
+    font-size: 0.85rem;
     opacity: 0.85;
-    max-height: 2.7rem;
+    max-height: 4rem;
     overflow: hidden;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     white-space: normal;
     word-break: break-word;
+    flex: 1 1 auto;
+    flex-direction: column;
 }
 
 .price {
@@ -274,7 +287,10 @@ body {
 }
 
 /* ===== Responsive Design ===== */
-@media (max-width: 768px) {
+@media (max-width: 770px) {
+    .container h1{
+        font-size: 1.5rem;
+    }
     .hero {
         min-height: 18rem;
         height: fit-content;
@@ -298,23 +314,28 @@ body {
         max-width: 200px;
         width: 100%;
         padding: 0;
-        h3{
+
+        h3 {
             font-size: 1.1rem;
             margin-bottom: 0.3rem;
         }
-        p{
+
+        p {
             font-size: 0.8rem;
             margin-bottom: 0.3rem;
         }
-        .price{
+
+        .price {
             font-size: 0.8rem;
             margin-bottom: 0.3rem;
         }
-        .btn{
+
+        .btn {
             margin-bottom: 0.3rem;
             margin-top: 0.3rem;
             font-size: 0.7rem;
-            i{
+
+            i {
                 font-size: 0.7rem;
             }
         }
@@ -325,28 +346,55 @@ body {
         padding: 0.5rem 0.7rem 0.5rem;
     }
 
-    main{
-        h3{
+    main {
+        h3 {
             font-size: 1.1rem;
-            i{
+
+            i {
                 font-size: 1.1rem;
             }
         }
-        .btn{
+
+        .btn {
             font-size: 0.7rem;
 
-            i{
+            i {
                 font-size: 0.7rem;
             }
         }
     }
 
+    .category-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--accent-color);
+        color: #fff;
+        font-size: 0.7rem;
+        padding: 0.2em 0.4em;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(41, 98, 255, 0.08);
+        z-index: 2;
+        letter-spacing: 0.01em;
+    }
+
+    .condition-badge {
+        background: var(--primary-color);
+        color: #fff;
+        font-size: 0.7rem;
+        padding: 0.2em 0.4em;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(41, 98, 255, 0.08);
+        z-index: 2;
+        letter-spacing: 0.01em;
+    }
+
 }
 
 @media (max-width: 991px) {
-    .hero{
+    .hero {
         min-height: 30vh;
-        height: fit-content;    
+        height: fit-content;
         padding: 2rem 1rem;
     }
 }

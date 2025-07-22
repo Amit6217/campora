@@ -38,7 +38,7 @@ const ProductCard = ({
         >
           <a
             href={`https://wa.me/${product.phone}`}
-            className="btn btn-outline-success contact-seller"
+            className="btn btn-success contact-seller"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -46,7 +46,7 @@ const ProductCard = ({
           </a>
         </div>
         {isOwner && (
-          <div className="mt-2">
+          <div>
             <button
               onClick={() => onDeleteClick(product._id)}
               className="btn btn-danger btn-sm w-100"
@@ -98,6 +98,10 @@ const AllResellItem = () => {
   const [successMessage, setSuccessMessage] = useState("");
 
   const navigate = useNavigate();
+
+  const handleAddResellItem = () => {
+    navigate("/marketplace/add?type=resell");
+  };
 
   const fetchProducts = () => {
     setLoading(true);
@@ -207,8 +211,16 @@ const AllResellItem = () => {
       </header>
 
       <div className="container py-5">
-        <h1 className="mb-4">Resell Marketplace</h1>
-
+        <div className="d-flex justify-content-between align-items-center mb-4">
+          <h1 className="mb-0">Resell Marketplace</h1>
+          <button
+            className="btn btn-primary"
+            onClick={handleAddResellItem}
+          >
+            Add Items{" "}
+            <i className="fas fa-plus ms-2"></i>
+          </button>
+        </div>
         {loading ? (
           <p>Loading...</p>
         ) : (
@@ -379,105 +391,9 @@ const AllResellItem = () => {
             </div>
           </div>
         </section>
-        {/* CSS */}
-        <style>{`
-        .marketplace-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-          gap: 1.5rem;
-        }
-
-        .product-card {
-          border: 1px solid #ddd;
-          padding: 16px;
-          border-radius: 12px;
-          background: #fff;
-          transition: all 0.3s ease;
-        }
-
-        .product-card:hover {
-          transform: translateY(-6px) scale(1.02);
-          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-        }
-
-        .product-image img {
-          width: 100%;
-          height: 180px;
-          object-fit: cover;
-          border-radius: 8px;
-        }
-
-        .product-image {
-          position: relative;
-        }
-
-        .category-badge {
-          position: absolute;
-          top: 12px;
-          left: 12px;
-          background-color: #f4b400;
-          color: #fff;
-          font-size: 0.75rem;
-          font-weight: 600;
-          padding: 4px 10px;
-          border-radius: 12px;
-          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-          z-index: 10;
-        }
-
-        .product-info {
-          margin-top: 12px;
-        }
-
-        .product-title {
-          font-size: 1.2rem;
-          margin-bottom: 0.5rem;
-        }
-
-        .description {
-          font-size: 0.95rem;
-          margin-bottom: 0.75rem;
-        }
-
-        .price {
-          font-weight: bold;
-          margin-bottom: 0.75rem;
-        }
-
-        .modal-overlay {
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: rgba(0, 0, 0, 0.4);
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          z-index: 1000;
-        }
-
-        .modal-box {
-          background: #fff;
-          padding: 24px;
-          border-radius: 8px;
-          max-width: 400px;
-          width: 90%;
-          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-        }
-
-        .gap-2 > * {
-          margin-left: 8px;
-        }
-
-        .gap-2 > *:first-child {
-          margin-left: 0;
-        }
-      `}</style>
       </div>
       <link rel="stylesheet" href="/css/market.css" />
     </div>
-
   );
 };
 
