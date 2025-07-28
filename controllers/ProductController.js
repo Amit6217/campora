@@ -14,6 +14,11 @@ module.exports.index = async (req, res) => {
 // Create a new product listing
 module.exports.create = async (req, res) => {
   try {
+    // Check if user is authenticated
+    if (!req.user) {
+      return res.status(401).json({ error: "Unauthorized: Please log in." });
+    }
+
     const { name, description, price, phone, category,isActive } = req.body;
     const missingFields = [];
     if (!name) missingFields.push("Name");
