@@ -23,6 +23,7 @@ import Freelancer from "./pages/Freelancer";
 import FreshersGuide from "./pages/FreshersGuide";
 import AllOurProduct from "./pages/AllOurProduct";
 import AboutUs from "./pages/AboutUs";
+import ProductDetail from "./pages/ProductDetail";
 
 // Admin Pages
 import AdminLogin from "./pages/Admin/AdminLogin";
@@ -149,6 +150,7 @@ function AppContent() {
             </ProtectedRoute>
           }
         />
+        <Route path="/marketplace/product/:id" element={<ProductDetail />} />
       </Route>
 
       {/* ========= Admin Layout ========= */}

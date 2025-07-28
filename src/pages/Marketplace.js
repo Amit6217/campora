@@ -87,37 +87,52 @@ const MarketPlace = () => {
     }
   }, [successMessage]);
 
-  const ProductCard = ({ product, isRental = true, onDelete }) => (
-    <div className="product-card col-lg-3 col-md-4 col-6">
-      <div className="product-image">
-        <img src={product.imageUrl} alt={product.name} />
-        <span className="category-badge">{product.category}</span>
-      </div>
-      <div className="product-info">
-        <h3 className="product-title">{product.name}</h3>
-        <p className="description">{product.description}</p>
-        <div className="price">
-          ₹{product.price}
-          {isRental && product.rentalPeriod
-            ? ` (/${product.rentalPeriod})`
-            : ""}
+  const ProductCard = ({ product, isRental = true, onDelete }) => {
+    const navigate = useNavigate();
+    const handleCardClick = (e) => {
+      // Prevent navigation if clicking the WhatsApp button
+      if (e.target.closest('.contact-seller')) return;
+      navigate(`/marketplace/product/${product._id}`);
+    };
+
+    return (
+      <div
+        className="product-card col-lg-3 col-md-4 col-6"
+        style={{ cursor: "pointer" }}
+        onClick={handleCardClick}
+      >
+        <div className="product-image">
+          <img src={product.imageUrl} alt={product.name} />
+          <span className="category-badge">{product.category}</span>
         </div>
-        <a
-          href={`https://wa.me/${product.phone}?text=${encodeURIComponent(
-            `Hi, I am interested in your ${product.name} listed on Campora Marketplace for price ₹${product.price}. Is it still available?`
-          )}`} className="btn btn-success contact-seller"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <i className="fab fa-whatsapp me-2"></i>Contact Seller
-        </a>
-        {isAdmin ||
-          (currentUser &&
-            product.owner &&
-            product.owner._id === currentUser._id)}
+        <div className="product-info">
+          <h3 className="product-title">{product.name}</h3>
+          <p className="description">{product.description}</p>
+          <div className="price">
+            ₹{product.price}
+            {isRental && product.rentalPeriod
+              ? ` (/${product.rentalPeriod})`
+              : ""}
+          </div>
+          <a
+            href={`https://wa.me/${product.phone}?text=${encodeURIComponent(
+              `Hi, I am interested in your ${product.name} listed on Campora Marketplace for price ₹${product.price}. Is it still available?`
+            )}`}
+            className="btn btn-success contact-seller"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={e => e.stopPropagation()}
+          >
+            <i className="fab fa-whatsapp me-2"></i>Contact Seller
+          </a>
+          {isAdmin ||
+            (currentUser &&
+              product.owner &&
+              product.owner._id === currentUser._id)}
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   const faqItems = [
     {
