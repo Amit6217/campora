@@ -32,26 +32,6 @@ router.get("/approved", async (req, res) => {
   }
 });
 
-// ============ GET: All freelancers (admin only) ============
-router.get("/",isLoggedIn, isAdmin, async (req, res) => {
-  try {
-    const freelancers = await Freelancer.find();
-    res.json({ success: true, freelancers });
-  } catch (err) {
-    res.status(500).json({ success: false, message: "Error fetching freelancers" });
-  }
-});
-
-// ============ GET: Pending freelancers ============
-router.get("/pending",isLoggedIn, isAdmin, async (req, res) => {
-  try {
-    const pending = await Freelancer.find({ status: "pending" }).sort({ createdAt: -1 });
-    res.json({ success: true, freelancers: pending });
-  } catch (err) {
-    res.status(500).json({ success: false, message: "Error fetching pending freelancers" });
-  }
-});
-
 // ============ POST: Apply as freelancer ============
 router.post("/apply", upload.single("avatar"), async (req, res) => {
   try {
@@ -84,6 +64,26 @@ router.post("/apply", upload.single("avatar"), async (req, res) => {
   } catch (err) {
     console.error("💥 Error in /freelancer/apply:", err);
     res.status(500).json({ success: false, message: "Error submitting application" });
+  }
+});
+
+// ============ GET: All freelancers (admin only) ============
+router.get("/",isLoggedIn, isAdmin, async (req, res) => {
+  try {
+    const freelancers = await Freelancer.find();
+    res.json({ success: true, freelancers });
+  } catch (err) {
+    res.status(500).json({ success: false, message: "Error fetching freelancers" });
+  }
+});
+
+// ============ GET: Pending freelancers ============
+router.get("/pending",isLoggedIn, isAdmin, async (req, res) => {
+  try {
+    const pending = await Freelancer.find({ status: "pending" }).sort({ createdAt: -1 });
+    res.json({ success: true, freelancers: pending });
+  } catch (err) {
+    res.status(500).json({ success: false, message: "Error fetching pending freelancers" });
   }
 });
 

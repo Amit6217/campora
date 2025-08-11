@@ -12,10 +12,7 @@ const app = express();
 // ====== Routes ======
 const authRoutes = require("./routes/auth");
 const marketplaceRoutes = require("./routes/marketplace");
-const libraryRoutes = require("./routes/library");
-const freshersGuideRoutes = require("./routes/freshersguide");
 const freelancerRoutes = require("./routes/freelancerRoutes");
-const clubsRoutes = require("./routes/clubs");
 const botRoutes = require("./routes/bot");
 const adminUsersRoutes = require("./routes/adminUsers");
 
@@ -33,27 +30,6 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "public")));
-
-// ====== Helmet CSP Settings (Optional) ======
-app.use(
-  helmet({
-    contentSecurityPolicy: {
-      directives: {
-        defaultSrc: ["'self'"],
-        scriptSrc: [
-          "'self'",
-          "'unsafe-inline'",
-          "'unsafe-eval'",
-          "https://cdn.jsdelivr.net",
-          "https://code.jquery.com",
-        ],
-        styleSrc: ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net"],
-        imgSrc: ["'self'", "data:", "https:"],
-        connectSrc: ["'self'", process.env.CORS_ORIGIN],
-      },
-    },
-  })
-);
 
 // ====== CORS (Very Important for Cookies) ======
 app.use(
@@ -77,14 +53,11 @@ app.use("/admin/marketplace", marketplaceRoutes);
 app.use("/admin/freelancer", freelancerRoutes);
 app.use("/freelancer", freelancerRoutes);
 app.use("/marketplace", marketplaceRoutes);
-app.use("/library", libraryRoutes);
-app.use("/freshersguide", freshersGuideRoutes);
-app.use("/clubs", clubsRoutes);
 app.use("/bot", botRoutes);
 
 // ====== Root Route ======
 app.get("/", (req, res) => {
-  res.status(200).json({ message: "🚀 Welcome to MNIT Hub API" });
+  res.status(200).json({ message: "🚀 Welcome to Campora API" });
 });
 
 // ====== 404 Handler ======

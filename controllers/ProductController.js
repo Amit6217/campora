@@ -19,7 +19,7 @@ module.exports.create = async (req, res) => {
       return res.status(401).json({ error: "Unauthorized: Please log in." });
     }
 
-    const { name, description, price, phone, category,isActive } = req.body;
+    const { name, description, price, phone, category, isActive } = req.body;
     const missingFields = [];
     if (!name) missingFields.push("Name");
     if (!description) missingFields.push("Description");
@@ -48,13 +48,12 @@ module.exports.create = async (req, res) => {
     });
 
     await product.save();
-    res.redirect("/admin/marketplace/our-products");
+    res
+      .status(201)
+      .json({ message: "Product created successfully", product });
   } catch (err) {
-    console.error("Error creating product:", err);
-    res.status(500).render("marketplace/create", {
-      type: "our-product",
-      error: "Failed to create product.",
-    });
+    console.error("Error creating Our Product:", err);
+    res.status(500).json({ error: "Failed to Our Product" });
   }
 };
 
