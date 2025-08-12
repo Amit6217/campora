@@ -14,7 +14,7 @@ const AdminMarketplaceListingItem = () => {
     category: "",
     price: "",
     condition: "",
-    image: null,
+    images: null,
     phone: "",
     author: "",
     rentalPeriod: "",
@@ -60,9 +60,10 @@ const AdminMarketplaceListingItem = () => {
       data.append("category", formData.category);
       data.append("isActive", formData.isActive);
 
-      // Append image file if exists
-      if (formData.image) {
-        data.append("image", formData.image);
+      if (formData.images && formData.images.length > 0) {
+        formData.images.forEach((img) => {
+          data.append("images", img);
+        });
       }
 
       // Type-specific fields
@@ -101,7 +102,7 @@ const AdminMarketplaceListingItem = () => {
           const errData = await response.json();
           if (errData.error) errMsg = errData.error;
           else if (errData.message) errMsg = errData.message;
-        } catch {}
+        } catch { }
         throw new Error(errMsg);
       }
 
@@ -115,7 +116,7 @@ const AdminMarketplaceListingItem = () => {
         category: "",
         price: "",
         condition: "",
-        image: null,
+        images: null,
         phone: "",
         author: "",
         rentalPeriod: "",
@@ -144,9 +145,8 @@ const AdminMarketplaceListingItem = () => {
               <label className="form-label">Product Name</label>
               <input
                 type="text"
-                className={`form-control ${
-                  validated && !formData.name ? "is-invalid" : ""
-                }`}
+                className={`form-control ${validated && !formData.name ? "is-invalid" : ""
+                  }`}
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
@@ -167,9 +167,8 @@ const AdminMarketplaceListingItem = () => {
             <div className="mb-3">
               <label className="form-label">Category</label>
               <select
-                className={`form-select ${
-                  validated && !formData.category ? "is-invalid" : ""
-                }`}
+                className={`form-select ${validated && !formData.category ? "is-invalid" : ""
+                  }`}
                 name="category"
                 value={formData.category}
                 onChange={handleChange}
@@ -187,9 +186,8 @@ const AdminMarketplaceListingItem = () => {
               <label className="form-label">Price (₹)</label>
               <input
                 type="number"
-                className={`form-control ${
-                  validated && !formData.price ? "is-invalid" : ""
-                }`}
+                className={`form-control ${validated && !formData.price ? "is-invalid" : ""
+                  }`}
                 name="price"
                 min="0"
                 value={formData.price}
@@ -201,9 +199,8 @@ const AdminMarketplaceListingItem = () => {
             <div className="mb-3">
               <label className="form-label">Condition</label>
               <select
-                className={`form-select ${
-                  validated && !formData.condition ? "is-invalid" : ""
-                }`}
+                className={`form-select ${validated && !formData.condition ? "is-invalid" : ""
+                  }`}
                 name="condition"
                 value={formData.condition}
                 onChange={handleChange}
@@ -219,31 +216,52 @@ const AdminMarketplaceListingItem = () => {
               <div className="invalid-feedback">Please select condition</div>
             </div>
             <div className="mb-3">
-              <label className="form-label">Product Image</label>
+              <label className="form-label">Product Images (up to 4)</label>
               <input
                 type="file"
-                className={`form-control ${
-                  validated && !formData.image ? "is-invalid" : ""
-                }`}
-                name="image"
+                className={`form-control ${validated && (!formData.images || formData.images.length === 0) ? "is-invalid" : ""}`}
+                name="images"
                 accept="image/*"
-                onChange={handleChange}
+                multiple
+                onChange={(e) => {
+                  const files = Array.from(e.target.files).slice(0, 4); // limit to 4 images
+                  setFormData((prev) => ({
+                    ...prev,
+                    images: files,
+                  }));
+                }}
                 required
               />
-              <div className="invalid-feedback">
-                Please upload product image
-              </div>
+              <div className="invalid-feedback">Please upload at least 1 image (max 4 allowed)</div>
+
+              {/* Preview selected images */}
+              {formData.images && formData.images.length > 0 && (
+                <div className="d-flex gap-2 mt-2 flex-wrap">
+                  {formData.images.map((file, idx) => (
+                    <img
+                      key={idx}
+                      src={URL.createObjectURL(file)}
+                      alt={`preview-${idx}`}
+                      style={{
+                        width: "60px",
+                        height: "60px",
+                        objectFit: "cover",
+                        borderRadius: "5px",
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
             <div className="mb-3">
               <label className="form-label">Contact Number</label>
               <input
                 type="tel"
-                className={`form-control ${
-                  validated &&
-                  (!formData.phone || !/^\d{10}$/.test(formData.phone))
+                className={`form-control ${validated &&
+                    (!formData.phone || !/^\d{10}$/.test(formData.phone))
                     ? "is-invalid"
                     : ""
-                }`}
+                  }`}
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
@@ -270,9 +288,8 @@ const AdminMarketplaceListingItem = () => {
               <label className="form-label">Book Name</label>
               <input
                 type="text"
-                className={`form-control ${
-                  validated && !formData.name ? "is-invalid" : ""
-                }`}
+                className={`form-control ${validated && !formData.name ? "is-invalid" : ""
+                  }`}
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
@@ -303,9 +320,8 @@ const AdminMarketplaceListingItem = () => {
             <div className="mb-3">
               <label className="form-label">Category</label>
               <select
-                className={`form-select ${
-                  validated && !formData.category ? "is-invalid" : ""
-                }`}
+                className={`form-select ${validated && !formData.category ? "is-invalid" : ""
+                  }`}
                 name="category"
                 value={formData.category}
                 onChange={handleChange}
@@ -323,9 +339,8 @@ const AdminMarketplaceListingItem = () => {
               <label className="form-label">Rental Price (₹)</label>
               <input
                 type="number"
-                className={`form-control ${
-                  validated && !formData.price ? "is-invalid" : ""
-                }`}
+                className={`form-control ${validated && !formData.price ? "is-invalid" : ""
+                  }`}
                 name="price"
                 min="0"
                 value={formData.price}
@@ -337,9 +352,8 @@ const AdminMarketplaceListingItem = () => {
             <div className="mb-3">
               <label className="form-label">Rental Period</label>
               <select
-                className={`form-select ${
-                  validated && !formData.rentalPeriod ? "is-invalid" : ""
-                }`}
+                className={`form-select ${validated && !formData.rentalPeriod ? "is-invalid" : ""
+                  }`}
                 name="rentalPeriod"
                 value={formData.rentalPeriod}
                 onChange={handleChange}
@@ -357,31 +371,52 @@ const AdminMarketplaceListingItem = () => {
               </div>
             </div>
             <div className="mb-3">
-              <label className="form-label">Book Cover Image</label>
+              <label className="form-label">Product Images (up to 4)</label>
               <input
                 type="file"
-                className={`form-control ${
-                  validated && !formData.image ? "is-invalid" : ""
-                }`}
-                name="image"
+                className={`form-control ${validated && (!formData.images || formData.images.length === 0) ? "is-invalid" : ""}`}
+                name="images"
                 accept="image/*"
-                onChange={handleChange}
+                multiple
+                onChange={(e) => {
+                  const files = Array.from(e.target.files).slice(0, 4); // limit to 4 images
+                  setFormData((prev) => ({
+                    ...prev,
+                    images: files,
+                  }));
+                }}
                 required
               />
-              <div className="invalid-feedback">
-                Please upload book cover image
-              </div>
+              <div className="invalid-feedback">Please upload at least 1 image (max 4 allowed)</div>
+
+              {/* Preview selected images */}
+              {formData.images && formData.images.length > 0 && (
+                <div className="d-flex gap-2 mt-2 flex-wrap">
+                  {formData.images.map((file, idx) => (
+                    <img
+                      key={idx}
+                      src={URL.createObjectURL(file)}
+                      alt={`preview-${idx}`}
+                      style={{
+                        width: "60px",
+                        height: "60px",
+                        objectFit: "cover",
+                        borderRadius: "5px",
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
             <div className="mb-3">
               <label className="form-label">Contact Number</label>
               <input
                 type="tel"
-                className={`form-control ${
-                  validated &&
-                  (!formData.phone || !/^\d{10}$/.test(formData.phone))
+                className={`form-control ${validated &&
+                    (!formData.phone || !/^\d{10}$/.test(formData.phone))
                     ? "is-invalid"
                     : ""
-                }`}
+                  }`}
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
@@ -410,9 +445,8 @@ const AdminMarketplaceListingItem = () => {
               <label className="form-label">Product Name</label>
               <input
                 type="text"
-                className={`form-control ${
-                  validated && !formData.name ? "is-invalid" : ""
-                }`}
+                className={`form-control ${validated && !formData.name ? "is-invalid" : ""
+                  }`}
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
@@ -435,9 +469,8 @@ const AdminMarketplaceListingItem = () => {
             <div className="mb-3">
               <label className="form-label">Category</label>
               <select
-                className={`form-select ${
-                  validated && !formData.category ? "is-invalid" : ""
-                }`}
+                className={`form-select ${validated && !formData.category ? "is-invalid" : ""
+                  }`}
                 name="category"
                 value={formData.category}
                 onChange={handleChange}
@@ -451,28 +484,49 @@ const AdminMarketplaceListingItem = () => {
               <div className="invalid-feedback">Please select category</div>
             </div>
             <div className="mb-3">
-              <label className="form-label">Product Image</label>
+              <label className="form-label">Product Images (up to 4)</label>
               <input
                 type="file"
-                className={`form-control ${
-                  validated && !formData.image ? "is-invalid" : ""
-                }`}
-                name="image"
+                className={`form-control ${validated && (!formData.images || formData.images.length === 0) ? "is-invalid" : ""}`}
+                name="images"
                 accept="image/*"
-                onChange={handleChange}
+                multiple
+                onChange={(e) => {
+                  const files = Array.from(e.target.files).slice(0, 4); // limit to 4 images
+                  setFormData((prev) => ({
+                    ...prev,
+                    images: files,
+                  }));
+                }}
                 required
               />
-              <div className="invalid-feedback">
-                Please upload product image
-              </div>
+              <div className="invalid-feedback">Please upload at least 1 image (max 4 allowed)</div>
+
+              {/* Preview selected images */}
+              {formData.images && formData.images.length > 0 && (
+                <div className="d-flex gap-2 mt-2 flex-wrap">
+                  {formData.images.map((file, idx) => (
+                    <img
+                      key={idx}
+                      src={URL.createObjectURL(file)}
+                      alt={`preview-${idx}`}
+                      style={{
+                        width: "60px",
+                        height: "60px",
+                        objectFit: "cover",
+                        borderRadius: "5px",
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
             <div className="mb-3">
               <label className="form-label">Price (₹)</label>
               <input
                 type="number"
-                className={`form-control ${
-                  validated && !formData.price ? "is-invalid" : ""
-                }`}
+                className={`form-control ${validated && !formData.price ? "is-invalid" : ""
+                  }`}
                 name="price"
                 min="0"
                 value={formData.price}
@@ -485,12 +539,11 @@ const AdminMarketplaceListingItem = () => {
               <label className="form-label">Contact Number</label>
               <input
                 type="tel"
-                className={`form-control ${
-                  validated &&
-                  (!formData.phone || !/^\d{10}$/.test(formData.phone))
+                className={`form-control ${validated &&
+                    (!formData.phone || !/^\d{10}$/.test(formData.phone))
                     ? "is-invalid"
                     : ""
-                }`}
+                  }`}
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
@@ -532,8 +585,8 @@ const AdminMarketplaceListingItem = () => {
                   {loading
                     ? "Submitting..."
                     : type === "book"
-                    ? "List Book"
-                    : "List Item"}
+                      ? "List Book"
+                      : "List Item"}
                 </button>
               </form>
             </div>

@@ -14,7 +14,7 @@ const ProductCard = ({
   return (
     <div className="product-card">
       <div className="product-image">
-        <img src={product.imageUrl} alt={product.name} />
+        <img src={product.images[0]} alt={product.name} />
         <span className="category-badge">
           {isRental ? "Book" : product.category || "Resell"}
         </span>

@@ -102,7 +102,7 @@ const MarketPlace = () => {
         onClick={handleCardClick}
       >
         <div className="product-image">
-          <img src={product.imageUrl} alt={product.name} />
+          <img src={product.images[0]} alt={product.name} />
           <span className="category-badge">{product.category}</span>
         </div>
         <div className="product-info">

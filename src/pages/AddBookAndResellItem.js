@@ -15,7 +15,7 @@ const AddUserProductForm = () => {
     category: "",
     price: "",
     condition: "",
-    image: null,
+    images: null,
     phone: "",
     author: "",
     rentalPeriod: "",
@@ -61,8 +61,10 @@ const AddUserProductForm = () => {
       data.append("category", formData.category);
       data.append("isActive", formData.isActive);
 
-      if (formData.image) {
-        data.append("image", formData.image);
+      if (formData.images && formData.images.length > 0) {
+        formData.images.forEach((img) => {
+          data.append("images", img);
+        });
       }
 
       if (type === "resell") {
@@ -92,7 +94,7 @@ const AddUserProductForm = () => {
         try {
           const errData = await response.json();
           errMsg = errData?.message || errData?.error || errMsg;
-        } catch {}
+        } catch { }
         throw new Error(errMsg);
       }
 
@@ -140,7 +142,7 @@ const AddUserProductForm = () => {
             <label className="form-label">Author</label>
             <input
               type="text"
-            className={`form-select ${validated && !formData.author ? "is-invalid" : ""}`}
+              className={`form-select ${validated && !formData.author ? "is-invalid" : ""}`}
               name="author"
               value={formData.author}
               onChange={handleChange}
@@ -163,46 +165,46 @@ const AddUserProductForm = () => {
           <div className="invalid-feedback">Please provide brif description</div>
         </div>
 
-        {isBook &&(
+        {isBook && (
           <div className="mb-3">
-          <label className="form-label">Category</label>
-          <select
-            className={`form-select ${validated && !formData.category ? "is-invalid" : ""}`}
-            name="category"
-            value={formData.category}
-            onChange={handleChange}
-            required
-          >
-            <option value="">Select Category</option>
-            <option value="Academics">Academics</option>
-            <option value="Fiction">Fiction</option>
-            <option value="Non-Fiction">Non-Fiction</option>
-            <option value="Others">Others</option>
-          </select>
-          <div className="invalid-feedback">Please select category</div>
-        </div>
+            <label className="form-label">Category</label>
+            <select
+              className={`form-select ${validated && !formData.category ? "is-invalid" : ""}`}
+              name="category"
+              value={formData.category}
+              onChange={handleChange}
+              required
+            >
+              <option value="">Select Category</option>
+              <option value="Academics">Academics</option>
+              <option value="Fiction">Fiction</option>
+              <option value="Non-Fiction">Non-Fiction</option>
+              <option value="Others">Others</option>
+            </select>
+            <div className="invalid-feedback">Please select category</div>
+          </div>
         )}
 
-        {!isBook &&(
+        {!isBook && (
           <div className="mb-3">
-          <label className="form-label">Category</label>
-          <select
-            className={`form-select ${validated && !formData.category ? "is-invalid" : ""}`}
-            name="category"
-            value={formData.category}
-            onChange={handleChange}
-            required
-          >
-            <option value="">Select Category</option>
-            <option value="Electronics">Electronics</option>
-            <option value="Stationery">Stationery</option>
-            <option value="Sports">Sports</option>
-            <option value="Clothings">Clothings</option>
-            <option value="Cosmetics">Cosmetics</option>
-            <option value="Others">Others</option>
-          </select>
-          <div className="invalid-feedback">Please select category</div>
-        </div>
+            <label className="form-label">Category</label>
+            <select
+              className={`form-select ${validated && !formData.category ? "is-invalid" : ""}`}
+              name="category"
+              value={formData.category}
+              onChange={handleChange}
+              required
+            >
+              <option value="">Select Category</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Stationery">Stationery</option>
+              <option value="Sports">Sports</option>
+              <option value="Clothings">Clothings</option>
+              <option value="Cosmetics">Cosmetics</option>
+              <option value="Others">Others</option>
+            </select>
+            <div className="invalid-feedback">Please select category</div>
+          </div>
         )}
 
         {isBook && (
@@ -260,27 +262,50 @@ const AddUserProductForm = () => {
             <div className="invalid-feedback">Please select condition</div>
           </div>
         )}
-
         <div className="mb-3">
-          <label className="form-label">Product Image</label>
+          <label className="form-label">Product Images (up to 4)</label>
           <input
             type="file"
-            className={`form-control ${validated && !formData.image ? "is-invalid" : ""}`}
-            name="image"
+            className={`form-control ${validated && (!formData.images || formData.images.length === 0) ? "is-invalid" : ""}`}
+            name="images"
             accept="image/*"
-            onChange={handleChange}
+            multiple
+            onChange={(e) => {
+              const files = Array.from(e.target.files).slice(0, 4); // limit to 4 images
+              setFormData((prev) => ({
+                ...prev,
+                images: files,
+              }));
+            }}
             required
           />
-          <div className="invalid-feedback">Please upload image</div>
-        </div>
+          <div className="invalid-feedback">Please upload at least 1 image (max 4 allowed)</div>
 
+          {/* Preview selected images */}
+          {formData.images && formData.images.length > 0 && (
+            <div className="d-flex gap-2 mt-2 flex-wrap">
+              {formData.images.map((file, idx) => (
+                <img
+                  key={idx}
+                  src={URL.createObjectURL(file)}
+                  alt={`preview-${idx}`}
+                  style={{
+                    width: "60px",
+                    height: "60px",
+                    objectFit: "cover",
+                    borderRadius: "5px",
+                  }}
+                />
+              ))}
+            </div>
+          )}
+        </div>
         <div className="mb-3">
           <label className="form-label">Contact Number</label>
           <input
             type="tel"
-            className={`form-control ${
-              validated && (!formData.phone || !/^\d{10}$/.test(formData.phone)) ? "is-invalid" : ""
-            }`}
+            className={`form-control ${validated && (!formData.phone || !/^\d{10}$/.test(formData.phone)) ? "is-invalid" : ""
+              }`}
             name="phone"
             value={formData.phone}
             onChange={handleChange}
@@ -316,8 +341,8 @@ const AddUserProductForm = () => {
                   {loading
                     ? "Submitting..."
                     : type === "book"
-                    ? "List Book"
-                    : "List Item"}
+                      ? "List Book"
+                      : "List Item"}
                 </button>
               </form>
             </div>
