@@ -44,12 +44,15 @@ const validateProduct = [
         .matches(/^[0-9]{10}$/)
         .withMessage('Phone number must be 10 digits'),
     
-    body('product.imageUrl')
-        .trim()
-        .notEmpty()
-        .withMessage('Image URL is required')
-        .isURL()
-        .withMessage('Invalid image URL'),
+    body('product.images')
+        .isArray({ min: 1, max: 4 })
+        .withMessage('You must provide between 1 and 4 images')
+        .custom((images) => {
+            if (!images.every(img => /^https?:\/\/.+\..+/.test(img))) {
+                throw new Error('Each image must be a valid URL');
+            }
+            return true;
+        }),
 
     (req, res, next) => {
         const errors = validationResult(req);
@@ -64,13 +67,13 @@ const validateProduct = [
 module.exports = (req, res, next) => {
     const data = req.body.product;
     if (req.baseUrl.includes('resell')) {
-        if (!data || !data.name || !data.category || !data.price || !data.condition || !data.imageUrl || !data.phone) {
+        if (!data || !data.name || !data.category || !data.price || !data.condition || !data.images || !data.phone) {
             return res.status(400).send('All fields are required for resell product.');
         }
     } else if (req.baseUrl.includes('book-rentals')) {
-        if (!data || !data.name || !data.price || !data.rentalPeriod || !data.imageUrl || !data.phone) {
+        if (!data || !data.name || !data.price || !data.rentalPeriod || !data.images || !data.phone) {
             return res.status(400).send('All fields are required for book rental.');
         }
     }
     next();
-}; 
+};

@@ -57,7 +57,7 @@ router.get("/resell/create", (req, res) => {
 });
 router.post(
   "/resell",
-  upload.single("image"),
+  upload.array("images", 4),
   validateProduct,
   ResellProductController.create
 );
@@ -72,7 +72,7 @@ router.get("/book-rentals/create", (req, res) => {
 });
 router.post(
   "/book-rentals",
-  upload.single("image"),
+  upload.array("images", 4),
   validateProduct,
   BookRentalProductController.create
 );
@@ -85,7 +85,7 @@ router.get("/our-products", ProductController.index);
 router.get("/our-products/create", ProductController.renderNewForm);
 router.post(
   "/our-products",
-  upload.single("image"),
+  upload.array("images", 4),
   validateProduct,
   ProductController.create
 );

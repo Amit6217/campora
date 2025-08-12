@@ -7,7 +7,6 @@ module.exports.index = async (req, res) => {
       "owner",
       "username email"
     );
-    // const isAdmin = req.user && req.user.email === process.env.ADMIN_EMAIL;
     const isAdmin = req.user && req.user.role === "admin";
 
     res.status(200).json({
@@ -24,8 +23,7 @@ module.exports.index = async (req, res) => {
 // Create a new resell product
 module.exports.create = async (req, res) => {
   try {
-    const { name, description, category, price, condition, phone, isActive } =
-      req.body;
+    const { name, description, category, price, condition, phone, isActive } = req.body;
 
     const missingFields = [];
     if (!name) missingFields.push("Name");
@@ -34,11 +32,16 @@ module.exports.create = async (req, res) => {
     if (!condition) missingFields.push("Condition");
     if (!phone) missingFields.push("Contact Number");
     if (!isActive) missingFields.push("isActive");
-    if (!req.file) missingFields.push("Image");
+
+    // Handling multiple image uploads
+    const imagePaths = req.files ? req.files.map(file => file.path) : [];
+    if (imagePaths.length < 1 || imagePaths.length > 4) {
+      missingFields.push("Between 1 and 4 Images");
+    }
 
     if (missingFields.length > 0) {
       return res.status(400).json({
-        error: `Missing fields: ${missingFields.join(", ")}`,
+        error: `Missing or invalid fields: ${missingFields.join(", ")}`,
       });
     }
 
@@ -48,7 +51,7 @@ module.exports.create = async (req, res) => {
       category,
       price,
       condition,
-      imageUrl: req.file.path,
+      images: imagePaths,
       phone,
       isActive,
       owner: req.user._id,
@@ -70,16 +73,12 @@ module.exports.delete = async (req, res) => {
       return res.status(404).json({ error: "Product not found" });
     }
 
-    // const isAdmin = req.user && req.user.email === process.env.ADMIN_EMAIL;
     const isAdmin = req.user && req.user.role === "admin";
-
-    const isOwner =
-      req.user && product.owner.toString() === req.user._id.toString();
+    const isOwner = req.user && product.owner.toString() === req.user._id.toString();
 
     if (!req.user || (!isAdmin && !isOwner)) {
       return res.status(403).json({
-        error:
-          "Unauthorized. Only the listing owner or admin can delete this product.",
+        error: "Unauthorized. Only the listing owner or admin can delete this product.",
       });
     }
 
@@ -91,13 +90,12 @@ module.exports.delete = async (req, res) => {
   }
 };
 
+// Toggle product active status
 exports.toggleActiveStatus = async (req, res) => {
   try {
     const product = await ResellProduct.findById(req.params.id);
     if (!product) {
-      return res
-        .status(404)
-        .json({ success: false, message: "Product not found" });
+      return res.status(404).json({ success: false, message: "Product not found" });
     }
 
     product.isActive = !product.isActive;
@@ -110,8 +108,6 @@ exports.toggleActiveStatus = async (req, res) => {
     });
   } catch (error) {
     console.error("Toggle error:", error);
-    return res
-      .status(500)
-      .json({ success: false, message: "Internal server error" });
+    return res.status(500).json({ success: false, message: "Internal server error" });
   }
 };

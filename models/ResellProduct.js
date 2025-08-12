@@ -10,7 +10,16 @@ const ResellProductSchema = new Schema({
   price: { type: Number, required: true },
   condition: { type: String, default: "Good" },
   phone: { type: String, required: true },
-  imageUrl: { type: String, required: true },
+  images: {
+    type: [String],
+    validate: {
+      validator: function (val) {
+        return val.length <= 4;
+      },
+      message: "You can upload a maximum of 4 images."
+    },
+    required: true
+  },
   status: { type: String, default: "Available" },
 }, { timestamps: true });
 

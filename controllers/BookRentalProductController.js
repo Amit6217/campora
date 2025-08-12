@@ -40,7 +40,11 @@ module.exports.create = async (req, res) => {
     if (!phone) missingFields.push("Contact Number");
     if (!category) missingFields.push("Category");
     if (!isActive) missingFields.push("isActive");
-    if (!req.file) missingFields.push("Image");
+    // Handling multiple image uploads
+    const imagePaths = req.files ? req.files.map(file => file.path) : [];
+    if (imagePaths.length < 1 || imagePaths.length > 4) {
+      missingFields.push("Between 1 and 4 Images");
+    }
 
     if (missingFields.length > 0) {
       return res.status(400).json({
@@ -57,7 +61,7 @@ module.exports.create = async (req, res) => {
       phone,
       category,
       isActive,
-      imageUrl: req.file.path,
+      images: imagePaths,
       owner: req.user._id,
     });
 

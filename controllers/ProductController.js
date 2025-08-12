@@ -27,7 +27,11 @@ module.exports.create = async (req, res) => {
     if (!phone) missingFields.push("Contact Number");
     if (!category) missingFields.push("Category");
     if (!isActive) missingFields.push("isActive");
-    if (!req.file) missingFields.push("Image");
+    // Handling multiple image uploads
+    const imagePaths = req.files ? req.files.map(file => file.path) : [];
+    if (imagePaths.length < 1 || imagePaths.length > 4) {
+      missingFields.push("Between 1 and 4 Images");
+    }
 
     if (missingFields.length > 0) {
       return res.status(400).render("marketplace/create", {
@@ -39,7 +43,7 @@ module.exports.create = async (req, res) => {
     const product = new OurProduct({
       name,
       description,
-      imageUrl: req.file.path,
+      images:imagePaths,
       price,
       phone,
       category,
@@ -57,7 +61,6 @@ module.exports.create = async (req, res) => {
   }
 };
 
-// Delete a product (admin or owner only)
 // Delete a product (admin or owner only)
 module.exports.delete = async (req, res) => {
   try {

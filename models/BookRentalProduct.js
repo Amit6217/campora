@@ -7,7 +7,16 @@ const BookRentalProductSchema = new Schema({
   description: String,
   price: { type: Number, required: true },
   rentalPeriod: { type: String, required: true },
-  imageUrl: { type: String, required: true },
+  images: {
+    type: [String],
+    validate: {
+      validator: function (val) {
+        return val.length <= 4;
+      },
+      message: "You can upload a maximum of 4 images."
+    },
+    required: true
+  },
   category: { type: String, required: true },
   phone: { type: String, required: true },
   isActive: { type: Boolean, default: true },
