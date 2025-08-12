@@ -67,7 +67,7 @@ const Freelancer = () => {
       !formData.name ||
       !formData.category ||
       !formData.phone ||
-      !/^\d{10}$/.test(formData.phone)||
+      !/^\d{10}$/.test(formData.phone) ||
       !formData.email ||
       !formData.instagram
     ) {
@@ -160,19 +160,8 @@ const Freelancer = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-            <i className="fa-solid fa-envelope"></i>            </a>
-            {isAdmin && (
-              <button
-                className="btn btn-outline-danger btn-sm flex-fill"
-                onClick={() =>
-                  window.confirm(
-                    "Are you sure you want to delete this freelancer listing?"
-                  )
-                }
-              >
-                <i className="fas fa-trash me-1"></i>Delete
-              </button>
-            )}
+              <i className="fa-solid fa-envelope"></i>
+            </a>
           </div>
         </div>
       </div>
@@ -425,9 +414,9 @@ const Freelancer = () => {
                 type="tel"
                 name="phone"
                 className={`form-control mb-2 ${validated &&
-                    (!formData.phone || !/^\d{10}$/.test(formData.phone))
-                    ? "is-invalid"
-                    : ""
+                  (!formData.phone || !/^\d{10}$/.test(formData.phone))
+                  ? "is-invalid"
+                  : ""
                   }`}
                 placeholder="Phone Number"
                 value={formData.phone}
@@ -471,7 +460,7 @@ const Freelancer = () => {
           </div>
         </div>
       )}
-      <link href="/css/freelancer.css" rel="stylesheet"/>"
+      <link href="/css/freelancer.css" rel="stylesheet" />"
     </div>
   );
 };

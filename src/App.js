@@ -26,7 +26,6 @@ import AboutUs from "./pages/AboutUs";
 import ProductDetail from "./pages/ProductDetail";
 
 // Admin Pages
-import AdminLogin from "./pages/Admin/AdminLogin";
 import AdminNavbar from "./pages/Admin/AdminNavbar";
 import AdminMarketplace from "./pages/Admin/AdminMarketPlace";
 import AdminFreelancer from "./pages/Admin/AdminFreelancer";
@@ -34,15 +33,14 @@ import AdminMarketplaceListingItem from "./pages/Admin/Controller/AdminMarketpla
 import AdminMarketplaceOurProduct from "./pages/Admin/pages/AdminMarketplaceOurProduct";
 import AdminMarketplaceBook from "./pages/Admin/pages/AdminMarketplaceBook";
 import AdminMarketplaceResell from "./pages/Admin/pages/AdminMarketplaceResell";
-import AdminAllUsers from "./pages/Admin/pages/AdminAllUsers";
+import AdminAllUsers from "./pages/Admin/AdminAllUsers";
 
 // Protection
 import ProtectedRoute from "./components/ProtectedRoute";
 import AllBook from "./pages/AllBook";
 import AllResellItem from "./pages/AllResellItem";
 import AddUserProductForm from "./pages/AddBookAndResellItem";
-import AdminAddNewFreelancerCard from "./pages/Admin/Controller/AdminAddNewFreelancerCard";
-import AdminPendingFreelancers from "./pages/Admin/pages/AdminPendingFreelancers";
+import AdminPendingFreelancers from "./pages/Admin/AdminPendingFreelancers";
 
 function AppContent() {
   const { user, loading } = useAuth();
@@ -154,12 +152,11 @@ function AppContent() {
       </Route>
 
       {/* ========= Admin Layout ========= */}
-      <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin" element={<AdminLayout />}>
         <Route
           path="navbar"
           element={
-            <ProtectedRoute allowedRoles={["admin"]}>
+            <ProtectedRoute>
               <AdminNavbar />
             </ProtectedRoute>
           }
@@ -225,14 +222,6 @@ function AppContent() {
           element={
             <ProtectedRoute allowedRoles={["admin"]}>
               <AdminPendingFreelancers />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/addnew"
-          element={
-            <ProtectedRoute allowedRoles={["admin"]}>
-              <AdminAddNewFreelancerCard />
             </ProtectedRoute>
           }
         />

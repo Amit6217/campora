@@ -4,7 +4,7 @@ import { useAuth } from "../../contexts/AuthContext";
 
 const Navbar = ({
   children,
-  title = "MNIT Student Hub",
+  title = "Campora",
   // currentUser = null,
   flashMessages = {},
 }) => {
@@ -48,13 +48,19 @@ const Navbar = ({
         <div className="container">
           <Link className="navbar-brand d-flex align-items-center" to="/">
             <img
-              src="/images/mnitj-logo.webp"
-              alt="MNIT Logo"
-              height="40"
+              src="/images/campora-logo.png"
+              alt="Campora Logo"
+              height="55"
               className="me-2"
               loading="eager"
             />
-            <span className="d-none d-sm-inline">MNIT Hub</span>
+            <img
+              src="/images/campora-name.jpg"
+              alt="Campora name"
+              height="45"
+              className="me-2"
+              loading="eager"
+            />
           </Link>
           <button
             className="navbar-toggler"
@@ -70,13 +76,8 @@ const Navbar = ({
           <div className="collapse navbar-collapse" id="navbarNav">
             <ul className="navbar-nav ms-auto align-items-center">
               <li className="nav-item">
-                <Link className="nav-link" to="/admin/pending-freelancers">
-                  <i className="fas fa-store"></i> Pending Approval
-                </Link>
-              </li>
-              <li className="nav-item">
                 <Link className="nav-link" to="/admin/all-users">
-                  <i className="fas fa-store"></i> All Accounts
+                  <i className="fas fa-users"></i> All Accounts
                 </Link>
               </li>
               <li className="nav-item">
@@ -84,7 +85,11 @@ const Navbar = ({
                   <i className="fas fa-store"></i> Marketplace
                 </Link>
               </li>
-
+              <li className="nav-item">
+                <Link className="nav-link" to="/admin/pending-freelancers">
+                  <i class="fa-solid fa-hourglass-half"></i> Pending Approval
+                </Link>
+              </li>
               <li className="nav-item">
                 <Link className="nav-link" to="/admin/freelancer">
                   <i className="fas fa-user-tie"></i> Campus Freelance

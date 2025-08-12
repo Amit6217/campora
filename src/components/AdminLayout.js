@@ -3,15 +3,11 @@ import React from "react";
 import { Outlet } from "react-router-dom";
 import AdminNavbar from "../pages/Admin/AdminNavbar";
 
-const AdminLayout = () => {
-  return (
-    <>
-      <AdminNavbar />
-      <main className="container mt-4">
-        <Outlet />
-      </main>
-    </>
-  );
-};
+const AdminLayout = () => (
+  <>
+    <AdminNavbar />
+    <Outlet /> {/* This renders the child route */}
+  </>
+);
 
 export default AdminLayout;

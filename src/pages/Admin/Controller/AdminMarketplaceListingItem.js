@@ -444,9 +444,8 @@ const AdminMarketplaceListingItem = () => {
                 required
               >
                 <option value="">Select Category</option>
-                <option value="Electronics">Electronics</option>
-                <option value="Stationery">Stationery</option>
-                <option value="Sports">Sports</option>
+                <option value="T-Shirts">T-Shirts</option>
+                <option value="Hoodies">Hoodies</option>
                 <option value="Others">Others</option>
               </select>
               <div className="invalid-feedback">Please select category</div>
