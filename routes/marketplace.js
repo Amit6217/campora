@@ -32,9 +32,9 @@ router.get("/product/:id", async (req, res) => {
 
   try {
     let product =
-      (await OurProduct.findById(id)) ||
-      (await BookRentalProduct.findById(id).populate("owner", "username")) ||
-      (await ResellProduct.findById(id).populate("owner", "username"));
+      (await OurProduct.findById(id).populate("owner")) ||
+      (await BookRentalProduct.findById(id).populate("owner")) ||
+      (await ResellProduct.findById(id).populate("owner"));
 
     if (!product) {
       return res.status(404).json({ message: "Product not found" });
