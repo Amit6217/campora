@@ -77,10 +77,10 @@ const ProductDetail = () => {
             {/* Contact Buttons */}
             <div className="d-flex justify-content-around">
               <a href={`mailto:${product.owner?.email}`} className="btn btn-primary">
-                📧 Email
+                <i class="fa-solid fa-envelope"></i> Email
               </a>
               <a href={`tel:${product.owner?.phone || product.phone}`} className="btn btn-outline-secondary">
-                📞 Call
+                <i class="fa-solid fa-phone"></i> Call
               </a>
               <a
                 href={`https://wa.me/+91${product.owner?.phone || product.phone}`}
@@ -88,7 +88,7 @@ const ProductDetail = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                💬 WhatsApp
+                <i className="fab fa-whatsapp"></i> WhatsApp
               </a>
             </div>
           </div>
