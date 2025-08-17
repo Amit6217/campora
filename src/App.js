@@ -69,6 +69,14 @@ function AppContent() {
         <Route index element={<Home />} />
         {/* Protected User Routes */}
         <Route
+          path="surprise"
+          element={
+            <ProtectedRoute allowedRoles={["user", "admin"]}>
+              <Home/>
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="library"
           element={
             <ProtectedRoute allowedRoles={["user", "admin"]}>
@@ -111,9 +119,7 @@ function AppContent() {
         <Route
           path="freelancer"
           element={
-            <ProtectedRoute allowedRoles={["user", "admin"]}>
-              <Freelancer />
-            </ProtectedRoute>
+            <Freelancer />
           }
         />
         <Route
@@ -235,7 +241,7 @@ function App() {
     <AuthProvider>
       <Router>
         <ScrollToTop />
-        <ChatbotWithLauncher />
+        {/* <ChatbotWithLauncher /> */}
         <AppContent />
       </Router>
     </AuthProvider>

@@ -1,9 +1,14 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 
 const Home = () => {
+  const [showOverlay, setShowOverlay] = useState(true);
+
   useEffect(() => {
+    // Optional: Remove overlay after a delay (e.g., 2 seconds)
+    // setTimeout(() => setShowOverlay(false), 2000);
+
     // Initialize any animations or effects that were in the original JS
     const observerOptions = {
       root: null,
@@ -111,10 +116,34 @@ const Home = () => {
     <>
       <Helmet>
         <title>Campora-one stop solution for MNIT Students</title>
-      </Helmet>      
-      
+      </Helmet>
       <div className="navbar-spacer"></div>
 
+      {/* Overlay: placed after navbar-spacer so navbar stays visible */}
+      {showOverlay && (
+        <div
+          style={{
+            position: 'fixed',
+            zIndex: 9999,
+            top: '70px',
+            left: 0,
+            width: '100vw',
+            height: 'calc(100vh - 56px)',
+            background: 'rgba(0,0,0,0.975)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#fff',
+            fontSize: 'clamp(1.2rem, 5vw, 2.5rem)', // 👈 responsive font size
+            fontWeight: 'bold',
+            letterSpacing: '2px',
+            textShadow: '0 2px 16px #000',
+            transition: 'opacity 0.5s',
+          }}
+        >
+          Will be revealed soon
+        </div>
+      )}
       {/* Hero Section */}
       <section className="hero-section">
         <div className="container">

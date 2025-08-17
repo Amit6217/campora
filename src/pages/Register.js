@@ -294,7 +294,7 @@ const Register = () => {
       >
         <div className="container">
           <div className="row justify-content-center align-items-center">
-            <div className="col-lg-5 col-md-6 mb-5 mb-md-0">
+            {/* <div className="col-lg-5 col-md-6 mb-5 mb-md-0">
               <div className="text-center text-white">
                 <h1
                   className="display-4 fw-bold mb-3"
@@ -339,7 +339,7 @@ const Register = () => {
                   </div>
                 </div>
               </div>
-            </div>
+            </div> */}
 
             <div className="col-lg-6 col-md-6">
               <div

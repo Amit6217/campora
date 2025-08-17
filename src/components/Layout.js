@@ -88,27 +88,27 @@ const Layout = ({
             <ul className="navbar-nav ms-auto align-items-center">
               <li className="nav-item">
                 <Link className="nav-link" to="/" onClick={handleNavLinkClick}>
-                  <i className="fas fa-home"></i> Home
+                  <i className="fas fa-home"></i> Home 
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/library" onClick={handleNavLinkClick}>
-                  <i className="fas fa-book"></i> Library
+                <Link className="nav-link" to="/surprise" onClick={handleNavLinkClick}>
+                  <i className="fas fa-book"></i> {/*Library*/} surprise 1
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/marketplace" onClick={handleNavLinkClick}>
-                  <i className="fas fa-store"></i> Marketplace
+                <Link className="nav-link" to="/surprise" onClick={handleNavLinkClick}>
+                  <i className="fas fa-store"></i> {/*Marketplace*/} surprise 2
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/freshersguide" onClick={handleNavLinkClick}>
-                  <i className="fas fa-graduation-cap"></i> Freshers Zone
+                <Link className="nav-link" to="/surprise" onClick={handleNavLinkClick}>
+                  <i className="fas fa-graduation-cap"></i> {/*Freshers Zone*/} surprise 3
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/clubs" onClick={handleNavLinkClick}>
-                  <i className="fas fa-users"></i> Clubs
+                <Link className="nav-link" to="/surprise" onClick={handleNavLinkClick}>
+                  <i className="fas fa-users"></i> {/*Clubs*/} surprise 4
                 </Link>
               </li>
               <li className="nav-item">
@@ -219,23 +219,23 @@ const Layout = ({
                   </Link>
                 </li>
                 <li>
-                  <Link to="/library" className="text-white">
-                    Library
+                  <Link to="/surprise" className="text-white">
+                    surprise 1
                   </Link>
                 </li>
                 <li>
-                  <Link to="/marketplace" className="text-white">
-                    Marketplace
+                  <Link to="/surprise" className="text-white">
+                    surprise 2
                   </Link>
                 </li>
                 <li>
-                  <Link to="/freshersguide" className="text-white">
-                    Freshers Zone
+                  <Link to="/surprise" className="text-white">
+                    surprise 3
                   </Link>
                 </li>
                 <li>
-                  <Link to="/clubs" className="text-white">
-                    Clubs & Sports
+                  <Link to="/surprise" className="text-white">
+                    surprise 4
                   </Link>
                 </li>
                 <li>
@@ -265,7 +265,7 @@ const Layout = ({
                 <li><a href="mailto:teamcampora@gmail.com">
                   <i className="fas fa-envelope me-3"></i> teamcampora@gmail.com
                 </a></li>
-                <li><a href="/AboutUs">
+                <li><a href="/surprise">
                   <i className="fas fa-users me-3"></i>
                   AboutUs</a></li>
 
