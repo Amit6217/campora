@@ -3,7 +3,7 @@ import axios from "axios";
 import { Helmet } from "react-helmet";
 
 const Freelancer = () => {
-  const [isAdmin] = useState(false);
+  // const [isAdmin] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
 
   const [freelancerData, setFreelancerData] = useState({});

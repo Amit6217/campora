@@ -9,7 +9,7 @@ import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import Layout from "./components/Layout";
 import AdminLayout from "./components/AdminLayout";
 import ScrollToTop from "./components/ScrollToTop";
-import ChatbotWithLauncher from "./components/ChatbotWithLauncher";
+// import ChatbotWithLauncher from "./components/ChatbotWithLauncher";
 
 // User Pages
 import Home from "./pages/Home";

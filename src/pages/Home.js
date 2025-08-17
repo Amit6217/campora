@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 
 const Home = () => {
-  const [showOverlay, setShowOverlay] = useState(true);
+  const [showOverlay] = useState(true);
 
   useEffect(() => {
     // Optional: Remove overlay after a delay (e.g., 2 seconds)
