@@ -24,7 +24,7 @@ const Freelancer = () => {
 
   const categories = [
     { key: "tutoring", name: "Tutor & Teachers", icon: "bi-book" },
-    { key: "development", name: "Web Developers", icon: "bi-code-slash" },
+    { key: "development", name: "Tech & Developers", icon: "bi-code-slash" },
     { key: "photography", name: "Photographer", icon: "bi-camera" },
     { key: "editor", name: "Video Editors", icon: "bi-film" },
     { key: "design", name: "Graphics & Canva Designers", icon: "bi-palette" },
@@ -195,7 +195,7 @@ const Freelancer = () => {
     {
       id: "faq3",
       question: "Is there any fee to use this platform?",
-      answer: 'No, Campus Freelance is completely free for MNIT students. Our goal is to help you connect and grow your skills and network.',
+      answer: '✅ Yes, registering and creating your profile is completely free.Freelancers can set their own charges for services. The payment terms are decided directly between the freelancer and the client.',
     },
     {
       id: "faq4",
