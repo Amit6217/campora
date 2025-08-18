@@ -1,0 +1,228 @@
+Filename: campora.txt
+
+## Hostels
+- ## College Essentials Checklist (Hostel)
+- * Hostel Life & Academics
+- * MNIT Merit Scholarship: Awarded to top-performing students each semester. Covers tuition and/or hostel fees. Check eligibility and apply through MNIT's portal.
+
+- # Campora Platform Overview
+Welcome to Campora, your one-stop platform for academic resources, campus life, and student services.
+- Connect, learn, and grow with the MNIT community.
+
+- ## Key Modules of Campora
+* Library: All about campus resources, books, and notes.
+- * Marketplace: Buy, sell, and explore campus essentials.
+- * Freshers Zone: Guides, tips, and hacks for freshers.
+- * Clubs and Sports: All about Clubs and Sports of MNIT.
+- * Campus Freelance: Find and offer freelance services within the campus.
+
+- # Discovering Jaipur: Tourist Attractions Near MNIT
+Explore these popular spots near MNIT Jaipur:
+* Hawa Mahal: The iconic Palace of Winds, a stunning example of Rajput architecture with its 953 windows.
+- It is 7.5 km from MNIT.
+- * Amber Fort: A magnificent fortress with stunning mirror work and intricate carvings, overlooking Maota Lake.
+- It is 11 km from MNIT.
+- * City Palace: A blend of Rajasthani and Mughal architecture, home to the royal family of Jaipur.
+- It is 8 km from MNIT.
+- * Jantar Mantar: The world's largest stone astronomical observatory with 19 architectural instruments.
+- It is 7.8 km from MNIT.
+- * Nahargarh Fort: Overlooking the Pink City, offering panoramic views and stunning sunset vistas.
+- It is 12 km from MNIT.
+- * Jal Mahal: A stunning palace floating in the middle of Man Sagar Lake.
+- It is 9 km from MNIT.
+- * Albert Hall Museum: The oldest museum in Rajasthan, showcasing rich cultural heritage.
+- It is 7.2 km from MNIT.
+- * Birla Mandir: A beautiful white marble temple dedicated to Lord Vishnu and Goddess Lakshmi.
+- It is 6.5 km from MNIT.
+- * Sambhar Lake: India's largest inland salt lake, famous for flamingos and salt production.
+- It is 80 km from MNIT.
+
+Q: # Campora Account Management
+## Registration
+To join the MNIT Community on Campora, you will need to provide the following details:
+* First Name
+* Last Name
+* MNIT Email (your.email@mnit.ac.in format)
+* Password (create)
+* Confirm Password
+* Branch (select)
+* Year (select)
+* Phone Number
+If you already have an account, you can sign in.
+## Sign In
+Welcome back to the MNIT Community. To sign in, enter your MNIT Email (your.email@mnit.ac.in format) and your password. Options are available for "Forgot Password?" and "Create Account" if you don't have one.
+
+- # Campora Library Portal
+Welcome Future Leaders of MNIT Jaipur!
+- This Academic Library Portal is designed exclusively for MNIT Jaipur students.
+- You can access study materials, books, and papers for all departments.
+- Campora also offers Previous Year Question Papers (PYQs) in the library sections, specifically for 1st-year students.
+
+## Available Departments/Branches
+* Institute Core
+* Computer Science and Engineering
+* Electronics and Communication Engineering
+* Mechanical Engineering
+* Civil Engineering
+* Electrical Engineering
+* Chemical Engineering
+* Metallurgical and Materials Engineering
+* Architecture
+* Artificial Intelligence and Data Engineering
+
+## Example Courses (Semesters 1 & 2)
+* Engineering Chemistry: 22CYT101
+* Mathematics I: 22MAT101
+* Basics of Electrical Eng.: 22EET107
+* Basics of Electronics Eng.: 22ECT102
+* Programming with Python: 22CST101
+* Environmental Science: 22CET102
+
+- # Campora Marketplace
+Welcome to MNIT Marketplace!
+- This is your one-stop marketplace for all campus needs.
+- You can discover new products, rent books, and resell your items.
+- Explore our products, book rentals, and resell sections to find what you need or list your own items.
+
+Q: ## How It Works
+1. Browse Items: Find what you need from thousands of listings.
+2. Contact Seller: Chat directly with sellers via WhatsApp.
+3. Meet & Buy: Meet on campus and complete the transaction.
+## Frequently Asked Questions (FAQ)
+* What can I do on the MNIT Marketplace? You can buy, sell, rent, or resell products and services within the MNIT community.
+* How do I list a product or book for rent? Just click on the "List a Product" or "Rent a Book" button in the relevant section, fill out the form, and your listing will appear for others to see and contact you.
+* Is the marketplace safe and exclusive to MNIT? Yes, only MNIT students and staff can access and list on the marketplace. All users are verified, and transactions are encouraged to be done on campus for safety.
+* How do I contact a seller or buyer? Each listing has WhatsApp and sometimes Instagram links. Click to connect directly and discuss your needs or offers!
+
+- # Campora Freshers Zone
+Welcome Freshers to MNIT Jaipur!
+- Your journey to excellence begins here.
+- Get ready to explore, learn, and grow in one of India's premier technical institutions.
+- ## College Essentials Checklist (Hostel)
+* Bedsheets: 2 sets
+* Pillow and Pillowcases
+* Blanket/Comforter
+* Mattress
+* Kitchen Essentials: Reusable Water Bottle, Non-perishable Snacks, Tumbler
+* Cleaning Supplies: Disinfectant Wipes, All-purpose Cleaner, Trash Bags, Broom & Dustpan
+* Stationery: Notebooks and Pens, Sticky Notes, Laptop and Charger, Study Lamp
+* Clothing: Casual Wear, Formal Outfit, Seasonal Clothing, Footwear Set
+* Toiletries: Toothbrush, Toothpaste, Shampoo, Soap, Face Wash, Towels (2-3), Deodorant
+
+- ## Guides for New Students (Learn from Your Seniors)
+* First Year Experience
+* Hostel Life & Academics
+* ERP & College Portal Guide:
+ * Login Guide: Learn how to access your ERP account and change your password.
+- * Document Upload: Step-by-step guide for uploading your documents and certificates.
+- * Course Registration: How to register for courses and check your academic progress.
+- ## Scholarships & Financial Aid
+* Scholarship Video Guide: Watch this quick guide to understand how scholarships work and get tips to boost your chances of success!
+- ### Recommended Scholarships
+* Bharti Airtel: Private
+* Reliance Foundation UG: Private
+* IOC, NTPC, Panasonic: Corporate
+* Tata / Sitaram Jindal / Concord: Private grants
+* FFE: Non-profit
+* AICTE Pragati / Saksham: Government
+* Inspire (DST): Government
+* NSP: Government portal
+
+- ### Scholarship Portals
+* National Scholarship Portal (NSP): Central hub for most government scholarships (SC/ST/OBC/Minority/Merit/EWS).
+- Check eligibility and apply online.
+- * MNIT Merit Scholarship: Awarded to top-performing students each semester.
+- Covers tuition and/or hostel fees.
+- Check eligibility and apply through MNIT's portal.
+- * State Government Scholarships: Many states offer scholarships for their residents (e.g., Rajasthan, UP, Bihar).
+- Check your state's portal for details and deadlines.
+- * Private Scholarships: Find scholarships from private organizations (e.g., Tata, Aditya Birla, Sitaram Jindal, etc.) on trusted portals like Buddy4Study.
+- * Useful Portals for Application: National Scholarship Portal, MNIT Scholarships, Buddy4Study, Gujarat State Portal, UP State Portal.
+- ## Find Your Tribe – Join Now!
+- * Entrepreneurship: Connect with startup founders, join pitch events.
+- * Tech Community: For coders, developers, and hackathon participants.
+- # Campora Clubs and Sports
+## Cultural Clubs
+Explore your talents, build leadership, and promote teamwork through MNIT's vibrant cultural clubs.
+- Top entries are showcased at the annual fest, Blitzschlag.
+- * Classical Music and Dance Club: Promotes Indian classical music and dance through performances and events.
+- Spic Macay events are also organized, inviting you to rediscover traditions.
+- * Creative Arts Club: Fosters a love for fine arts in both traditional and digital forms through sketching, exhibitions, workshops, and art competitions.
+- * Dance Club: Perform and learn various dance styles (excluding Indian classical), showcasing talent at national-level events.
+- Explore different variations from Jazz to contemporary.
+- * Debating Club: Sharpen your public speaking and critical thinking skills through discussions, extempore, and debates, empowering students with confidence and broad knowledge.
+- * Drama Club: Express yourself through theatrical performances, script writing, and stage productions.
+- Participate in inter-college drama competitions.
+- * Photography Club: Capture moments and tell stories through the lens.
+- Learn photography techniques, participate in photo walks, and showcase your work.
+- ### Cultural Club Secretaries
+* Name 1: General Secretary, Cultural Club.
+- "Join us to explore creativity and be part of our vibrant community!".
+- ## Technical Clubs
+Showcase your talent, lead, and innovate through MNIT's technical clubs.
+- Participate in SPHINX—our annual techno-management fest.
+- * Data Science Club: Increases campus awareness of data science.
+- Focuses on data mining, big data, data visualization, blockchain, machine learning, and AI through workshops and competitions.
+- * Web Development Club: Learn and apply web development skills through projects, workshops, and competitions.
+- Build responsive and dynamic websites.
+- * Robotics Club: Design, build, and program robots for various competitions and projects.
+- Learn about automation, AI, and engineering.
+- * - * Cybersecurity Club: Learn about cybersecurity, ethical hacking, and information security.
+- Participate in capture-the-flag competitions.
+- * AI & ML Club: Explore artificial intelligence and machine learning through hands-on projects, research, and industry collaboration.
+- ### Technical Club Secretaries
+* Name 1: General Secretary, Technical Club.
+- "Join us to explore technology and be part of our innovative community!".
+
+- ## Sports
+Stay active and competitive!
+- Join MNIT's sports clubs and teams for a healthy, energetic campus life.
+- * Basketball: Join the MNIT Basketball Club for regular practice, tournaments, and inter-college competitions.
+- All skill levels are welcome!
+- * Football: Join the MNIT Football Club for regular practice, tournaments, and inter-college competitions.
+- All skill levels are welcome!
+- * Volleyball: Join the MNIT Volleyball Club for regular practice, tournaments, and inter-college competitions.
+- All skill levels are welcome!
+- * Table Tennis: Join the MNIT Table Tennis Club for regular practice, tournaments, and inter-college competitions.
+- All skill levels are welcome!
+- * Athletics: Track and field events, marathons, and fitness training.
+- Represent MNIT in various athletic competitions.
+- * Swimming: Swimming training, competitions, and water sports activities.
+- Improve your technique and participate in aquatic events.
+- # Campora Campus Freelance
+Campus Freelance is a platform for MNIT students to offer and find freelance services within the campus community.
+- Whether you need a designer, coder, tutor, or any other skill, you can find help here!
+- ## How to Join as a Freelancer
+Simply click the "Join Now" button (on the platform), fill out your details, and you will get a confirmation mail regarding your approval or rejection.
+- You can showcase your skills, experience, and connect with others easily.
+- ## Fee Structure
+No, Campus Freelance is completely free for MNIT students.
+- Our goal is to help you connect and grow your skills and network.
+- ## How to Contact a Freelancer
+Each freelancer profile has WhatsApp and Instagram links.
+- Just click to connect directly and discuss your project or requirements!
+- ## Freelancer Registration Fields (for context)
+When registering as a freelancer, you would typically provide your Full Name, Email ID, Phone Number, Experience (in months), a section "About You", and a Profile Picture.
+- # About the Campora Team
+We are a passionate group of MNIT students dedicated to building the best campus experience platform.
+- Our mission is to connect, empower, and inspire the student community through technology and teamwork.
+- ## Our Team Members
+* Amit Kumar is  MNIT second year CSE student, Full Stack Developer.
+- * Rishi Kataria is MNIT second year CSE student, Full Stack Developer.
+- * Anshuman Singh is MNIT second year AIDE student, Associate Content Head, AI/ML enthusiast, and made the campora chatbot.
+- * Ritesh is MNIT second year Chemical student, UI/UX Designer & Marketing Head.
+- * Shivam Pareek is MNIT second year CSE student, Backend Developer.
+- # Contact Campora
+* Instagram: campora_online
+* Email: teamcampora@gmail.com
+
+- © 2025 Campora.
+- All rights reserved.
+
+## Detected Sections (automated)
+- Hostels
+- Freshers
+- Marketplace
+- Clubs
+- Library
+- Contacts

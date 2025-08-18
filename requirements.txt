@@ -1,0 +1,8 @@
+flask
+flask-cors
+langchain
+langchain_together
+chromadb
+python-dotenv
+gunicorn
+langchain-community
