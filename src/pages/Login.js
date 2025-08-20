@@ -39,11 +39,11 @@ const Login = () => {
     const newErrors = [];
 
     // Email validation
-    const emailPattern = /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/;
+    // const emailPattern = /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/;
     if (!formData.email) {
       newErrors.push("Email is required");
-    } else if (!emailPattern.test(formData.email)) {
-      newErrors.push("Please enter a valid MNIT email address");
+    // } else if (!emailPattern.test(formData.email)) {
+    //   newErrors.push("Please enter a valid MNIT email address");
     }
 
     // Password validation

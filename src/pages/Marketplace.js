@@ -137,7 +137,7 @@ const MarketPlace = () => {
   const faqItems = [
     {
       id: "faq1",
-      question: "What can I do on the MNIT Marketplace?",
+      question: "What can I do on the Campora Marketplace?",
       answer: "You can buy, sell, rent, or resell products and services within the MNIT community.Explore our products, book rentals, and resell sections to find what you need orlist your own items!",
     },
     {
@@ -167,7 +167,7 @@ const MarketPlace = () => {
       {/* Hero Header */}
       <header className="hero bubble-hero text-white d-flex align-items-center">
         <div className="container text-center">
-          <h1 className="fw-bold display-5 mb-3">Welcome to MNIT Marketplace!</h1>
+          <h1 className="fw-bold display-5 mb-3">Welcome to Campora Marketplace!</h1>
           <p className="mnit-subtitle mb-2">Your one-stop marketplace for all campus needs</p>
           <p>Discover new products, rent books, and resell your items</p>
         </div>

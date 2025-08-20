@@ -17,13 +17,16 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 import Library from "./pages/Library";
-import Marketplace from "./pages/Marketplace";
+// import Marketplace from "./pages/Marketplace";
 import Clubs from "./pages/Clubs";
 import Freelancer from "./pages/Freelancer";
-import FreshersGuide from "./pages/FreshersGuide";
+// import FreshersGuide from "./pages/FreshersGuide";
 import AllOurProduct from "./pages/AllOurProduct";
-import AboutUs from "./pages/AboutUs";
+// import AboutUs from "./pages/AboutUs";
 import ProductDetail from "./pages/ProductDetail";
+
+//surprise
+import Surprise from "./pages/Surprise"
 
 // Admin Pages
 import AdminNavbar from "./pages/Admin/AdminNavbar";
@@ -67,15 +70,8 @@ function AppContent() {
 
       <Route path="/" element={<Layout currentUser={user} />}>
         <Route index element={<Home />} />
+        <Route path="surprise" element={<Surprise/>}/>
         {/* Protected User Routes */}
-        <Route
-          path="surprise"
-          element={
-            <ProtectedRoute allowedRoles={["user", "admin"]}>
-              <Home/>
-            </ProtectedRoute>
-          }
-        />
         <Route
           path="library"
           element={
@@ -88,7 +84,8 @@ function AppContent() {
           path="marketplace"
           element={
             <ProtectedRoute allowedRoles={["user", "admin"]}>
-              <Marketplace />
+              {/* <Marketplace /> */}
+              <Surprise/>
             </ProtectedRoute>
           }
         />
@@ -119,7 +116,9 @@ function AppContent() {
         <Route
           path="freelancer"
           element={
-            <Freelancer />
+            <ProtectedRoute allowedRoles={["user", "admin"]}>
+              <Freelancer />
+            </ProtectedRoute>
           }
         />
         <Route
@@ -134,7 +133,8 @@ function AppContent() {
           path="freshersguide"
           element={
             <ProtectedRoute allowedRoles={["user", "admin"]}>
-              <FreshersGuide />
+              {/* <FreshersGuide /> */}
+              <Surprise/>
             </ProtectedRoute>
           }
         />
@@ -150,7 +150,8 @@ function AppContent() {
           path="aboutus"
           element={
             <ProtectedRoute allowedRoles={["user", "admin"]}>
-              <AboutUs />
+              {/* <AboutUs /> */}
+              <Surprise/>
             </ProtectedRoute>
           }
         />
@@ -216,7 +217,7 @@ function AppContent() {
           }
         />
         <Route
-          path="/admin/all-users"
+          path="all-users"
           element={
             <ProtectedRoute allowedRoles={["admin"]}>
               <AdminAllUsers />
@@ -224,7 +225,7 @@ function AppContent() {
           }
         />
         <Route
-          path="/admin/pending-freelancers"
+          path="pending-freelancers"
           element={
             <ProtectedRoute allowedRoles={["admin"]}>
               <AdminPendingFreelancers />

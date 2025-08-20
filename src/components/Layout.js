@@ -88,35 +88,40 @@ const Layout = ({
             <ul className="navbar-nav ms-auto align-items-center">
               <li className="nav-item">
                 <Link className="nav-link" to="/" onClick={handleNavLinkClick}>
-                  <i className="fas fa-home"></i> Home 
+                  <i className="fas fa-home"></i> Home
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/surprise" onClick={handleNavLinkClick}>
-                  <i className="fas fa-book"></i> {/*Library*/} surprise 1
+                <Link className="nav-link" to="/library" onClick={handleNavLinkClick}>
+                  <i className="fas fa-book"></i> Library
                 </Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/surprise" onClick={handleNavLinkClick}>
-                  <i className="fas fa-store"></i> {/*Marketplace*/} surprise 2
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/surprise" onClick={handleNavLinkClick}>
-                  <i className="fas fa-graduation-cap"></i> {/*Freshers Zone*/} surprise 3
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/surprise" onClick={handleNavLinkClick}>
-                  <i className="fas fa-users"></i> {/*Clubs*/} surprise 4
+                <Link className="nav-link" to="/clubs" onClick={handleNavLinkClick}>
+                  <i className="fas fa-users"></i> Clubs
                 </Link>
               </li>
               <li className="nav-item">
                 <Link className="nav-link" to="/freelancer" onClick={handleNavLinkClick}>
-                  <i className="fas fa-user-tie"></i> Campus Freelance
+                  <i className="fas fa-user-tie"></i> Freelance
                 </Link>
               </li>
-
+              <li className="nav-item">
+                <Link className="nav-link" to="/marketplace" onClick={handleNavLinkClick}>
+                  <i className="fas fa-store"></i> surprise
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link className="nav-link" to="/freshersguide" onClick={handleNavLinkClick}>
+                  <i className="fas fa-graduation-cap"></i> surprise
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link className="nav-link" to="/freshersguide" onClick={handleNavLinkClick}>
+                  <i class="fa-solid fa-bag-shopping"></i> surprise
+                </Link>
+              </li>
+              
               {currentUser ? (
                 <li className="nav-item dropdown">
                   <a
@@ -219,28 +224,33 @@ const Layout = ({
                   </Link>
                 </li>
                 <li>
-                  <Link to="/surprise" className="text-white">
-                    surprise 1
+                  <Link to="/library" className="text-white">
+                    Library
                   </Link>
                 </li>
                 <li>
-                  <Link to="/surprise" className="text-white">
-                    surprise 2
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/surprise" className="text-white">
-                    surprise 3
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/surprise" className="text-white">
-                    surprise 4
+                  <Link to="/clubs" className="text-white">
+                    Clubs & Sports
                   </Link>
                 </li>
                 <li>
                   <Link to="/freelancer" className="text-white">
                     Campus Freelance
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/marketplace" className="text-white">
+                    surprise
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/freshersguide" className="text-white">
+                    surprise
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/freshersguide" className="text-white">
+                    surprise
                   </Link>
                 </li>
               </ul>
@@ -254,18 +264,18 @@ const Layout = ({
                   rel="noopener noreferrer">
                   <i className="fab fa-instagram me-3"></i>
                   campora_online</a></li>
-                <li><a
+                {/* <li><a
                   href="https://www.google.com/maps/place/Malaviya+National+Institute+of+Technology+Jaipur+(MNIT)https://www.google.com/maps/place/Malaviya+National+Institute+of+Technology+Jaipur+(MNIT)/@26.8639724,75.8107776,777m/data=!3m2!1e3!4b1!4m6!3m5!1s0x396db66fe2879c7f:0xdfc843bf9b6f869a!8m2!3d26.8639724!4d75.8107776!16zL20vMDZ3N2Zs"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <i className="fas fa-map-marker-alt me-3"></i> MNIT Jaipur,
                   Rajasthan
-                </a></li>
+                </a></li> */}
                 <li><a href="mailto:teamcampora@gmail.com">
                   <i className="fas fa-envelope me-3"></i> teamcampora@gmail.com
                 </a></li>
-                <li><a href="/surprise">
+                <li><a href="/AboutUs">
                   <i className="fas fa-users me-3"></i>
                   AboutUs</a></li>
 

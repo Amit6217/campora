@@ -65,11 +65,11 @@ const Register = () => {
 
     if (!formData.Name.trim()) newErrors.push("Name is required");
 
-    const emailPattern = /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/;
+    // const emailPattern = /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/;
     if (!formData.email) {
       newErrors.push("Email is required");
-    } else if (!emailPattern.test(formData.email)) {
-      newErrors.push("Please enter a valid MNIT email address");
+    // } else if (!emailPattern.test(formData.email)) {
+    //   newErrors.push("Please enter a valid MNIT email address");
     }
 
     if (!formData.password) {
@@ -85,12 +85,12 @@ const Register = () => {
     if (!formData.branch) newErrors.push("Please select your branch");
     if (!formData.year) newErrors.push("Please select your year");
 
-    const phonePattern = /^[6-9]\d{9}$/;
-    if (!formData.phoneNumber) {
-      newErrors.push("Phone number is required");
-    } else if (!phonePattern.test(formData.phoneNumber)) {
-      newErrors.push("Please enter a valid 10-digit phone number");
-    }
+    // const phonePattern = /^[6-9]\d{9}$/;
+    // if (!formData.phoneNumber) {
+    //   newErrors.push("Phone number is required");
+    // } else if (!phonePattern.test(formData.phoneNumber)) {
+    //   newErrors.push("Please enter a valid 10-digit phone number");
+    // }
 
     return newErrors;
   };
@@ -435,11 +435,12 @@ const Register = () => {
                         onChange={handleChange}
                         required
                         pattern="^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$"
-                        placeholder="your.email@mnit.ac.in"
+                        // placeholder="your.email@mnit.ac.in"
+                        placeholder="your mail"
                       />
-                      <div className="invalid-feedback">
+                      {/* <div className="invalid-feedback">
                         Please enter a valid MNIT email address.
-                      </div>
+                      </div> */}
                     </div>
 
                     {/* Password Fields */}
@@ -487,7 +488,7 @@ const Register = () => {
                         <div className="input-group">
                           <input
                             type={showConfirmPassword ? "text" : "password"}
-                            className="form-control form-control-lg rounded-3"
+                            className="form-control form-control-lg rounded-start-3"
                             id="confirmPassword"
                             name="confirmPassword"
                             value={formData.confirmPassword}
@@ -589,9 +590,9 @@ const Register = () => {
                         pattern="[6-9][0-9]{9}"
                         placeholder="Enter phone number"
                       />
-                      <div className="invalid-feedback">
+                      {/* <div className="invalid-feedback">
                         Please enter a valid 10-digit phone number.
-                      </div>
+                      </div> */}
                     </div>
 
                     <button
