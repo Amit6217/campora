@@ -8,7 +8,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
-      match: /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/,
+      // match: /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/,
     },
     // Name (not unique, 3-60 chars)
     name: {
@@ -45,7 +45,7 @@ const userSchema = new mongoose.Schema(
     phone: {
       type: String,
       match: /^[0-9]{10}$/,
-      required: true,
+      // required: true,
     },
     // User is verified after OTP verification
     isVerified: {

@@ -16,9 +16,9 @@ const validateRegistration = [
   body("email")
     .trim()
     .notEmpty()
-    .withMessage("Email is required")
-    .matches(/^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/)
-    .withMessage("Must be a valid MNIT email address"),
+    .withMessage("Email is required"),
+    // .matches(/^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/)
+    // .withMessage("Must be a valid MNIT email address"),
 
   body("name")
     .trim()
@@ -58,12 +58,12 @@ const validateRegistration = [
     .isInt({ min: 2014, max: 2025 })
     .withMessage("Year must be between 1 and 4"),
 
-  body("phone")
-    .trim()
-    .notEmpty()
-    .withMessage("Phone number is required")
-    .matches(/^[0-9]{10}$/)
-    .withMessage("Phone number must be 10 digits"),
+  // body("phone")
+  //   .trim()
+  //   .notEmpty()
+  //   .withMessage("Phone number is required")
+  //   .matches(/^[0-9]{10}$/)
+  //   .withMessage("Phone number must be 10 digits"),
 ];
 
 // ============ GET: Register ============
