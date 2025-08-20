@@ -56,19 +56,19 @@ const Clubs = () => {
       icon: "fas fa-music",
       title: "Classical Music and Dance Club",
       description: "Promotes Indian classical music and dance through performances and events. Spic Macay events are also organized by this club, inviting you to rediscover traditions.",
-      whatsapp: "https://chat.whatsapp.com/example1"
+      whatsapp: "#"
     },
     {
       icon: "fas fa-paint-brush",
       title: "Creative Arts Club",
       description: "Fosters a love for fine arts in both traditional and digital forms through sketching, exhibitions, workshops, and art competitions.",
-      whatsapp: "https://chat.whatsapp.com/example2"
+      whatsapp: "#"
     },
     {
       icon: "fas fa-theater-masks",
       title: "Dance Club",
       description: "Perform and learn various dance styles (excluding Indian classical), showcasing talent at national-level events. Jazz to contemporary, explore different variations.",
-      whatsapp: "https://chat.whatsapp.com/example3"
+      whatsapp: "#"
     },
     {
       icon: "fas fa-comments",
@@ -80,13 +80,13 @@ const Clubs = () => {
       icon: "fas fa-microphone",
       title: "Drama Club",
       description: "Express yourself through theatrical performances, script writing, and stage productions. Participate in inter-college drama competitions.",
-      whatsapp: "https://chat.whatsapp.com/example5"
+      whatsapp: "#"
     },
     {
       icon: "fas fa-camera",
       title: "Photography Club",
       description: "Capture moments and tell stories through the lens. Learn photography techniques, participate in photo walks, and showcase your work.",
-      whatsapp: "https://chat.whatsapp.com/example6"
+      whatsapp: "#"
     }
   ];
 
@@ -95,37 +95,37 @@ const Clubs = () => {
       icon: "fas fa-database",
       title: "Data Science Club",
       description: "Increase campus awareness of data science. Focuses on data mining, big data, data visualization, blockchain, machine learning, and AI through workshops and competitions.",
-      whatsapp: "https://chat.whatsapp.com/example7"
+      whatsapp: "#"
     },
     {
       icon: "fas fa-code",
       title: "Web Development Club",
       description: "Learn and apply web development skills through projects, workshops, and competitions. Build responsive and dynamic websites.",
-      whatsapp: "https://chat.whatsapp.com/example8"
+      whatsapp: "#"
     },
     {
       icon: "fas fa-robot",
       title: "Robotics Club",
       description: "Design, build, and program robots for various competitions and projects. Learn about automation, AI, and engineering.",
-      whatsapp: "https://chat.whatsapp.com/example9"
+      whatsapp: "#"
     },
     {
       icon: "fas fa-mobile-alt",
       title: "App Development Club",
       description: "Create innovative mobile applications for Android and iOS platforms. Learn modern frameworks and publish your apps.",
-      whatsapp: "https://chat.whatsapp.com/example10"
+      whatsapp: "#"
     },
     {
       icon: "fas fa-shield-alt",
       title: "Cybersecurity Club",
       description: "Learn about cybersecurity, ethical hacking, and information security. Participate in capture-the-flag competitions.",
-      whatsapp: "https://chat.whatsapp.com/example11"
+      whatsapp: "#"
     },
     {
       icon: "fas fa-brain",
       title: "AI & ML Club",
       description: "Explore artificial intelligence and machine learning through hands-on projects, research, and industry collaboration.",
-      whatsapp: "https://chat.whatsapp.com/example12"
+      whatsapp: "#"
     }
   ];
 
@@ -241,7 +241,7 @@ const Clubs = () => {
         sliderId="culturalClubsSlider"
       />
 
-      {/* About Cultural Clubs (Secretaries) */}
+      {/* About Cultural Clubs (Secretaries) - Commented out as requested 
       <section className="about-section py-5">
         <div className="container">
           <h3 className="section-title text-center mb-4">
@@ -261,10 +261,11 @@ const Clubs = () => {
                 </div>
               </div>
             </div>
-            {/* Add more secretary cards as needed */}
+            Add more secretary cards as needed
           </div>
         </div>
       </section>
+      */}
 
       {/* Technical Clubs Section */}
       <SliderSection
@@ -276,7 +277,7 @@ const Clubs = () => {
         sliderId="technicalClubsSlider"
       />
 
-      {/* About Technical Clubs (Secretaries) */}
+      {/* About Technical Clubs (Secretaries) - Commented out as requested 
       <section className="about-section py-5">
         <div className="container">
           <h3 className="section-title text-center mb-4">
@@ -296,10 +297,11 @@ const Clubs = () => {
                 </div>
               </div>
             </div>
-            {/* Add more secretary cards as needed */}
+            Add more secretary cards as needed
           </div>
         </div>
       </section>
+      */}
 
       {/* Sports Clubs Section */}
       <SliderSection
