@@ -15,6 +15,7 @@ const marketplaceRoutes = require("./routes/marketplace");
 const freelancerRoutes = require("./routes/freelancerRoutes");
 const botRoutes = require("./routes/bot");
 const adminUsersRoutes = require("./routes/adminUsers");
+const shopRoutes = require("./routes/shop");
 
 // ====== Cloudinary Config ======
 const cloudinary = require("cloudinary").v2;
@@ -22,6 +23,13 @@ cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET,
+});
+
+const cloudinary2 = require("cloudinary").v2;
+cloudinary2.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME2,
+  api_key: process.env.CLOUDINARY_API_KEY2,
+  api_secret: process.env.CLOUDINARY_API_SECRET2,
 });
 
 // ====== Middlewares ======
@@ -54,6 +62,7 @@ app.use("/admin/freelancer", freelancerRoutes);
 app.use("/freelancer", freelancerRoutes);
 app.use("/marketplace", marketplaceRoutes);
 app.use("/bot", botRoutes);
+app.use("/shop", shopRoutes);
 
 // ====== Root Route ======
 app.get("/", (req, res) => {

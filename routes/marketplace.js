@@ -14,17 +14,17 @@ const OurProduct = require("../models/Product");
 
 const multer = require("multer");
 const { CloudinaryStorage } = require("multer-storage-cloudinary");
-const cloudinary = require("cloudinary").v2;
+const cloudinary2 = require("cloudinary").v2;
 
 // Configure Cloudinary storage for multer
-const storage = new CloudinaryStorage({
-  cloudinary: cloudinary,
+const storage2 = new CloudinaryStorage({
+  cloudinary: cloudinary2,
   params: {
     folder: "mnit-marketplace",
     allowed_formats: ["jpg", "jpeg", "png", "webp"],
   },
 });
-const upload = multer({ storage });
+const upload2 = multer({ storage: storage2 });
 
 // Public: Get product by ID (no login required)
 router.get("/product/:id", async (req, res) => {
@@ -57,7 +57,7 @@ router.get("/resell/create", (req, res) => {
 });
 router.post(
   "/resell",
-  upload.array("images", 4),
+  upload2.array("images", 4),
   validateProduct,
   ResellProductController.create
 );
@@ -72,7 +72,7 @@ router.get("/book-rentals/create", (req, res) => {
 });
 router.post(
   "/book-rentals",
-  upload.array("images", 4),
+  upload2.array("images", 4),
   validateProduct,
   BookRentalProductController.create
 );
@@ -85,7 +85,7 @@ router.get("/our-products", ProductController.index);
 router.get("/our-products/create", ProductController.renderNewForm);
 router.post(
   "/our-products",
-  upload.array("images", 4),
+  upload2.array("images", 4),
   validateProduct,
   ProductController.create
 );

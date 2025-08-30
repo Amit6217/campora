@@ -1,11 +1,17 @@
 const nodemailer = require("nodemailer");
 
 const transporter = nodemailer.createTransport({
-  service: "gmail", // or use any other like "SendGrid", "Mailgun"
+  host: process.env.SMTP_HOST, // e.g., 'smtp.gmail.com'
+  port: Number(process.env.SMTP_PORT), // 465 or 587
+  secure: process.env.SMTP_PORT == 465, // true for 465, false for 587
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS,
   },
+  // Optional: add this if you have TLS issues
+  tls: {
+    rejectUnauthorized: false
+  }
 });
 
 // 1. Send "Thank You for Applying" to User

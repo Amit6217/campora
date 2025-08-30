@@ -113,7 +113,7 @@ router.post("/register", validateRegistration, async (req, res) => {
     await User.register(user, password);
 
     // Send OTP email - temporarily disabled
-    console.log(`OTP for ${email}: ${otp}`);
+    // console.log(`OTP for ${email}: ${otp}`);
     // TODO: Fix Gmail authentication
     const transporter = nodemailer.createTransport({
       service: "gmail",

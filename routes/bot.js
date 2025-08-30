@@ -19,9 +19,10 @@ router.post('/chatbot', async (req, res) => {
 
   try {
     const response = await axios.post(CHAT_BOT, { question: userMessage });
-    console.log('Chatbot response:', response.data);
+    console.log('User:', userMessage);
+    // console.log('Chatbot response:', response.data);
     const answer = response.data?.answer;
-    console.log('Chatbot answer:', answer);
+    console.log('Genie:', answer);
 
     if (!answer) {
       return res.status(500).json({ reply: 'No answer returned from chatbot.' });
