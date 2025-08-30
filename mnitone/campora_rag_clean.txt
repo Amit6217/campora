@@ -15,7 +15,7 @@ Welcome to Campora, your one-stop platform for academic resources, campus life, 
 - * Freshers Zone: Guides, tips, and hacks for freshers.
 - * Clubs and Sports: All about Clubs and Sports of MNIT.
 - * Campus Freelance: Find and offer freelance services within the campus.
-
+- * Uphaar online:The uphaar shop in mnit is now online , you can shop different  type of prodcuts listed on the site such as Stationery , grocery and many more. delivery if free on orders above 100 rs . for orders below 100rs , delivery charges is 20 rs only .The shop timing is 8:00 a.m to 8:30 p.m . 
 - # Discovering Jaipur: Tourist Attractions Near MNIT
 Explore these popular spots near MNIT Jaipur:
 * Hawa Mahal: The iconic Palace of Winds, a stunning example of Rajput architecture with its 953 windows.
@@ -209,7 +209,7 @@ We are a passionate group of MNIT students dedicated to building the best campus
 - ## Our Team Members
 * Amit Kumar is  MNIT second year CSE student, Full Stack Developer.
 - * Rishi Kataria is MNIT second year CSE student, Full Stack Developer.
-- * Anshuman Singh is MNIT second year AIDE student, Associate Content Head, AI/ML enthusiast, and made the campora chatbot.
+- * Anshuman Singh is MNIT second year AIDE student, AGENTIC AI, GEN AI  & AI/ML enthusiast, and made the campora chatbot.
 - * Ritesh is MNIT second year Chemical student, UI/UX Designer & Marketing Head.
 - * Shivam Pareek is MNIT second year CSE student, Backend Developer.
 - # Contact Campora
