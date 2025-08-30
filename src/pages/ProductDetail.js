@@ -30,32 +30,34 @@ const ProductDetail = () => {
 
   return (
     <div className="container py-4">
-      {/* Back Button */}
-      <button className="btn btn-secondary mb-3" onClick={() => navigate(-1)}>
-        ← Back
-      </button>
+      <div className="shop-hero mb-3">
+        <div className="d-flex align-items-center justify-content-between flex-wrap gap-3">
+          <div>
+            <button className="btn btn-light btn-sm mb-2" onClick={() => navigate(-1)}>
+              <i className="fas fa-arrow-left me-1"></i> Back
+            </button>
+            <h2 className="mb-1">{product.name}</h2>
+            <div className="opacity-75 text-capitalize">{product.category}</div>
+          </div>
+          <div className="text-end">
+            <div className="display-6 fw-bold">₹{product.price.toLocaleString("en-IN")}</div>
+          </div>
+        </div>
+      </div>
 
       <div className="row g-4">
-        {/* Left: Image & Contact Buttons */}
-        <div className="col-md-6">
-          <div className="card p-3 shadow-sm text-center">
-            {/* Main Image */}
+        {/* Left: Image & Thumbnails */}
+        <div className="col-md-7">
+          <div className="card border-0 shadow text-center">
             <img
-              src={selectedImage || "https://via.placeholder.com/500"}
+              src={selectedImage || (product.images?.[0] || "https://via.placeholder.com/700x500")}
               alt={product.name}
-              className="img-fluid rounded mb-3"
-              style={{
-                maxHeight: "450px",
-                objectFit: "cover",
-                width: "100%",
-                cursor: "zoom-in",
-              }}
+              className="img-fluid rounded mb-2"
+              style={{ maxHeight: "520px", objectFit: "cover", width: "100%", cursor: "zoom-in" }}
               onClick={() => setIsFullscreen(true)}
             />
-
-            {/* Thumbnails */}
-            <div className="d-flex justify-content-center gap-2 mb-3">
-              {product.images?.slice(0, 4).map((img, idx) => (
+            <div className="d-flex justify-content-center gap-2 p-2 pb-3">
+              {product.images?.slice(0, 6).map((img, idx) => (
                 <img
                   key={idx}
                   src={img}
@@ -73,67 +75,38 @@ const ProductDetail = () => {
               ))}
             </div>
           </div>
-          <div className="mt-3">
-            {/* Contact Buttons */}
-            <div className="d-flex justify-content-around">
-              <a href={`mailto:${product.owner?.email}`} className="btn btn-primary">
-                <i class="fa-solid fa-envelope"></i> Email
-              </a>
-              <a href={`tel:${product.owner?.phone || product.phone}`} className="btn btn-outline-secondary">
-                <i class="fa-solid fa-phone"></i> Call
-              </a>
-              <a
-                href={`https://wa.me/+91${product.owner?.phone || product.phone}`}
-                className="btn btn-success"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i className="fab fa-whatsapp"></i> WhatsApp
-              </a>
-            </div>
-          </div>
         </div>
 
-        {/* Right: Product Info */}
-        <div className="col-md-6">
-          <h3>{product.name}</h3>
-          <h4 className="text-primary mb-3">₹{product.price.toLocaleString("en-IN")}</h4>
-
-          <h6 className="fw-bold">Description</h6>
-          <p className="text-muted" style={{ fontSize: "0.95rem" }}>
-            {product.description || "No description available."}
-          </p>
-
-          {/* Item Details */}
-          <div className="card p-3 mb-3">
-            <h6 className="fw-bold">Item Details</h6>
-            <p className="mb-1">
-              <strong>Condition:</strong>{" "}
-              <span className="text-success">good</span>
+        {/* Right: Summary Card */}
+        <div className="col-md-5">
+          <div className="card border-0 shadow p-3">
+            <div className="d-flex align-items-center justify-content-between mb-2">
+              <span className="badge bg-primary text-uppercase">{product.category}</span>
+              {product.condition && <span className="badge bg-success text-uppercase">{product.condition}</span>}
+              {product.rentalPeriod && <span className="badge bg-info text-uppercase">{product.rentalPeriod}</span>}
+            </div>
+            <div className="h4 mb-3">₹{product.price.toLocaleString("en-IN")}</div>
+            <p className="text-muted" style={{ fontSize: "0.95rem" }}>
+              {product.description || "No description available."}
             </p>
-            <p className="mb-1">
-              <strong>Category:</strong> {product.category}
-            </p>
-            <p className="mb-0">
-              <strong>Listed Date:</strong>{" "}
-              {moment(product.createdAt).format("D MMM YYYY")}
-            </p>
-          </div>
-
-          {/* Seller Info */}
-          <div className="card p-3">
-            <h6 className="fw-bold">Seller Information</h6>
-            <p className="mb-1">
-              <strong>Name:</strong> {product.owner?.name || "N/A"}
-            </p>
-            <p className="mb-1">
-              <strong>Email:</strong> {product.owner?.email}
-            </p>
-            {product.owner?.phone && (
-              <p className="mb-0">
-                <strong>Phone:</strong> {product.owner?.phone}
-              </p>
-            )}
+            <div className="d-grid gap-2 mt-3">
+              <a href={`https://wa.me/+91${product.owner?.phone || product.phone}`} className="btn btn-success" target="_blank" rel="noopener noreferrer">
+                <i className="fab fa-whatsapp me-2"></i>Chat on WhatsApp
+              </a>
+              <a href={`tel:${product.owner?.phone || product.phone}`} className="btn btn-outline-secondary">
+                <i className="fa-solid fa-phone me-2"></i>Call Seller
+              </a>
+              <a href={`mailto:${product.owner?.email}`} className="btn btn-outline-primary">
+                <i className="fa-solid fa-envelope me-2"></i>Email Seller
+              </a>
+            </div>
+            <hr />
+            <div className="small text-muted">
+              <div className="mb-1"><strong>Listed:</strong> {moment(product.createdAt).format("D MMM YYYY")}</div>
+              {product.owner?.name && <div className="mb-1"><strong>Seller:</strong> {product.owner?.name}</div>}
+              {product.owner?.email && <div className="mb-1"><strong>Email:</strong> {product.owner?.email}</div>}
+              {/* {product.owner?.phone && <div className="mb-1"><strong>Phone:</strong> {product.owner?.phone}</div>} */}
+            </div>
           </div>
         </div>
       </div>
@@ -156,6 +129,8 @@ const ProductDetail = () => {
           />
         </div>
       )}
+
+      <link rel="stylesheet" href="/css/shop.css" />
     </div>
   );
 };

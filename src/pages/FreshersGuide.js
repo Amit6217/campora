@@ -8,9 +8,9 @@ import {
   faPencilAlt,
   faTshirt,
   faShower,
-  faSignInAlt,
-  faUpload,
-  faBook,
+  // faSignInAlt,
+  // faUpload,
+  // faBook,
   faGlobeAsia,
   faUniversity,
   faFlag,
@@ -352,16 +352,7 @@ const MNITFreshersGuide = () => {
             <div className="col-lg-6" data-aos="fade-up">
               <div className="video-container mb-4">
                 <div className="ratio ratio-16x9">
-                  <iframe
-                    width="560"
-                    height="315"
-                    src="https://www.youtube.com/embed/TvD1KmymGEs?si=Fr2wptVN_na_62Th"
-                    title="Senior Message 1"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                  ></iframe>
+                  <iframe width="560" height="315" src="https://www.youtube.com/embed/rQnsmCFI5wU?si=_9tAEuu_wtiv6b58" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
                 <h4 className="mt-3 text-center">First Year Experience</h4>
               </div>
@@ -369,32 +360,22 @@ const MNITFreshersGuide = () => {
             <div className="col-lg-6" data-aos="fade-up" data-aos-delay="100">
               <div className="video-container mb-4">
                 <div className="ratio ratio-16x9">
-                  <iframe
-                    width="560"
-                    height="315"
-                    src="https://www.youtube.com/embed/2CnatpIv8qQ?si=u8H3OHy3aKfNQCb9"
-                    title="Senior Message 2"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                  ></iframe>
+                  <iframe width="560" height="315" src="https://www.youtube.com/embed/NuOtAEgon0M?si=DU2bpunGtx1Qqpyw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
-                <h4 className="mt-3 text-center">Hostel Life & Academics</h4>
+                <h4 className="mt-3 text-center">Academics in mnit jaipur</h4>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ERP Guide Section */}
+      {/* ERP Guide Section
       <section className="erp-section py-5" id="erp">
         <div className="container">
           <h2 className="text-center mb-5" data-aos="fade-up">
             ERP & College Portal Guide
           </h2>
           <div className="row g-4">
-            {/* Login Guide */}
             <div className="col-md-6 col-lg-4" data-aos="fade-up">
               <div className="card h-100">
                 <div className="card-body">
@@ -426,7 +407,6 @@ const MNITFreshersGuide = () => {
               </div>
             </div>
 
-            {/* Document Upload */}
             <div
               className="col-md-6 col-lg-4"
               data-aos="fade-up"
@@ -457,7 +437,6 @@ const MNITFreshersGuide = () => {
               </div>
             </div>
 
-            {/* Course Registration */}
             <div
               className="col-md-6 col-lg-4"
               data-aos="fade-up"
@@ -489,7 +468,7 @@ const MNITFreshersGuide = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Scholarships & Financial Aid Section */}
       <section className="scholarships-section py-5 bg-light">
@@ -519,12 +498,7 @@ const MNITFreshersGuide = () => {
                         overflow: "hidden",
                       }}
                     >
-                      <iframe
-                        src="https://www.youtube.com/embed/erp-login-video"
-                        title="How to Apply for Scholarships"
-                        allowFullScreen
-                        style={{ border: "none" }}
-                      ></iframe>
+                      <iframe width="560" height="315" src="https://www.youtube.com/embed/weGGKsGl0DU?si=1MbrcvJLlJcDD3yy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     </div>
                   </div>
 
@@ -923,7 +897,7 @@ const MNITFreshersGuide = () => {
                 />
                 <h3>Tech Community</h3>
                 <p>For coders, developers, and hackathon participants.</p>
-                <a href="https://chat.whatsapp.com/LjHLQrhPD43GvdLXYkRxeU" target="_blank" rel="noreferrer">
+                <a href="https://chat.whatsapp.com/BcImtFs5Yez1J4LHOQ4drT" target="_blank" rel="noreferrer">
                   <button className="btn btn-primary">Join WhatsApp</button></a>
               </div>
             </div>

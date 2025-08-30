@@ -7,7 +7,7 @@ const MarketPlace = () => {
   const [currentUser, setCurrentUser] = useState(null); // You can set from auth later
   const [isAdmin, setIsAdmin] = useState(false); // You can update this from auth later
 
-  const [ourProducts, setOurProducts] = useState([]);
+  const [, setOurProducts] = useState([]);
   const [books, setBooks] = useState([]);
   const [resellProducts, setResellProducts] = useState([]);
 
@@ -183,7 +183,7 @@ const MarketPlace = () => {
         ) : (
           <>
             {/* Our Products */}
-            <section className="mb-5">
+            {/* <section className="mb-5">
               <div className="d-flex justify-content-between align-items-center mb-4">
                 <h3 className="mb-0">
                   <i className="fas fa-box text-primary me-2"></i>Our Products
@@ -203,7 +203,7 @@ const MarketPlace = () => {
                   <ProductCard key={product._id} product={product} />
                 ))}
               </div>
-            </section>
+            </section> */}
 
             {/* Book Rentals */}
             <section className="mb-5">

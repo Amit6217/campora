@@ -203,6 +203,20 @@
   z-index: 1000;
   animation: genieFloat 2.5s ease-in-out infinite;
 }
+.launcher-button2 {
+  background-color: #141E61;
+  color: #fff;
+  position: fixed;
+  bottom: 90px;
+  right: 44px;
+  border-radius: 2rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  z-index: 1000;
+  animation: genieFloat 2.5s ease-in-out infinite;
+}
 
 .launcher-button:hover {
   background-color: #b68900;
@@ -230,5 +244,17 @@
     flex: 1 1 auto;
     padding: 0.7rem 0.5rem;
     overflow-y: auto;
+  }
+  .launcher-button {
+    width: 54px;
+    height: 54px;
+    bottom: 16px;
+    right: 16px;
+  }
+  .launcher-button2{
+    font-size: smaller;
+    padding: 0.3rem;
+    bottom: 72px;
+    right: 30px;
   }
 }

@@ -69,7 +69,7 @@ const Login = () => {
       setLoading(true);
       try {
         const result = await login(formData.email, formData.password);
-        console.log("role : ", result.role);
+        // console.log("role : ", result.role);
 
         if (result.success) {
           setSuccess("Login successful! Redirecting...");
@@ -118,7 +118,7 @@ const Login = () => {
       >
         <div className="container">
           <div className="row justify-content-center align-items-center">
-            {/* <div className="col-lg-5 col-md-6 mb-5 mb-md-0">
+            <div className="col-lg-5 col-md-6 mb-5 mb-md-0">
               <div className="text-center text-white">
                 <h1
                   className="display-4 fw-bold mb-3"
@@ -163,7 +163,7 @@ const Login = () => {
                   </div>
                 </div>
               </div>
-            </div> */}
+            </div>
 
             <div className="col-lg-5 col-md-6">
               <div
@@ -223,7 +223,7 @@ const Login = () => {
                         className="form-label fw-semibold"
                         style={{ color: "#1a237e" }}
                       >
-                        <i className="fas fa-envelope me-2"></i>MNIT Email
+                        <i className="fas fa-envelope me-2"></i>Your Email
                       </label>
                       <input
                         type="email"
@@ -233,8 +233,8 @@ const Login = () => {
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        pattern="^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$"
-                        placeholder="your.email@mnit.ac.in"
+                        // pattern="^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$"
+                        placeholder="Enter your email address"
                       />
                       <div className="invalid-feedback">
                         Please enter a valid MNIT email address.

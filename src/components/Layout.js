@@ -97,31 +97,31 @@ const Layout = ({
                 </Link>
               </li>
               <li className="nav-item">
+                <Link className="nav-link" to="/shop" onClick={handleNavLinkClick}>
+                  <i className="fas fa-shopping-bag"></i> Shop
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link className="nav-link" to="/marketplace" onClick={handleNavLinkClick}>
+                  <i className="fas fa-store"></i> Marketplace
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link className="nav-link" to="/freshersguide" onClick={handleNavLinkClick}>
+                  <i className="fas fa-graduation-cap"></i> Freshers Zone
+                </Link>
+              </li>
+              <li className="nav-item">
                 <Link className="nav-link" to="/clubs" onClick={handleNavLinkClick}>
                   <i className="fas fa-users"></i> Clubs
                 </Link>
               </li>
               <li className="nav-item">
                 <Link className="nav-link" to="/freelancer" onClick={handleNavLinkClick}>
-                  <i className="fas fa-user-tie"></i> Freelance
+                  <i className="fas fa-user-tie"></i> Campus Freelance
                 </Link>
               </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/marketplace" onClick={handleNavLinkClick}>
-                  <i className="fas fa-store"></i> surprise
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/freshersguide" onClick={handleNavLinkClick}>
-                  <i className="fas fa-graduation-cap"></i> surprise
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/freshersguide" onClick={handleNavLinkClick}>
-                  <i class="fa-solid fa-bag-shopping"></i> surprise
-                </Link>
-              </li>
-              
+
               {currentUser ? (
                 <li className="nav-item dropdown">
                   <a
@@ -229,6 +229,19 @@ const Layout = ({
                   </Link>
                 </li>
                 <li>
+                  <Link to="/marketplace" className="text-white">
+                    Marketplace
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/freshersguide" className="text-white">
+                    Freshers Zone
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/shop" className="text-white">Shop</Link>
+                </li>
+                <li>
                   <Link to="/clubs" className="text-white">
                     Clubs & Sports
                   </Link>
@@ -236,21 +249,6 @@ const Layout = ({
                 <li>
                   <Link to="/freelancer" className="text-white">
                     Campus Freelance
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/marketplace" className="text-white">
-                    surprise
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/freshersguide" className="text-white">
-                    surprise
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/freshersguide" className="text-white">
-                    surprise
                   </Link>
                 </li>
               </ul>
@@ -285,7 +283,8 @@ const Layout = ({
           <hr className="bg-light" />
           <div className="text-center">
             <p className="mb-0">
-              &copy; {new Date().getFullYear()} Campora All rights are reserved.
+              {/* &copy; {new Date().getFullYear()} Campora All rights are reserved. */}
+              Campora 2025 | Made with <span style={{ color: 'red' }}>&hearts;</span> by Team Escape
             </p>
           </div>
         </div>

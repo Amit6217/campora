@@ -13,6 +13,10 @@ const ChatbotWithLauncher = () => {
           <Chatbot onClose={toggleChatbot} />
         </div>
       )}
+      <div>
+        <div className='launcher-button2' onClick={toggleChatbot}>
+        Ask Genie
+      </div>
       <button className='launcher-button'
         onClick={toggleChatbot}
       >
@@ -27,6 +31,8 @@ const ChatbotWithLauncher = () => {
           }}
         />
       </button>
+
+      </div>
       <link rel="stylesheet" href="/css/chatbot.css" />
     </>
   );

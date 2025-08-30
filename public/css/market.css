@@ -273,6 +273,28 @@ body {
     color: var(--white);
 }
 
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050; /* above everything */
+}
+
+.modal-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
 /* ===== Animations ===== */
 @keyframes fadeIn {
     from {
@@ -398,3 +420,4 @@ body {
         padding: 2rem 1rem;
     }
 }
+

@@ -53,6 +53,36 @@ const Clubs = () => {
 
   const culturalClubs = [
     {
+      icon: "fas fa-comments",
+      title: "Debating Club",
+      description: "Sharpen your public speaking and critical thinking skills through discussions, extempore, and debates, empowering students with confidence and broad knowledge.",
+      whatsapp: "https://url-shortner-api-k63s.onrender.com/debate_group"
+    },
+    {
+      icon: "fas fa-theater-masks",
+      title: "Level X (Dance Club)",
+      description: "Perform and learn various dance styles, showcasing talent at national-level events. Jazz to contemporary, explore different variations.",
+      whatsapp: "https://chat.whatsapp.com/HveZJbSjVy00d9AmAwwIzo"
+    },
+    {
+      icon: "fas fa-microphone",
+      title: "DIL(Drama Club)",
+      description: "Express yourself through theatrical performances, script writing, and stage productions. Participate in inter-college drama competitions.",
+      whatsapp: "https://chat.whatsapp.com/J3zG2J9l6lnFYjoAXoUqAe"
+    },
+    {
+      icon: "fas fa-feather-alt",
+      title: "Poetry Club",
+      description: "Unleash your creativity with words. Share your verses, explore different forms of poetry, and participate in poetry recitals and open-mic events.",
+      whatsapp: "https://chat.whatsapp.com/ES2raVp2hzWIDandFTkq1G"
+    },
+    {
+      icon: "fas fa-theater-masks",
+      title: "MC² (Dance Club)",
+      description: "Perform and learn various dance styles, showcasing talent at national-level events. Jazz to contemporary, explore different variations.",
+      whatsapp: "#"
+    },
+    {
       icon: "fas fa-music",
       title: "Classical Music and Dance Club",
       description: "Promotes Indian classical music and dance through performances and events. Spic Macay events are also organized by this club, inviting you to rediscover traditions.",
@@ -65,24 +95,6 @@ const Clubs = () => {
       whatsapp: "#"
     },
     {
-      icon: "fas fa-theater-masks",
-      title: "Dance Club",
-      description: "Perform and learn various dance styles (excluding Indian classical), showcasing talent at national-level events. Jazz to contemporary, explore different variations.",
-      whatsapp: "#"
-    },
-    {
-      icon: "fas fa-comments",
-      title: "Debating Club",
-      description: "Sharpen your public speaking and critical thinking skills through discussions, extempore, and debates, empowering students with confidence and broad knowledge.",
-      whatsapp: "#"
-    },
-    {
-      icon: "fas fa-microphone",
-      title: "Drama Club",
-      description: "Express yourself through theatrical performances, script writing, and stage productions. Participate in inter-college drama competitions.",
-      whatsapp: "#"
-    },
-    {
       icon: "fas fa-camera",
       title: "Photography Club",
       description: "Capture moments and tell stories through the lens. Learn photography techniques, participate in photo walks, and showcase your work.",
@@ -91,6 +103,25 @@ const Clubs = () => {
   ];
 
   const technicalClubs = [
+    {
+      icon: "fas fa-lightbulb",
+      title: "E-Cell",
+      description: "Ignite your startup journey! Learn innovation, leadership, and business development. Participate in idea-pitching sessions, mentorship programs, and networking with industry leaders.",
+      whatsapp: "https://chat.whatsapp.com/LJ3NdvaKbVjKURcRYBATpG"
+    },
+    {
+      icon: "fas fa-code",
+      title: "Console ",
+      description: "Sharpen your coding skills and explore cutting-edge technologies. Participate in hackathons, coding contests, technical workshops, and collaborative projects to build real-world solutions.",
+      whatsapp: "https://chat.whatsapp.com/BcImtFs5Yez1J4LHOQ4drT"
+    },
+
+    {
+      icon: "fas fa-lightbulb",
+      title: "ED-Cell",
+      description: "Ignite your startup journey! Learn innovation, leadership, and business development. Participate in idea-pitching sessions, mentorship programs, and networking with industry leaders.",
+      whatsapp: "https://chat.whatsapp.com/CpOt9XZSpbpIGFlbeNTgXl"
+    },
     {
       icon: "fas fa-database",
       title: "Data Science Club",
@@ -158,12 +189,6 @@ const Clubs = () => {
       icon: "fas fa-running",
       title: "Athletics",
       description: "Track and field events, marathons, and fitness training. Represent MNIT in various athletic competitions.",
-      whatsapp: "#"
-    },
-    {
-      icon: "fas fa-swimmer",
-      title: "Swimming",
-      description: "Swimming training, competitions, and water sports activities. Improve your technique and participate in aquatic events.",
       whatsapp: "#"
     }
   ];
@@ -241,8 +266,8 @@ const Clubs = () => {
         sliderId="culturalClubsSlider"
       />
 
-      {/* About Cultural Clubs (Secretaries) - Commented out as requested 
-      <section className="about-section py-5">
+      {/* About Cultural Clubs (Secretaries) */}
+      {/* <section className="about-section py-5">
         <div className="container">
           <h3 className="section-title text-center mb-4">
             <i className="fas fa-user-friends me-2 text-info"></i> Meet the Cultural Club Secretaries
@@ -261,11 +286,9 @@ const Clubs = () => {
                 </div>
               </div>
             </div>
-            Add more secretary cards as needed
-          </div>
+\          </div>
         </div>
-      </section>
-      */}
+      </section> */}
 
       {/* Technical Clubs Section */}
       <SliderSection
@@ -277,8 +300,8 @@ const Clubs = () => {
         sliderId="technicalClubsSlider"
       />
 
-      {/* About Technical Clubs (Secretaries) - Commented out as requested 
-      <section className="about-section py-5">
+      {/* About Technical Clubs (Secretaries) */}
+      {/* <section className="about-section py-5">
         <div className="container">
           <h3 className="section-title text-center mb-4">
             <i className="fas fa-user-friends me-2 text-info"></i> Meet the Technical Club Secretaries
@@ -297,11 +320,9 @@ const Clubs = () => {
                 </div>
               </div>
             </div>
-            Add more secretary cards as needed
           </div>
         </div>
-      </section>
-      */}
+      </section> */}
 
       {/* Sports Clubs Section */}
       <SliderSection

@@ -9,10 +9,24 @@ const ProductCard = ({
   onDeleteClick,
   onToggleActive = () => { },
 }) => {
+  const navigate = useNavigate();
   const isOwner = currentUser && product.owner?._id === currentUser._id;
 
+  const handleCardClick = (e) => {
+    // Prevent navigation if clicking the WhatsApp button
+    if (
+      e.target.closest('.contact-seller') ||
+      e.target.closest('.delete')
+    ) return;
+    navigate(`/marketplace/product/${product._id}`);
+  };
+
   return (
-    <div className="product-card">
+    <div
+      className="product-card"
+      style={{ cursor: "pointer" }}
+      onClick={handleCardClick}
+    >
       <div className="product-image">
         <img src={product.images[0]} alt={product.name} />
         <span className="category-badge">{product.category}</span>
@@ -47,7 +61,7 @@ const ProductCard = ({
           </a>
         </div>
         {isOwner && (
-          <div>
+          <div className="delete">
             <button
               onClick={() => onDeleteClick(product._id)}
               className="btn btn-danger btn-sm w-100"

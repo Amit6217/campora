@@ -28,10 +28,10 @@ const ForgotPassword = () => {
     e.preventDefault();
     setErrors([]);
     setSuccess("");
-    if (!email.match(/^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/)) {
-      setErrors(["Please enter a valid MNIT email address."]);
-      return;
-    }
+    // if (!email.match(/^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/)) {
+    //   setErrors(["Please enter a valid MNIT email address."]);
+    //   return;
+    // }
     setLoading(true);
     try {
       const result = await forgotPassword(email);
@@ -303,7 +303,7 @@ const ForgotPassword = () => {
                       Forgot Password
                     </h2>
                     <p className="text-muted">
-                      Enter your MNIT email to receive an OTP for password reset
+                      Enter your email to receive an OTP for password reset
                     </p>
                   </div>
                   {errors.length > 0 && (
@@ -323,7 +323,7 @@ const ForgotPassword = () => {
                         className="form-label fw-semibold"
                         style={{ color: "#1a237e" }}
                       >
-                        MNIT Email
+                        Your Email
                       </label>
                       <input
                         type="email"
@@ -333,11 +333,11 @@ const ForgotPassword = () => {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
-                        pattern="^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$"
-                        placeholder="your.email@mnit.ac.in"
+                        // pattern="^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$"
+                        placeholder="Enter your email address"
                       />
                       <div className="invalid-feedback">
-                        Please enter a valid MNIT email address.
+                        Please enter a valid email address.
                       </div>
                     </div>
                     <button

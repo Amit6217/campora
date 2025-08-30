@@ -337,6 +337,50 @@ const departments = {
             ]
         }
     },
+    aide: {
+        name: 'Artificial Intelligence and Data Engineering',
+        icon: 'fa-brain',
+        subjects: {
+            1: [
+                { name: 'Discrete Structures', code: '22AIT1xx', url: "https://drive.google.com/drive/folders/1Haqf_i-3lUMPZws6i_pwyQxWQ0RqPKwr" },
+                { name: 'Problem Solving with C', code: '22AIT1xx', url: "https://drive.google.com/drive/folders/1Haqf_i-3lUMPZws6i_pwyQxWQ0RqPKwr" },
+            ],
+            2: [
+                { name: 'Data Structures and Algorithms', code: '22AIT1xx', url: "https://drive.google.com/drive/folders/1Haqf_i-3lUMPZws6i_pwyQxWQ0RqPKwr" },
+                { name: 'Mathematics for AI', code: '22AIT1xx', url: "https://drive.google.com/drive/folders/1Haqf_i-3lUMPZws6i_pwyQxWQ0RqPKwr" },
+            ],
+            3: [
+                { name: 'Digital Systems and Computer Architecture', code: '22AIT2xx', url: "/notes" },
+                { name: 'Algorithm Design', code: '22AIT2xx', url: "/notes" },
+                { name: 'Operating System Concepts', code: '22AIT2xx', url: "/notes" },
+                { name: 'Foundations of Data Science', code: '22AIT2xx', url: "/notes" },
+                { name: 'Automata Theory', code: '22AIT2xx', url: "/notes" },
+                { name: 'Social Sciences and Professional Ethics', code: '22HST2xx', url: "/notes" },
+            ],
+            4: [
+                { name: 'Artificial Neural Networks', code: '22AIT2xx', url: "/notes" },
+                { name: 'Introduction to Artificial Intelligence', code: '22AIT2xx', url: "/notes" },
+                { name: 'Introduction to Compiler Design', code: '22AIT2xx', url: "/notes" },
+                { name: 'Data Communication and Networks', code: '22AIT3xx', url: "/notes" },
+                { name: 'Database Management Systems', code: '22AIT2xx', url: "/notes" },
+                { name: 'Basics of Management', code: '22MMTxx', url: "/notes" },
+            ],
+            5: [
+                { name: 'Image Processing', code: '22AIT3xx', url: "/notes" },
+                { name: 'Principles of Machine Learning', code: '22AIT2xx', url: "/notes" },
+                { name: 'Big Data Analytics', code: '22AIT3xx', url: "/notes" },
+                { name: 'Information Retrieval', code: '22AIT2xx', url: "/notes" },
+                { name: 'Data Mining and Warehousing', code: '22AIT3xx', url: "/notes" },
+            ],
+            6: [
+                { name: 'Deep Learning', code: '22AIT3xx', url: "/notes" },
+                { name: 'Natural Language Processing', code: '22AIT3xx', url: "/notes" },
+                { name: 'High Performance Computing', code: '22AIT3xx', url: "/notes" },
+                { name: 'Information Security', code: '22AIT3xx', url: "/notes" },
+                { name: 'Wireless and 5G Communication', code: '22ECxxx', url: "/notes" },
+            ]
+        }
+    },
     archi: {
         name: 'Architecture',
         icon: 'fa-pencil-ruler',
@@ -415,50 +459,6 @@ const departments = {
                 { name: 'Thesis', code: 'ARD506', url: "/notes" },
             ]
 
-        }
-    },
-    aide: {
-        name: 'Artificial Intelligence and Data Engineering',
-        icon: 'fa-brain',
-        subjects: {
-            1: [
-                { name: 'Discrete Structures', code: '22AIT1xx', url: "https://drive.google.com/drive/folders/1Haqf_i-3lUMPZws6i_pwyQxWQ0RqPKwr" },
-                { name: 'Problem Solving with C', code: '22AIT1xx', url: "https://drive.google.com/drive/folders/1Haqf_i-3lUMPZws6i_pwyQxWQ0RqPKwr" },
-            ],
-            2: [
-                { name: 'Data Structures and Algorithms', code: '22AIT1xx', url: "https://drive.google.com/drive/folders/1Haqf_i-3lUMPZws6i_pwyQxWQ0RqPKwr" },
-                { name: 'Mathematics for AI', code: '22AIT1xx', url: "https://drive.google.com/drive/folders/1Haqf_i-3lUMPZws6i_pwyQxWQ0RqPKwr" },
-            ],
-            3: [
-                { name: 'Digital Systems and Computer Architecture', code: '22AIT2xx', url: "/notes" },
-                { name: 'Algorithm Design', code: '22AIT2xx', url: "/notes" },
-                { name: 'Operating System Concepts', code: '22AIT2xx', url: "/notes" },
-                { name: 'Foundations of Data Science', code: '22AIT2xx', url: "/notes" },
-                { name: 'Automata Theory', code: '22AIT2xx', url: "/notes" },
-                { name: 'Social Sciences and Professional Ethics', code: '22HST2xx', url: "/notes" },
-            ],
-            4: [
-                { name: 'Artificial Neural Networks', code: '22AIT2xx', url: "/notes" },
-                { name: 'Introduction to Artificial Intelligence', code: '22AIT2xx', url: "/notes" },
-                { name: 'Introduction to Compiler Design', code: '22AIT2xx', url: "/notes" },
-                { name: 'Data Communication and Networks', code: '22AIT3xx', url: "/notes" },
-                { name: 'Database Management Systems', code: '22AIT2xx', url: "/notes" },
-                { name: 'Basics of Management', code: '22MMTxx', url: "/notes" },
-            ],
-            5: [
-                { name: 'Image Processing', code: '22AIT3xx', url: "/notes" },
-                { name: 'Principles of Machine Learning', code: '22AIT2xx', url: "/notes" },
-                { name: 'Big Data Analytics', code: '22AIT3xx', url: "/notes" },
-                { name: 'Information Retrieval', code: '22AIT2xx', url: "/notes" },
-                { name: 'Data Mining and Warehousing', code: '22AIT3xx', url: "/notes" },
-            ],
-            6: [
-                { name: 'Deep Learning', code: '22AIT3xx', url: "/notes" },
-                { name: 'Natural Language Processing', code: '22AIT3xx', url: "/notes" },
-                { name: 'High Performance Computing', code: '22AIT3xx', url: "/notes" },
-                { name: 'Information Security', code: '22AIT3xx', url: "/notes" },
-                { name: 'Wireless and 5G Communication', code: '22ECxxx', url: "/notes" },
-            ]
         }
     },
 };

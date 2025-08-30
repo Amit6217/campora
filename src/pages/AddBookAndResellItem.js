@@ -7,7 +7,7 @@ const AddUserProductForm = () => {
   const queryParams = new URLSearchParams(location.search);
   const typeParam = queryParams.get("type");
   const type = ["resell", "book"].includes(typeParam) ? typeParam : "resell";
-  console.log("TYPE PARAM RECEIVED =>", type);
+  // console.log("TYPE PARAM RECEIVED =>", type);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -98,8 +98,8 @@ const AddUserProductForm = () => {
         throw new Error(errMsg);
       }
 
-      const result = await response.json();
-      console.log("Success:", result);
+      //const result = await response.json();
+      // console.log("Success:", result);
       // Redirect to marketplace with success message
       navigate("/marketplace", {
         state: { successMessage: "Item listed successfully!" }

@@ -167,6 +167,24 @@ section .title::after{
     box-shadow: 0 0 10px rgba(41, 98, 255, 0.4);
 }
 
+button {
+    background-color: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 25px;
+    transition: var(--transition);
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background-color: var(--accent-color);
+    color: var(--white);
+}
+
 /* Clubs Guide Cards */
 .clubs-section .card {
     display: flex;

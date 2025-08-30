@@ -6,7 +6,7 @@ const AdminMarketplaceListingItem = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const type = queryParams.get("type") || "resell";
-  console.log("TYPE PARAM RECEIVED =>", type);
+  // console.log("TYPE PARAM RECEIVED =>", type);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -106,8 +106,8 @@ const AdminMarketplaceListingItem = () => {
         throw new Error(errMsg);
       }
 
-      const result = await response.json();
-      console.log("Success:", result);
+      //const result = await response.json();
+      // console.log("Success:", result);
 
       setSuccessMessage("Item listed successfully!");
       setFormData({

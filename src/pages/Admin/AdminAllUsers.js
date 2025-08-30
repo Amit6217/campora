@@ -186,6 +186,7 @@ const AllUsers = () => {
                         >
                           <option value="user">User</option>
                           <option value="admin">Admin</option>
+                          <option value="shopowner">shopowner</option>
                         </select>
                       ) : (
                         user.role

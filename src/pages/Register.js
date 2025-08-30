@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, Navigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { Helmet } from "react-helmet";
@@ -68,8 +68,8 @@ const Register = () => {
     // const emailPattern = /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/;
     if (!formData.email) {
       newErrors.push("Email is required");
-    // } else if (!emailPattern.test(formData.email)) {
-    //   newErrors.push("Please enter a valid MNIT email address");
+      // } else if (!emailPattern.test(formData.email)) {
+      //   newErrors.push("Please enter a valid MNIT email address");
     }
 
     if (!formData.password) {
@@ -240,43 +240,7 @@ const Register = () => {
 
   // STEP 3: Complete
   if (step === 3) {
-    return (
-      <div className="register-page">
-        <section
-          className="auth-hero py-5"
-          style={{
-            background: "linear-gradient(135deg, #141E61, #ffc107)",
-            minHeight: "100vh",
-            display: "flex",
-            alignItems: "center",
-          }}
-        >
-          <div className="container">
-            <div className="row justify-content-center align-items-center">
-              <div className="col-lg-6 col-md-8">
-                <div
-                  className="auth-card card border-0 shadow-lg rounded-4"
-                  style={{
-                    background: "rgba(255, 255, 255, 0.95)",
-                    backdropFilter: "blur(10px)",
-                  }}
-                >
-                  <div className="card-body p-4 p-md-5 text-center">
-                    <h2 className="fw-bold mb-2" style={{ color: "#1a237e" }}>
-                      Registration Complete!
-                    </h2>
-                    <p className="text-muted">
-                      Your account has been verified. You can now{" "}
-                      <Link to="/login">log in</Link>.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-    );
+    return <Navigate to="/login" replace />;
   }
   return (
     <div className="register-page">
@@ -294,7 +258,7 @@ const Register = () => {
       >
         <div className="container">
           <div className="row justify-content-center align-items-center">
-            {/* <div className="col-lg-5 col-md-6 mb-5 mb-md-0">
+            <div className="col-lg-5 col-md-6 mb-5 mb-md-0">
               <div className="text-center text-white">
                 <h1
                   className="display-4 fw-bold mb-3"
@@ -339,7 +303,7 @@ const Register = () => {
                   </div>
                 </div>
               </div>
-            </div> */}
+            </div>
 
             <div className="col-lg-6 col-md-6">
               <div
@@ -424,7 +388,7 @@ const Register = () => {
                         className="form-label fw-semibold"
                         style={{ color: "#1a237e" }}
                       >
-                        <i className="fas fa-envelope me-2"></i>MNIT Email
+                        <i className="fas fa-envelope me-2"></i>Your Email
                       </label>
                       <input
                         type="email"
@@ -436,7 +400,7 @@ const Register = () => {
                         required
                         pattern="^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$"
                         // placeholder="your.email@mnit.ac.in"
-                        placeholder="your mail"
+                        placeholder="Enter your email address"
                       />
                       {/* <div className="invalid-feedback">
                         Please enter a valid MNIT email address.

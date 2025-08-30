@@ -9,10 +9,24 @@ const ProductCard = ({
   onDeleteClick,
   onToggleActive = () => { },
 }) => {
+  const navigate = useNavigate();
   const isOwner = currentUser && product.owner?._id === currentUser._id;
 
+  const handleCardClick = (e) => {
+    // Prevent navigation if clicking the WhatsApp button
+    if (
+      e.target.closest('.contact-seller') ||
+      e.target.closest('.delete')
+    ) return;
+    navigate(`/marketplace/product/${product._id}`);
+  };
+
   return (
-    <div className="product-card">
+    <div
+      className="product-card"
+      style={{ cursor: "pointer" }}
+      onClick={handleCardClick}
+    >
       <div className="product-image">
         <img src={product.images[0]} alt={product.name} />
         <span className="category-badge">
@@ -50,10 +64,10 @@ const ProductCard = ({
         </div>
 
         {isOwner && (
-          <div>
+          <div className="delete">
             <button
               onClick={() => {
-                console.log("Clicked delete for:", product._id);
+                // console.log("Clicked delete for:", product._id);
                 onDeleteClick(product._id);
               }}
               className="btn btn-danger btn-sm w-100"
@@ -116,7 +130,7 @@ const AllBook = () => {
         withCredentials: true,
       })
       .then((res) => {
-        console.log("Fetched products:", res.data.products);
+        // console.log("Fetched products:", res.data.products);
         setProducts(res.data.products || []);
         setCurrentUser(res.data.currentUser || null);
       })
@@ -133,7 +147,7 @@ const AllBook = () => {
 
   const handleDelete = async () => {
     if (!selectedProductId) return;
-    console.log("Attempting to delete product:", selectedProductId);
+    // console.log("Attempting to delete product:", selectedProductId);
 
     setDeletingId(selectedProductId);
     setError(null);

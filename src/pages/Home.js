@@ -149,7 +149,18 @@ const Home = () => {
                 </div>
               </Link>
             </div>
-            {/* <div className="col-lg-3 col-md-4 col-6">
+            <div className="col-lg-3 col-md-4 col-6">
+              <Link to="/shop" className="feature-card-link">
+                <div className="feature-card modern-card">
+                  <div className="feature-icon">
+                    <i className="fas fa-shopping-bag"></i>
+                  </div>
+                  <h3>Shop</h3>
+                  <p>Essential items delivered to your doorstep.</p>
+                </div>
+              </Link>
+            </div>
+            <div className="col-lg-3 col-md-4 col-6">
               <Link to="/marketplace" className="feature-card-link">
                 <div className="feature-card modern-card">
                   <div className="feature-icon">
@@ -170,7 +181,7 @@ const Home = () => {
                   <p>Guides, tips, and hacks for freshers.</p>
                 </div>
               </Link>
-            </div> */}
+            </div>
             <div className="col-lg-3 col-md-4 col-6">
               <Link to="/clubs" className="feature-card-link">
                 <div className="feature-card modern-card">

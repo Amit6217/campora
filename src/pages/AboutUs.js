@@ -19,14 +19,14 @@ const makers = [
   {
     name: "Anshuman Singh",
     avatar: "/images/team/anshuman.jpg",
-    bio: "MNIT second year AIDE student. Machine Learning enthusiast.",
+    bio: "MNIT second year AIDE student. works with ML, Generative AI, Agentic AI and  RAG.",
     instagram: "https://www.instagram.com/anshumansingh_22",
     linkedin: "https://www.linkedin.com/in/anshuman-rajawat-87753a314"
   },
   {
     name: "Ritesh",
     avatar: "/images/team/ritesh.jpg",
-    bio: "MNIT second year Chemical student. UI/UX Designer & Marketing Head",
+    bio: "MNIT second year Chemical engineering student. UI/UX Designer & Marketing Head of Campora.",
     instagram: "https://www.instagram.com/riteshrks16",
     linkedin: "https://www.linkedin.com/in/ritesh-kumar-singh-188b9a255"
   },
@@ -56,12 +56,18 @@ const AboutUs = () => (
       <div className="container py-3">
         <div className="row justify-content-center align-items-center">
           <div className="col-lg-10 text-center">
-            <h1 className="display-3 fw-bold mb-3 text-white">Meet the Team Escape</h1>
-            <p className="lead text-white-50 mb-4" style={{ fontSize: '1.3rem' }}>We are a passionate group of MNIT students dedicated to building the best campus experience platform. Our mission is to connect, empower, and inspire the student community through technology and teamwork.</p>
+            <h1 className="display-5 display-md-4 display-lg-3 fw-bold mb-3 text-white">
+              Meet the Team Escape
+            </h1>
+            <p>
+              We are a passionate group of MNIT students dedicated to building the best campus experience platform.
+              Our mission is to connect, empower, and inspire the student community through technology and teamwork.
+            </p>
           </div>
         </div>
       </div>
     </section>
+
     {/* Team Cards Section */}
     <section className="container py-3 ">
       <h2 className="text-center mb-5 fw-bold" style={{ color: '#141E61' }}>Our Team</h2>
