@@ -47,9 +47,9 @@ const Register = () => {
 
   const years = [
     { value: 2025, label: "2025 (1st Year)" },
-    { value: 2024, label: "2024 (2st Year)" },
-    { value: 2023, label: "2023 (3nd Year)" },
-    { value: 2022, label: "2022 (4rd Year)" },
+    { value: 2024, label: "2024 (2nd Year)" },
+    { value: 2023, label: "2023 (3rd Year)" },
+    { value: 2022, label: "2022 (4th Year)" },
     { value: 2021, label: "2021 (5th Year)" },
   ];
 
