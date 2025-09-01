@@ -1,33 +1,48 @@
 const express = require("express");
 const router = express.Router();
-const User = require("../models/User"); // ✅ FIXED: Import User model
+const User = require("../models/User");
 const { getAllUsers } = require("../controllers/getAllUsers");
-const isAdmin = require("../middleware/isAdmin"); // Optional middleware
-const isLoggedIn = require("../middleware/isLoggedIn"); // Ensure user is logged in
+const isAdmin = require("../middleware/isAdmin");
+const isLoggedIn = require("../middleware/isLoggedIn");
 
-// GET all users
-router.get("/all-users",isLoggedIn, isAdmin, getAllUsers);
+// ✅ GET all users
+router.get("/all-users", isLoggedIn, isAdmin, getAllUsers);
 
-// PUT update a user
-router.put("/user/:id",isLoggedIn, isAdmin, async (req, res) => {
+// ✅ UPDATE user
+router.put("/user/:id", isLoggedIn, isAdmin, async (req, res) => {
   try {
-    const { username, email, department, year, role } = req.body;
+    const { name, email, department, phone, role, isVerified } = req.body;
 
     const user = await User.findByIdAndUpdate(
       req.params.id,
-      { username, email, department, year, role },
+      { name, email, department, phone, role, isVerified },
       { new: true, runValidators: true }
     );
 
-    if (!user)
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found" });
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
 
     res.json({ success: true, user });
   } catch (err) {
-    console.error("Error updating user:", err); // For debugging
+    console.error("Error updating user:", err);
     res.status(500).json({ success: false, message: "Error updating user" });
+  }
+});
+
+// ✅ DELETE user
+router.delete("/user/:id", isLoggedIn, isAdmin, async (req, res) => {
+  try {
+    const user = await User.findByIdAndDelete(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+
+    res.json({ success: true, message: "User deleted successfully" });
+  } catch (err) {
+    console.error("Error deleting user:", err);
+    res.status(500).json({ success: false, message: "Error deleting user" });
   }
 });
 
