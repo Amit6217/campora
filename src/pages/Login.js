@@ -88,7 +88,7 @@ const Login = () => {
             result.message.toLowerCase().includes("not verified")
           ) {
             setErrors([
-              "Your account is not verified. Please check your email for the OTP or register again.",
+              "Your account is not verified. Please check your email for the OTP or register again after 1hr",
             ]);
           } else {
             setErrors([result.message || "Login failed. Please try again."]);

@@ -58,6 +58,25 @@ const AllUsers = () => {
     }
   };
 
+  const handleDelete = async (userId) => {
+    if (!window.confirm("Are you sure you want to delete this user?")) return;
+
+    try {
+      const response = await axios.delete(
+        `${process.env.REACT_APP_BACKEND_URL}/admin/user/${userId}`,
+        { withCredentials: true }
+      );
+      if (response.data.success) {
+        setUsers(users.filter((u) => u._id !== userId));
+      } else {
+        setError("Failed to delete user");
+      }
+    } catch (err) {
+      console.error(err);
+      setError("Error deleting user");
+    }
+  };
+
   if (loading) return <div className="text-center mt-5">Loading users...</div>;
   if (error) return <div className="text-danger mt-5 text-center">{error}</div>;
 
@@ -73,9 +92,8 @@ const AllUsers = () => {
               <th>Email</th>
               <th>Department</th>
               <th>Phone No.</th>
-              <th>Year</th>
               <th>Role</th>
-              <th>Joined</th>
+              <th>Verified</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -158,22 +176,6 @@ const AllUsers = () => {
                     </td>
                     <td>
                       {isEditing ? (
-                        <input
-                          value={editedUser.year || ""}
-                          onChange={(e) =>
-                            setEditedUser({
-                              ...editedUser,
-                              year: e.target.value,
-                            })
-                          }
-                          className="form-control"
-                        />
-                      ) : (
-                        user.year || "-"
-                      )}
-                    </td>
-                    <td>
-                      {isEditing ? (
                         <select
                           className="form-select"
                           value={editedUser.role}
@@ -186,28 +188,64 @@ const AllUsers = () => {
                         >
                           <option value="user">User</option>
                           <option value="admin">Admin</option>
-                          <option value="shopowner">shopowner</option>
+                          <option value="shopowner">Shop Owner</option>
                         </select>
                       ) : (
                         user.role
                       )}
                     </td>
-                    <td>{new Date(user.createdAt).toLocaleDateString()}</td>
                     <td>
                       {isEditing ? (
-                        <button
-                          className="btn btn-success btn-sm"
-                          onClick={() => handleSave(user._id)}
+                        <select
+                          className="form-select"
+                          value={editedUser.isVerified}
+                          onChange={(e) =>
+                            setEditedUser({
+                              ...editedUser,
+                              isVerified: e.target.value === "true",
+                            })
+                          }
                         >
-                          Save
-                        </button>
+                          <option value="true">Yes</option>
+                          <option value="false">No</option>
+                        </select>
+                      ) : user.isVerified ? (
+                        <span className="badge bg-success">Yes</span>
                       ) : (
-                        <button
-                          className="btn btn-warning btn-sm"
-                          onClick={() => handleEdit(user)}
-                        >
-                          Edit
-                        </button>
+                        <span className="badge bg-danger">No</span>
+                      )}
+                    </td>
+                    <td>
+                      {isEditing ? (
+                        <>
+                          <button
+                            className="btn btn-success btn-sm me-2"
+                            onClick={() => handleSave(user._id)}
+                          >
+                            Save
+                          </button>
+                          <button
+                            className="btn btn-secondary btn-sm"
+                            onClick={() => setEditingUserId(null)}
+                          >
+                            Cancel
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button
+                            className="btn btn-warning btn-sm me-2"
+                            onClick={() => handleEdit(user)}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            className="btn btn-danger btn-sm"
+                            onClick={() => handleDelete(user._id)}
+                          >
+                            Delete
+                          </button>
+                        </>
                       )}
                     </td>
                   </tr>
