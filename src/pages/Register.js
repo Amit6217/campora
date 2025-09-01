@@ -65,11 +65,11 @@ const Register = () => {
 
     if (!formData.Name.trim()) newErrors.push("Name is required");
 
-    // const emailPattern = /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/;
+    const emailPattern = /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/;
     if (!formData.email) {
       newErrors.push("Email is required");
-      // } else if (!emailPattern.test(formData.email)) {
-      //   newErrors.push("Please enter a valid MNIT email address");
+      } else if (!emailPattern.test(formData.email)) {
+        newErrors.push("Please enter a valid MNIT email address");
     }
 
     if (!formData.password) {
@@ -388,7 +388,7 @@ const Register = () => {
                         className="form-label fw-semibold"
                         style={{ color: "#1a237e" }}
                       >
-                        <i className="fas fa-envelope me-2"></i>Your Email
+                        <i className="fas fa-envelope me-2"></i>MNIT Email
                       </label>
                       <input
                         type="email"
@@ -399,12 +399,12 @@ const Register = () => {
                         onChange={handleChange}
                         required
                         pattern="^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$"
-                        // placeholder="your.email@mnit.ac.in"
-                        placeholder="Enter your email address"
+                        placeholder="your.email@mnit.ac.in"
+                        // placeholder="Enter your email address"
                       />
-                      {/* <div className="invalid-feedback">
+                      <div className="invalid-feedback">
                         Please enter a valid MNIT email address.
-                      </div> */}
+                      </div>
                     </div>
 
                     {/* Password Fields */}
@@ -541,7 +541,7 @@ const Register = () => {
                         className="form-label fw-semibold"
                         style={{ color: "#1a237e" }}
                       >
-                        <i className="fas fa-phone me-2"></i>Phone Number
+                        <i className="fas fa-phone me-2"></i>Phone Number(optional)
                       </label>
                       <input
                         type="tel"
