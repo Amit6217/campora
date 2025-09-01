@@ -98,7 +98,7 @@ const Layout = ({
               </li>
               <li className="nav-item">
                 <Link className="nav-link" to="/shop" onClick={handleNavLinkClick}>
-                  <i className="fas fa-shopping-bag"></i> Shop
+                  <i className="fas fa-shopping-bag"></i> Uphaar
                 </Link>
               </li>
               <li className="nav-item">
@@ -239,7 +239,7 @@ const Layout = ({
                   </Link>
                 </li>
                 <li>
-                  <Link to="/shop" className="text-white">Shop</Link>
+                  <Link to="/shop" className="text-white">Uphaar</Link>
                 </li>
                 <li>
                   <Link to="/clubs" className="text-white">

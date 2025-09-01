@@ -183,7 +183,7 @@ const Home = () => {
                   <div className="feature-icon">
                     <i className="fas fa-shopping-bag"></i>
                   </div>
-                  <h3>Shop</h3>
+                  <h3>Uphaar</h3>
                   <p>Essential items delivered to your doorstep.</p>
                 </div>
               </Link>

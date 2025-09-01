@@ -90,7 +90,7 @@ const Shop = () => {
         style={{ background: "linear-gradient(90deg, #1e3a8a, #facc15)" }}>
         <i className="fas fa-shopping-bag mb-2 fs-2 text-white"></i>
         <div className="fw-bold fs-4 fs-md-3 fs-lg-2 text-white">
-          Order from Uphar — delivered to your hostel
+          Order from Uphaar — delivered to your hostel
         </div>
         <div className="fs-6 fs-md-5 text-light">
           Free delivery on orders above ₹100
