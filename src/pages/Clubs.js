@@ -53,12 +53,6 @@ const Clubs = () => {
 
   const culturalClubs = [
     {
-      icon: "fas fa-comments",
-      title: "Debating Club",
-      description: "Sharpen your public speaking and critical thinking skills through discussions, extempore, and debates, empowering students with confidence and broad knowledge.",
-      whatsapp: "https://url-shortner-api-k63s.onrender.com/debate_group"
-    },
-    {
       icon: "fas fa-theater-masks",
       title: "Level X (Dance Club)",
       description: "Perform and learn various dance styles, showcasing talent at national-level events. Jazz to contemporary, explore different variations.",
@@ -77,11 +71,18 @@ const Clubs = () => {
       whatsapp: "https://chat.whatsapp.com/ES2raVp2hzWIDandFTkq1G"
     },
     {
+      icon: "fas fa-comments",
+      title: "Debating Club",
+      description: "Sharpen your public speaking and critical thinking skills through discussions, extempore, and debates, empowering students with confidence and broad knowledge.",
+      whatsapp: "https://url-shortner-api-k63s.onrender.com/debate_group"
+    },
+    {
       icon: "fas fa-theater-masks",
       title: "MC² (Dance Club)",
       description: "Perform and learn various dance styles, showcasing talent at national-level events. Jazz to contemporary, explore different variations.",
       whatsapp: "#"
     },
+    
     {
       icon: "fas fa-music",
       title: "Classical Music and Dance Club",
