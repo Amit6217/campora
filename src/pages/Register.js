@@ -68,8 +68,8 @@ const Register = () => {
     const emailPattern = /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/;
     if (!formData.email) {
       newErrors.push("Email is required");
-      } else if (!emailPattern.test(formData.email)) {
-        newErrors.push("Please enter a valid MNIT email address");
+    } else if (!emailPattern.test(formData.email)) {
+      newErrors.push("Please enter a valid MNIT email address");
     }
 
     if (!formData.password) {
@@ -400,7 +400,7 @@ const Register = () => {
                         required
                         pattern="^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$"
                         placeholder="your.email@mnit.ac.in"
-                        // placeholder="Enter your email address"
+                      // placeholder="Enter your email address"
                       />
                       <div className="invalid-feedback">
                         Please enter a valid MNIT email address.
@@ -541,7 +541,7 @@ const Register = () => {
                         className="form-label fw-semibold"
                         style={{ color: "#1a237e" }}
                       >
-                        <i className="fas fa-phone me-2"></i>Phone Number(optional)
+                        <i className="fas fa-phone me-2"></i>Phone Number (optional)
                       </label>
                       <input
                         type="tel"
@@ -550,15 +550,13 @@ const Register = () => {
                         name="phoneNumber"
                         value={formData.phoneNumber}
                         onChange={handleChange}
-                        required
                         pattern="[6-9][0-9]{9}"
                         placeholder="Enter phone number"
                       />
-                      {/* <div className="invalid-feedback">
+                      <div className="invalid-feedback">
                         Please enter a valid 10-digit phone number.
-                      </div> */}
+                      </div>
                     </div>
-
                     <button
                       type="submit"
                       className="btn btn-lg w-100 rounded-3 fw-bold"
