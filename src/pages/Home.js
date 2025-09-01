@@ -43,6 +43,34 @@ const Home = () => {
 
   const locations = [
     {
+      name: "Hathni Kund",
+      image: "/images/Hathani-Kund-Track-Jaipur.jpg",
+      description: "A serene natural pond and seasonal waterfall set in the Aravalli hills near Nahargarh, popular for its monsoon trek and lush greenery.",
+      distance: "14 km from MNIT",
+      mapUrl: "https://www.google.com/maps/dir/26.8634705,75.81852/XR5F%2B9CF+Hathni+Kund,+Jaipur,+Rajasthan/@26.914829,75.7455176,24850m/data=!3m2!1e3!4b1!4m9!4m8!1m1!4e1!1m5!1m1!1s0x396db12665860f59:0xe92ce9f04135d90f!2m2!1d75.8235524!2d26.95844"
+    },
+    {
+      name: "Kedarnath",
+      image: "/images/kearnath.jpg",
+      description: "A hidden gem trek in the Aravalli hills of Jagatpura leading to a quaint Shiva temple atop a hill—easy, scenic, and spiritual.",
+      distance: "9 km from MNIT",
+      mapUrl: "https://www.google.com/maps/dir/26.8632064,75.8153216/VVG9%2B8PX+Kedarnath+Shiv+Mandir+(Kho+Nagoriyan),+Kho+Nagoriyan,+Jaipur,+Rajasthan/@26.8501755,75.7926923,12432m/data=!3m2!1e3!4b1!4m9!4m8!1m1!4e1!1m5!1m1!1s0x396db64ced993bcd:0xac091d4fb4d0f7ea!2m2!1d75.8513148!2d26.8626374"
+    },
+    {
+      name: "Kishan Bagh",
+      image: "/images/kishan_bhag.jpg",
+      description: "Jaipur’s first restored desert ecosystem park at the foothills of Nahargarh Fort, showcasing native dunes, indigenous flora-fauna, and sustainable design.",
+      distance: "14 km from MNIT",
+      mapUrl: "https://www.google.com/maps/place/Kishan+Bagh,+Naya+Khera,+Vidyadhar+Nagar,+Jaipur,+Rajasthan+302039/@26.9515055,75.7792567,776m/data=!3m2!1e3!4b1!4m6!3m5!1s0x396db3b838de2c6d:0x9bb2b81886733970!8m2!3d26.9515836!4d75.7818424!16s%2Fg%2F1ydp8q073"
+    },
+    {
+      name: "Toran Dwar",
+      image: "/images/toran dwar.webp",
+      description: "A grand gateway at Jawahar Circle, designed by Anoop Bartariya—an imposing white marble structure adorned with carvings and arches.",
+      distance: "4 km from MNIT",
+      mapUrl: "https://www.google.com/maps/dir//RRQ2%2B6WW+Toran+Dwar+-+Gateway+of+Rajasthan+(%E0%A4%A4%E0%A5%8B%E0%A4%B0%E0%A4%A3+%E0%A4%A6%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B0+-+%E0%A4%97%E0%A5%87%E0%A4%9F%E0%A4%B5%E0%A5%87+%E0%A4%91%E0%A4%AB%E0%A4%BC+%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8),+Jawahar+Circle,+Chainpura,+Jagatpura,+Jaipur,+Rajasthan+302018/@27.2022101,75.0623827,198289m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0x396db5e797fdee63:0x44e4246c5fe4680c!2m2!1d75.8022919!2d26.8382077"
+    },
+    {
       name: "Hawa Mahal",
       image: "/images/hawa-mahal.jpg",
       description: "The iconic Palace of Winds, a stunning example of Rajput architecture with its 953 windows.",
@@ -111,8 +139,8 @@ const Home = () => {
     <>
       <Helmet>
         <title>Campora-one stop solution for MNIT Students</title>
-      </Helmet>      
-      
+      </Helmet>
+
       <div className="navbar-spacer"></div>
 
       {/* Hero Section */}

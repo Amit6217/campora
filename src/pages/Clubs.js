@@ -43,7 +43,7 @@ const Clubs = () => {
 
   const scrollSlider = (sliderRef, direction) => {
     if (sliderRef.current) {
-      const scrollAmount = 300;
+      const scrollAmount = 310;
       sliderRef.current.scrollBy({
         left: direction * scrollAmount,
         behavior: 'smooth'
