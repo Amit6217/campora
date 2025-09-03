@@ -74,7 +74,7 @@ const Clubs = () => {
       icon: "fas fa-comments",
       title: "Debating Club",
       description: "Sharpen your public speaking and critical thinking skills through discussions, extempore, and debates, empowering students with confidence and broad knowledge.",
-      whatsapp: "https://url-shortner-api-k63s.onrender.com/debate_group"
+      whatsapp: "https://chat.whatsapp.com/C2Ygx82h8SUDxfvVClz75J"
     },
     {
       icon: "fas fa-theater-masks",
@@ -82,23 +82,93 @@ const Clubs = () => {
       description: "Perform and learn various dance styles, showcasing talent at national-level events. Jazz to contemporary, explore different variations.",
       whatsapp: "#"
     },
-    
     {
-      icon: "fas fa-music",
-      title: "Classical Music and Dance Club",
-      description: "Promotes Indian classical music and dance through performances and events. Spic Macay events are also organized by this club, inviting you to rediscover traditions.",
-      whatsapp: "#"
-    },
-    {
-      icon: "fas fa-paint-brush",
-      title: "Creative Arts Club",
-      description: "Fosters a love for fine arts in both traditional and digital forms through sketching, exhibitions, workshops, and art competitions.",
+      icon: "fas fa-lightbulb",
+      title: "The Mavericks MNIT",
+      description: "Raises awareness of global events through surveys, TEDx, webinars, journalism, and placement presentations. Strives to make students more informed and aware.",
       whatsapp: "#"
     },
     {
       icon: "fas fa-camera",
       title: "Photography Club",
-      description: "Capture moments and tell stories through the lens. Learn photography techniques, participate in photo walks, and showcase your work.",
+      description: "Encourages creative photography through competitions, exhibitions, and documentation of campus events. Develops critical thinking and unique visual perspectives.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-users",
+      title: "Think India",
+      description: "Organises debates, talks, social service activities, and flagship conferences. Promotes awareness on national and international issues while encouraging student participation.",
+      whatsapp: "#"
+    }, {
+      icon: "fas fa-hands-helping",
+      title: "NSS (National Service Scheme)",
+      description: "Focuses on community service and social development through volunteering, education initiatives, food distribution, empowerment activities, and Swachh Bharat campaigns.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-music",
+      title: "Classical Music and Dance Club",
+      description: "Explore Indian classical traditions through tabla, harmonium, and classical dance forms. Promotes classical singing, instrumentals, and dance via events including Spic Macay performances.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-paint-brush",
+      title: "Creative Arts Club",
+      description: "Dedicated to fine arts in traditional and digital forms. Organises exhibitions, sketching, freehand drawing, workshops, and competitions to promote artistic expression.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-book",
+      title: "English Language Activities Club",
+      description: "Showcase creativity through book reviews, MUNs, storytelling, creative writing, and other literature-based activities to rediscover and enhance literary skills.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-newspaper",
+      title: "English Press Club",
+      description: "Manages the institute’s official newsletter, newspaper, and blog covering campus events. Organises report writing, editorial competitions, and fosters journalism skills.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-video",
+      title: "Film Making Club",
+      description: "Teaches film-making principles and covers events with sponsor videos, animations, and after-movies. Encourages creative storytelling and visualisation.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-language",
+      title: "Hindi Language Activities Club",
+      description: "Promotes Hindi literature and culture through festivals, book reviews, and events showcasing the origins and development of the Hindi language.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-newspaper",
+      title: "Hindi Press Club",
+      description: "Publishes Hindi newsletter, newspaper, and blogs covering campus events. Organises competitions in report and editorial writing, fostering journalism in Hindi.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-guitar",
+      title: "Music Club",
+      description: "Provides a platform for singing and playing instruments, excluding Indian classical. Encourages students to explore and perform in various genres of music.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-hiking",
+      title: "Travel and Heritage Visit Club",
+      description: "Encourages exploration through hiking, cycling tours, trips, and heritage documentation. Promotes travel as a way to learn culture, history, and architecture.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-vote-yea",
+      title: "Electoral Literacy Club",
+      description: "Engages students in fun, interactive activities to understand electoral rights and voting processes. Supported by the Election Commission of India to strengthen democratic participation.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-question-circle",
+      title: "Quiz Club MNIT",
+      description: "Organises quizzes across science, technology, politics, literature, and more. Helps students evaluate their knowledge and sharpen awareness on diverse topics.",
       whatsapp: "#"
     }
   ];
@@ -124,39 +194,63 @@ const Clubs = () => {
       whatsapp: "https://chat.whatsapp.com/CpOt9XZSpbpIGFlbeNTgXl"
     },
     {
+      icon: "fas fa-shield-alt",
+      title: "Infosec Club",
+      description: "A community of ethical hackers and security enthusiasts. Members learn through workshops, tasks, and competitions such as Microsoft BTS and Deloitte CCTC.",
+      whatsapp: "https://chat.whatsapp.com/KbfRL4r05WpB4rqbMfxkbN"
+    },
+    {
       icon: "fas fa-database",
       title: "Data Science Club",
-      description: "Increase campus awareness of data science. Focuses on data mining, big data, data visualization, blockchain, machine learning, and AI through workshops and competitions.",
+      description: "Increase campus awareness of data science. Focuses on data mining, predictive modelling, big data, data visualisation, blockchain, machine learning, and AI through lectures, workshops, competitions, and hands-on practice.",
       whatsapp: "#"
     },
     {
-      icon: "fas fa-code",
-      title: "Web Development Club",
-      description: "Learn and apply web development skills through projects, workshops, and competitions. Build responsive and dynamic websites.",
+      icon: "fas fa-laptop-code",
+      title: "Computer Science Club",
+      description: "Instills an applied computer science culture by combining coding for out-of-the-box solutions. Activities include workshops, lectures, hackathons, CTFs, app and game development, and supporting institute initiatives.",
       whatsapp: "#"
     },
     {
       icon: "fas fa-robot",
       title: "Robotics Club",
-      description: "Design, build, and program robots for various competitions and projects. Learn about automation, AI, and engineering.",
+      description: "Provides a platform to explore robotics through machine building, teamwork, and competitions. Offers workshops, technical projects, and opportunities to build robots for education, fun, and international contests.",
       whatsapp: "#"
     },
     {
-      icon: "fas fa-mobile-alt",
-      title: "App Development Club",
-      description: "Create innovative mobile applications for Android and iOS platforms. Learn modern frameworks and publish your apps.",
+      icon: "fas fa-plane",
+      title: "Aeromodelling Club",
+      description: "For aviation enthusiasts blending engineering and creativity. Members design flying systems, participate in interdisciplinary projects, and engage in lectures, workshops, and competitions.",
       whatsapp: "#"
     },
     {
-      icon: "fas fa-shield-alt",
-      title: "Cybersecurity Club",
-      description: "Learn about cybersecurity, ethical hacking, and information security. Participate in capture-the-flag competitions.",
+      icon: "fas fa-star",
+      title: "Astronomy Club",
+      description: "Sparks interest in astronomy and space research. Activities include lectures, telescope observations, astrophotography, rocket building, live streams of celestial events, and competitive events.",
       whatsapp: "#"
     },
     {
-      icon: "fas fa-brain",
-      title: "AI & ML Club",
-      description: "Explore artificial intelligence and machine learning through hands-on projects, research, and industry collaboration.",
+      icon: "fas fa-chart-line",
+      title: "Economics and Finances Club",
+      description: "Promotes financial literacy and awareness through seminars, talk shows, competitions, and market analysis. Focuses on investing, capital markets, corporate finance, and trading ideas.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-book-open",
+      title: "Technical Communication House",
+      description: "Encourages professional development in technical communication through workshops, training sessions, speakers, and publishing a science & technology journal for the student body.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-lightbulb",
+      title: "Tinkering Lab",
+      description: "Transforms innovative ideas into engineering solutions. Focus areas include clean energy, water conservation, smart mobility, and sustainability. Provides a platform for experimentation and innovation.",
+      whatsapp: "#"
+    },
+    {
+      icon: "fas fa-briefcase",
+      title: "Consultancy Club",
+      description: "A student-run consulting group offering practical consulting experience and case study workshops. Supports local businesses and prepares students for careers in consulting.",
       whatsapp: "#"
     }
   ];

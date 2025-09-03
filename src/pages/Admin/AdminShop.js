@@ -3,6 +3,7 @@ import axios from "axios";
 
 const categories = [
   { key: "", label: "All" },
+  { key: "snack item", label: "Snack Item" },
   { key: "cosmetic item", label: "Cosmetic Item" },
   { key: "electric item", label: "Electric Item" },
   { key: "stationery item", label: "Stationery Item" },
