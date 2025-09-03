@@ -8,6 +8,7 @@ const shopProductSchema = new mongoose.Schema(
       type: String,
       required: true,
       enum: [
+        "snack item",
         "cosmetic item",
         "electric item",
         "stationery item",
