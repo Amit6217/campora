@@ -40,13 +40,26 @@ app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "public")));
 
 // ====== CORS (Very Important for Cookies) ======
+const allowedOrigins = [
+  process.env.CORS_ORIGIN,
+  "https://campora.co.in",
+  "https://campora.netlify.app",
+  "http://localhost:3000",
+];
+
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN ,
+    origin: function (origin, callback) {
+      // allow requests with no origin (like mobile apps, curl, Postman)
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
   })
 );
-
 
 // ====== MongoDB Connection ======
 mongoose
