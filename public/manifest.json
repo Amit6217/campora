@@ -39,7 +39,7 @@
       "name": "Uphaar Shop",
       "short_name": "Uphaar",
       "description": "Shop essentials and merchandise for MNIT Jaipur students",
-      "url": "/uphaar",
+      "url": "/shop",
       "icons": [{ "src": "images/campora-logo.png", "sizes": "192x192" }]
     },
     {
