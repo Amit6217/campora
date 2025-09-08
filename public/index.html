@@ -2,35 +2,90 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/webp" href="%PUBLIC_URL%/images/campora-logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0d6efd" />
+
+    <!-- Title & SEO -->
+    <title>Campora | Student Hub MNIT Jaipur - Library, Marketplace, Uphaar, Freelancer, Freshers Guide & Clubs</title>
     <meta
       name="description"
-      content="campora Student Hub - Your one-stop platform for campus resources, marketplace, and more"
+      content="Campora - MNIT Jaipur's Student Hub. Access Library resources, Marketplace for students, Uphaar shopping, Freelancer opportunities, Freshers Guide, and Clubs all in one platform."
     />
-    <meta name="keywords" content="campora,mnit resell, Student Hub, MNIT,marketplace,mnit jaipur,freshers Guide" />
-    <meta name="author" content="campora" />
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="%PUBLIC_URL%/css/styles.css" />
-    <!--<link rel="stylesheet" href="%PUBLIC_URL%/css/shop.css" />-->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
-    <link rel="stylesheet" href="%PUBLIC_URL%/css/chatbot.css" />
-    
+    <meta
+      name="keywords"
+      content="Campora, Uphaar, MNIT Jaipur, Student Hub, MNIT Library, MNIT Marketplace, MNIT Freelancer, MNIT Clubs, MNIT Freshers Guide, MNIT Student Shop"
+    />
+    <meta name="author" content="Campora" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d6efd" />
+
+    <!-- Open Graph (Facebook / LinkedIn) -->
+    <meta property="og:title" content="Campora | Student Hub MNIT Jaipur" />
+    <meta
+      property="og:description"
+      content="Explore Campora - MNIT Jaipur's all-in-one student hub with Library, Marketplace, Uphaar shopping, Freelancer hub, Freshers Guide, and student Clubs."
+    />
+    <meta property="og:image" content="%PUBLIC_URL%/images/campora-logo.png" />
+    <meta property="og:url" content="https://campora.co.in" />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Campora | Student Hub MNIT Jaipur" />
+    <meta
+      name="twitter:description"
+      content="Campora - MNIT Jaipur's platform for Library, Marketplace, Uphaar shop, Freelancer hub, Freshers Guide, and Clubs."
+    />
+    <meta name="twitter:image" content="%PUBLIC_URL%/images/campora-logo.png" />
+
+    <!-- Favicon & App Icons -->
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/images/campora-logo.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/images/campora-logo.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/images/campora-logo.png" />
+
+    <!-- Manifest for PWA -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
     <!-- Preload critical assets -->
     <link rel="preload" href="%PUBLIC_URL%/images/campora-logo.png" as="image" />
     <link rel="preload" href="%PUBLIC_URL%/css/styles.css" as="style" />
     <link rel="preload" href="%PUBLIC_URL%/css/library.css" as="style" />
-    
-    <title>campora</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="%PUBLIC_URL%/css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="%PUBLIC_URL%/css/chatbot.css" />
+
+    <!-- JSON-LD Structured Data for SEO -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Campora - Student Hub MNIT Jaipur",
+        "url": "https://campora.co.in",
+        "logo": "https://campora.co.in/images/campora-logo.png",
+        "sameAs": [
+          "https://www.facebook.com/",
+          "https://www.instagram.com/campora_online/",
+          "https://www.linkedin.com/"
+        ],
+        "description": "Campora is MNIT Jaipur's student hub offering Library resources, Marketplace, Uphaar shop, Freelancer opportunities, Freshers Guide, and student Clubs."
+      }
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-    
+
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   </body>

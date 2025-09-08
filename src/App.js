@@ -143,17 +143,13 @@ function AppContent() {
         <Route
           path="clubs"
           element={
-            <ProtectedRoute allowedRoles={["user", "shopowner", "admin"]}>
               <Clubs />
-            </ProtectedRoute>
           }
         />
         <Route
           path="freshersguide"
           element={
-            <ProtectedRoute allowedRoles={["user", "shopowner", "admin"]}>
               <FreshersGuide />
-            </ProtectedRoute>
           }
         />
         <Route
