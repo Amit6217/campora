@@ -5,6 +5,7 @@ const cors = require("cors");
 const methodOverride = require("method-override");
 const cookieParser = require("cookie-parser");
 const path = require("path");
+const keepAlive = require("./utils/keepalive");
 require("dotenv").config();
 
 const app = express();
@@ -82,6 +83,10 @@ app.get("/", (req, res) => {
   res.status(200).json({ message: "🚀 Welcome to Campora API" });
 });
 
+app.get("/ping", (req, res) => {
+  res.status(200).json({ message: "pong" });
+});
+
 // ====== 404 Handler ======
 app.use((req, res) => {
   res.status(404).json({ success: false, message: "Page not found" });
@@ -96,4 +101,7 @@ app.use((err, req, res, next) => {
 
 // ====== Start Server ======
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🌐 Server running on port ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+  keepAlive();
+});
