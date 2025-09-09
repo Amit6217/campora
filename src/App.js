@@ -87,9 +87,7 @@ function AppContent() {
         <Route
           path="cart"
           element={
-            <ProtectedRoute allowedRoles={["user", "shopowner", "admin"]}>
               <Cart />
-            </ProtectedRoute>
           }
         />
         <Route
