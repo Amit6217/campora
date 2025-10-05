@@ -16,7 +16,7 @@ const sendMail = async (to, subject, htmlContent) => {
       to,
       from: {
         email: "teamcampora@gmail.com", // Use your verified sender
-        name: "MNIT Hub",
+        name: "Campora",
       },
       subject,
       html: htmlContent,
