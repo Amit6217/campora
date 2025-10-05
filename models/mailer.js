@@ -1,30 +1,35 @@
 // mailer.js
-const nodemailer = require("nodemailer");
+const sgMail = require("@sendgrid/mail");
 
-// You can use Gmail, Outlook, or custom SMTP
-const transporter = nodemailer.createTransport({
-  service: "Gmail",
-  auth: {
-    user: process.env.EMAIL_USER, // your email
-    pass: process.env.EMAIL_PASS, // app password or real password
-  },
-});
+// Set SendGrid API key from environment variable
+sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
-// Send OTP or any email
+/**
+ * Send email using SendGrid
+ * @param {string} to - recipient email
+ * @param {string} subject - subject of email
+ * @param {string} htmlContent - HTML body
+ */
 const sendMail = async (to, subject, htmlContent) => {
   try {
-    const mailOptions = {
-      from: `"MNIT Hub" <${process.env.EMAIL_USER}>`,
+    const msg = {
       to,
+      from: {
+        email: "teamcampora@gmail.com", // Use your verified sender
+        name: "MNIT Hub",
+      },
       subject,
       html: htmlContent,
     };
 
-    await transporter.sendMail(mailOptions);
-    // console.log("✅ Email sent to", to);
+    await sgMail.send(msg);
+    console.log(`✅ Email sent to ${to}`);
     return { success: true };
   } catch (error) {
     console.error("❌ Error sending email:", error.message);
+    if (error.response) {
+      console.error(error.response.body);
+    }
     return { success: false, error: error.message };
   }
 };
