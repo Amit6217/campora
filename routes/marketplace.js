@@ -14,11 +14,11 @@ const OurProduct = require("../models/Product");
 
 const multer = require("multer");
 const { CloudinaryStorage } = require("multer-storage-cloudinary");
-const cloudinary2 = require("cloudinary").v2;
+const cloudinary = require("cloudinary").v2;
 
 // Configure Cloudinary storage for multer
 const storage2 = new CloudinaryStorage({
-  cloudinary: cloudinary2,
+  cloudinary: cloudinary,
   params: {
     folder: "mnit-marketplace",
     allowed_formats: ["jpg", "jpeg", "png", "webp"],
