@@ -10,6 +10,11 @@ const userSchema = new mongoose.Schema(
       unique: true,
       // match: /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/,
     },
+    // Google OAuth ID (for users who sign in with Google)
+    googleId: {
+      type: String,
+      default: null,
+    },
     // Name (not unique, 3-60 chars)
     name: {
       type: String,
@@ -17,7 +22,7 @@ const userSchema = new mongoose.Schema(
       minlength: 3,
       maxlength: 60,
     },
-    // Department (CSE, ECE, etc.)
+    // Department (CSE, ECE, etc.) - optional for Google OAuth users
     department: {
       type: String,
       enum: [
@@ -32,14 +37,14 @@ const userSchema = new mongoose.Schema(
         "ARCHI",
         "Others",
       ],
-      required: true,
+      required: false,
     },
-    // Year of study (1-4)
+    // Year of study - optional for Google OAuth users
     year: {
       type: Number,
       min: 2014,
       max: 2025,
-      required: true,
+      required: false,
     },
     // Optional phone number (10 digits)
     phone: {

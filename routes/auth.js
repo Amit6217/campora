@@ -7,6 +7,7 @@ const { body, validationResult } = require("express-validator");
 const crypto = require("crypto");
 
 const jwt = require("jsonwebtoken");
+const { OAuth2Client } = require("google-auth-library");
 
 const isLoggedIn = require("../middleware/isLoggedIn");
 
@@ -387,6 +388,89 @@ router.post("/reset-password", async (req, res) => {
     return res
       .status(500)
       .json({ success: false, message: "Password reset failed." });
+  }
+});
+
+// ============ POST: Google OAuth Login ============
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+
+router.post("/auth/google", async (req, res) => {
+  const { credential } = req.body;
+
+  if (!credential) {
+    return res
+      .status(400)
+      .json({ success: false, message: "Google credential is required." });
+  }
+
+  try {
+    // Verify the Google ID token
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: process.env.GOOGLE_CLIENT_ID,
+    });
+    const payload = ticket.getPayload();
+    const { sub: googleId, email, name, picture } = payload;
+
+    // Find user by googleId OR email
+    let user = await User.findOne({ $or: [{ googleId }, { email }] });
+
+    if (user) {
+      // Link Google account if user exists by email but not googleId
+      if (!user.googleId) {
+        user.googleId = googleId;
+        await user.save();
+      }
+    } else {
+      // Create a new user for Google sign-in (no password needed)
+      user = new User({
+        email,
+        name: name || email.split("@")[0],
+        googleId,
+        isVerified: true,
+        role: "user",
+      });
+      await user.save();
+    }
+
+    // Ensure Google users are verified
+    if (!user.isVerified) {
+      user.isVerified = true;
+      await user.save();
+    }
+
+    // Generate JWT (same as regular login)
+    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
+      expiresIn: "7d",
+    });
+
+    // Set secure cookie (same as regular login)
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Google login successful.",
+      role: user.role,
+      user: {
+        id: user._id,
+        email: user.email,
+        name: user.name,
+        department: user.department,
+        year: user.year,
+        role: user.role,
+      },
+    });
+  } catch (err) {
+    console.error("Google Auth Error:", err);
+    return res.status(401).json({
+      success: false,
+      message: "Google authentication failed. Please try again.",
+    });
   }
 });
 
