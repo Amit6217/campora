@@ -174,10 +174,37 @@ export const AuthProvider = ({ children }) => {
     checkAuthStatus();
   }, [checkAuthStatus]);
 
+  const googleLogin = async (credential) => {
+    try {
+      const response = await fetch(`${BASE_URL}/auth/google`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ credential }),
+      });
+
+      const data = await response.json();
+      if (response.ok && data.success) {
+        setUser(data.user);
+        return {
+          success: true,
+          message: data.message,
+          role: data.user?.role,
+        };
+      } else {
+        return { success: false, message: data.message || "Google login failed." };
+      }
+    } catch (error) {
+      console.error("Google login error:", error);
+      return { success: false, message: "Network error. Please try again." };
+    }
+  };
+
   const value = {
     user,
     loading,
     login,
+    googleLogin,
     logout,
     register,
     verifyOTP,

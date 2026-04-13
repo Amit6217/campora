@@ -3,9 +3,10 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { Helmet } from "react-helmet";
+import { GoogleLogin } from "@react-oauth/google";
 
 const Login = () => {
-  const { login, user } = useAuth();
+  const { login, googleLogin, user } = useAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: "",
@@ -288,6 +289,45 @@ const Login = () => {
                       <i className="fas fa-sign-in-alt me-2"></i>Sign In
                     </button>
                   </form>
+
+                  {/* ====== OR Divider ====== */}
+                  <div className="d-flex align-items-center my-4">
+                    <hr className="flex-grow-1" style={{ borderColor: "#dee2e6" }} />
+                    <span className="px-3 text-muted fw-semibold" style={{ fontSize: "0.9rem" }}>OR</span>
+                    <hr className="flex-grow-1" style={{ borderColor: "#dee2e6" }} />
+                  </div>
+
+                  {/* ====== Google Sign-In Button ====== */}
+                  <div className="d-flex justify-content-center">
+                    <GoogleLogin
+                      onSuccess={async (credentialResponse) => {
+                        try {
+                          const result = await googleLogin(credentialResponse.credential);
+                          if (result.success) {
+                            setSuccess("Google login successful! Redirecting...");
+                            setErrors([]);
+                            if (result.role === "admin") {
+                              navigate("/admin/marketplace");
+                            } else {
+                              navigate("/");
+                            }
+                          } else {
+                            setErrors([result.message || "Google login failed."]);
+                          }
+                        } catch (err) {
+                          setErrors(["Google login failed. Please try again."]);
+                        }
+                      }}
+                      onError={() => {
+                        setErrors(["Google login failed. Please try again."]);
+                      }}
+                      theme="outline"
+                      size="large"
+                      width="100%"
+                      text="signin_with"
+                    />
+                  </div>
+
                   <div className="text-center mt-3">
                     <Link
                       to="/forgot-password"
