@@ -1,0 +1,66 @@
+name: Campora CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: campora-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: campora-frontend/package-lock.json
+      - run: npm ci
+      - run: CI=true npm run build
+        env:
+          REACT_APP_BACKEND_URL: http://localhost:5000
+          REACT_APP_GOOGLE_CLIENT_ID: dummy-client-id
+
+  backend:
+    name: Backend Syntax & Smoke Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: campora-backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: campora-backend/package-lock.json
+      - run: npm ci
+      - name: Check JS syntax
+        run: |
+          find . -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -n1 node --check
+      - name: Run API smoke tests
+        run: npm test
+
+  chatbot:
+    name: Chatbot Syntax & Unit Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: campora-chatbot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python files
+        run: python -m py_compile app.py rag_engine.py build_vector_db.py cli_chat.py
+      - name: Run chatbot unit tests
+        run: python -m unittest discover -s tests -v

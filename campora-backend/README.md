@@ -37,9 +37,12 @@ campora-backend/
 │   ├── freelancerMail.js            # Freelancer application/approval/rejection emails
 │   ├── keepalive.js                 # Production-only /ping keepalive
 │   └── mailer.js                    # Unified SendGrid + Nodemailer SMTP fallback
+├── tests/
+│   └── smoke.test.js                # Offline API & authorization smoke tests
 ├── .env.example
 ├── app.js                           # Express entry point
-└── package.json
+├── package.json
+└── seed.js                          # Local dev sample data seeder
 ```
 
 ---
@@ -50,6 +53,8 @@ campora-backend/
 |---|---|
 | `npm run dev` | Start server with `nodemon app.js` (development) |
 | `npm start` | Start server with `node app.js` |
+| `npm run seed` | Seed sample users, shop, marketplace, and freelancer records (`--reset` supported; blocked in production) |
+| `npm test` | Run offline Express API smoke & authorization tests (`tests/smoke.test.js`) |
 
 ---
 
@@ -71,7 +76,7 @@ Copy `.env.example` to `.env` and configure:
 | `CLOUDINARY_API_KEY` | Yes | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | Yes | Cloudinary API secret |
 | `ADMIN_EMAIL` | No | Admin email address for notifications / fallback admin check |
-| `SHOP_OWNER_WHATSAPP` | No | 10-digit WhatsApp number for Uphaar checkout links |
+| `SHOP_OWNER_WHATSAPP` | For Orders | 10-digit WhatsApp number required for Uphaar `POST /shop/orders` checkout links |
 | `SENDGRID_API_KEY` | Optional | SendGrid API key (takes priority if set) |
 | `EMAIL_USER` / `EMAIL_PASS` | Optional | Gmail/SMTP credentials used as fallback when `SENDGRID_API_KEY` is unset |
 | `SMTP_HOST` / `SMTP_PORT` | Optional | SMTP server (`smtp.gmail.com`, `465`) |

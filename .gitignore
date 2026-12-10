@@ -25,7 +25,6 @@ __pycache__/
 **/__pycache__/
 *.pyc
 campora-chatbot/vector_db/
-chatbot_updated/
 
 # OS / IDE / Logs
 .DS_Store

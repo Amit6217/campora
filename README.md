@@ -168,10 +168,13 @@ Each folder can be deployed independently from this monorepo by configuring the 
 
 ## Contributing
 
-Contributions are welcome!
+Contributions are welcome! See [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md), and [`SECURITY.md`](./SECURITY.md).
 1. Fork the repository and create a feature branch (`git checkout -b feat/your-feature`).
 2. Never commit `.env` files, secrets, `node_modules/`, `venv/`, or `vector_db/`.
-3. Test your changes locally across the affected services and run `npm run build` in `campora-frontend` before opening a Pull Request.
+3. Run the verification suite before opening a Pull Request:
+   - `cd campora-backend && npm test`
+   - `cd campora-frontend && CI=true npm run build`
+   - `cd campora-chatbot && python -m unittest discover -s tests -v`
 
 ---
 

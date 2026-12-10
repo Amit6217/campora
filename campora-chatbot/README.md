@@ -13,6 +13,8 @@ campora-chatbot/
 │   ├── campora_rag_clean.txt        # Campora features & platform FAQs
 │   ├── freshers_faq_rag_clean.txt   # Freshers guide FAQs
 │   └── other_faqs_rag_clean.txt     # Additional student FAQs
+├── tests/
+│   └── test_rag_engine.py           # Offline unit tests for RAG engine & text extraction
 ├── vector_db/                       # Auto-generated local ChromaDB store (gitignored)
 ├── app.py                           # Flask HTTP server (GET /, POST /query)
 ├── rag_engine.py                    # Gemini LLM + Embeddings + ChromaDB retrieval & rebuild logic
@@ -62,6 +64,10 @@ python app.py
 - To chat interactively in the terminal without starting Flask:
   ```powershell
   python cli_chat.py
+  ```
+- To run unit tests:
+  ```powershell
+  python -m unittest discover -s tests -v
   ```
 
 ---

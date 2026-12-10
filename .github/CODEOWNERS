@@ -1,0 +1,9 @@
+# Require maintainer review across the repository, especially security-sensitive paths
+* @Amit6217
+/campora-backend/routes/auth.js @Amit6217
+/campora-backend/routes/adminUsers.js @Amit6217
+/campora-backend/middleware/ @Amit6217
+/campora-backend/package.json @Amit6217
+/campora-frontend/package.json @Amit6217
+/campora-chatbot/requirements.txt @Amit6217
+/.github/ @Amit6217

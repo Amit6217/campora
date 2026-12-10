@@ -13,7 +13,16 @@ const isLoggedIn = require("../middleware/isLoggedIn");
 
 // ============ Multer Setup ============
 const storage = multer.memoryStorage(); // For Cloudinary upload if needed
-const upload = multer({ storage });
+const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (/^image\/(jpeg|jpg|png|webp)$/.test(file.mimetype)) {
+      return cb(null, true);
+    }
+    return cb(new Error("Only JPEG, PNG, and WebP images are allowed"));
+  },
+});
 
 // ============ GET: All approved freelancers ============
 router.get("/approved", async (req, res) => {

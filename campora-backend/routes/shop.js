@@ -17,7 +17,16 @@ const storage = new CloudinaryStorage({
     allowed_formats: ["jpg", "jpeg", "png", "webp"],
   },
 });
-const upload = multer({ storage });
+const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (/^image\/(jpeg|jpg|png|webp)$/.test(file.mimetype)) {
+      return cb(null, true);
+    }
+    return cb(new Error("Only JPEG, PNG, and WebP images are allowed"));
+  },
+});
 
 // ===== Public: Products =====
 router.get("/products", async (req, res) => {
@@ -99,6 +108,16 @@ router.post("/orders", isLoggedIn, async (req, res) => {
       finalAmount += deliveryCharge;
     }
 
+    const rawNumber = process.env.SHOP_OWNER_WHATSAPP || "";
+    const digits = String(rawNumber).replace(/\D/g, "");
+    if (!digits) {
+      return res.status(500).json({
+        success: false,
+        message: "Shop WhatsApp number (SHOP_OWNER_WHATSAPP) is not configured.",
+      });
+    }
+    const ownerNumber = digits.length === 10 ? `91${digits}` : digits;
+
     const order = await Order.create({
       user: req.user._id,
       items: orderItems,
@@ -107,11 +126,6 @@ router.post("/orders", isLoggedIn, async (req, res) => {
       hostel,
       room,
     });
-
-    // WhatsApp link generation
-    const rawNumber = process.env.SHOP_OWNER_WHATSAPP || "8502916961";
-    const digits = String(rawNumber).replace(/\D/g, "");
-    const ownerNumber = digits.length === 10 ? `91${digits}` : digits;
 
     const lines = [
       `New order from ${customerName}`,

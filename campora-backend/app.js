@@ -117,7 +117,7 @@ app.use((req, res) => {
 
 // ====== Global Error Handler ======
 app.use((err, req, res, next) => {
-  const status = err.statusCode || 500;
+  const status = err.name === "MulterError" ? 400 : err.statusCode || 500;
   const message = err.message || "Something went wrong!";
   res.status(status).json({ success: false, message });
 });

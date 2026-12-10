@@ -25,7 +25,16 @@ const storage2 = new CloudinaryStorage({
     allowed_formats: ["jpg", "jpeg", "png", "webp"],
   },
 });
-const upload2 = multer({ storage: storage2 });
+const upload2 = multer({
+  storage: storage2,
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (/^image\/(jpeg|jpg|png|webp)$/.test(file.mimetype)) {
+      return cb(null, true);
+    }
+    return cb(new Error("Only JPEG, PNG, and WebP images are allowed"));
+  },
+});
 
 /**
  * Creates a toggle-active handler that restricts updates to the product owner or an admin.
