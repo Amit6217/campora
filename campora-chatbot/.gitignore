@@ -9,4 +9,5 @@ venv/
 .env
 
 # Vector DB / Chroma database
-#notes_db/
+vector_db/
+notes_db5/

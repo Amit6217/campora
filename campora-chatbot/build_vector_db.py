@@ -1,6 +1,6 @@
-# loader.py
+# build_vector_db.py
 import argparse
-from agents_and_vector import build_vectordb
+from rag_engine import build_vectordb
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Build Chroma vector DB for Campora Chatbot")

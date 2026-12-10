@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const User = require("../models/User");
-const { getAllUsers } = require("../controllers/getAllUsers");
+const { getAllUsers } = require("../controllers/adminUserController");
 const isAdmin = require("../middleware/isAdmin");
 const isLoggedIn = require("../middleware/isLoggedIn");
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import departments from "./libraryDepartments"; // or './data/libraryDepartments' if you move the file
+import departments from "../data/libraryDepartments";
 import { Helmet } from "react-helmet";
 
 const Library = () => {

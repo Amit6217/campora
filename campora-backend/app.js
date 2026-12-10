@@ -17,7 +17,7 @@ const app = express();
 // ====== Routes ======
 const authRoutes = require("./routes/auth");
 const marketplaceRoutes = require("./routes/marketplace");
-const freelancerRoutes = require("./routes/freelancerRoutes");
+const freelancerRoutes = require("./routes/freelancer");
 const botRoutes = require("./routes/bot");
 const adminUsersRoutes = require("./routes/adminUsers");
 const shopRoutes = require("./routes/shop");

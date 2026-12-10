@@ -1,4 +1,4 @@
-const { sendMail } = require("../models/mailer");
+const { sendMail } = require("./mailer");
 
 const FROM_NAME = "Campus Freelance";
 

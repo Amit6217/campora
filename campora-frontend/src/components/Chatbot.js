@@ -86,7 +86,7 @@ const Chatbot = ({ onClose }) => {
     <div className="chatbot-container">
       <div className="chatbot-header">
         <span id="chatbot-avatar">
-          <img src="/images/genie (1).png" alt="Genie" style={{ width: 32, height: 32 }} />
+          <img src="/images/genie.png" alt="Genie" style={{ width: 32, height: 32 }} />
         </span>
         <span>Genie</span>
         <button className="chatbot-close" onClick={onClose}>

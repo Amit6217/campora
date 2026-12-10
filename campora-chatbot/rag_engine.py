@@ -13,14 +13,14 @@ except ImportError:
     from langchain.text_splitter import RecursiveCharacterTextSplitter
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MNITONE_DIR = os.path.join(BASE_DIR, "mnitone")
-PERSIST_DIR = os.path.join(BASE_DIR, "notes_db5")
+KNOWLEDGE_BASE_DIR = os.path.join(BASE_DIR, "knowledge_base")
+PERSIST_DIR = os.path.join(BASE_DIR, "vector_db")
 PROVIDER_MARKER = os.path.join(PERSIST_DIR, ".provider")
 EMBEDDING_MODEL = os.environ.get("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001").strip()
 CHAT_MODEL = os.environ.get("GEMINI_CHAT_MODEL", "gemini-3.5-flash-lite").strip()
 EXPECTED_PROVIDER = f"gemini:{EMBEDDING_MODEL}"
 
-# ✅ Load Gemini API key from chatbot_updated/.env (supports GEMINI_API_KEY or GOOGLE_API_KEY)
+# ✅ Load Gemini API key from campora-chatbot/.env (supports GEMINI_API_KEY or GOOGLE_API_KEY)
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 _init_lock = threading.RLock()
@@ -35,7 +35,7 @@ def _get_api_key():
     ).strip()
     if not api_key or api_key == "your_gemini_api_key_here":
         raise RuntimeError(
-            "GEMINI_API_KEY is missing! Get a free key from Google AI Studio and add it to chatbot_updated/.env."
+            "GEMINI_API_KEY is missing! Get a free key from Google AI Studio and add it to campora-chatbot/.env."
         )
     return api_key
 
@@ -65,16 +65,16 @@ def get_embeddings():
 
 
 def build_vectordb(reset=False):
-    """Build (or rebuild) the Chroma vector DB from mnitone/*.txt using Gemini embeddings."""
+    """Build (or rebuild) the Chroma vector DB from knowledge_base/*.txt using Gemini embeddings."""
     with _init_lock:
         if reset and os.path.exists(PERSIST_DIR):
             print(f"[INFO] Removing old vector DB at {PERSIST_DIR}...")
             shutil.rmtree(PERSIST_DIR)
 
         documents = []
-        for filename in sorted(os.listdir(MNITONE_DIR)):
+        for filename in sorted(os.listdir(KNOWLEDGE_BASE_DIR)):
             if filename.endswith(".txt"):
-                path = os.path.join(MNITONE_DIR, filename)
+                path = os.path.join(KNOWLEDGE_BASE_DIR, filename)
                 print(f"[+] Loading: {filename}")
                 loader = TextLoader(path, encoding="utf-8")
                 documents.extend(loader.load())

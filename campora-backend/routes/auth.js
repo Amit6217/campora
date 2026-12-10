@@ -11,7 +11,7 @@ const { OAuth2Client } = require("google-auth-library");
 const isLoggedIn = require("../middleware/isLoggedIn");
 
 // import the unified mailer wrapper
-const { sendMail } = require("../models/mailer");
+const { sendMail } = require("../utils/mailer");
 
 function getAuthCookieOptions() {
   const isProd = process.env.NODE_ENV === "production";

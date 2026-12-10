@@ -1,14 +1,14 @@
 const express = require("express");
 const router = express.Router();
 const multer = require("multer");
-const Freelancer = require("../models/freelancer");
+const Freelancer = require("../models/Freelancer");
 const isAdmin = require("../middleware/isAdmin");
 const {
   sendThanksEmail,
   sendNewFreelancerEmail,
   sendApprovalEmail,
   sendRejectionEmail,
-} = require("../utils/sendMail");
+} = require("../utils/freelancerMail");
 const isLoggedIn = require("../middleware/isLoggedIn");
 
 // ============ Multer Setup ============

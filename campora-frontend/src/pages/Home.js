@@ -65,7 +65,7 @@ const Home = () => {
     },
     {
       name: "Toran Dwar",
-      image: "/images/toran dwar.webp",
+      image: "/images/toran-dwar.webp",
       description: "A grand gateway at Jawahar Circle, designed by Anoop Bartariya—an imposing white marble structure adorned with carvings and arches.",
       distance: "4 km from MNIT",
       mapUrl: "https://www.google.com/maps/dir//RRQ2%2B6WW+Toran+Dwar+-+Gateway+of+Rajasthan+(%E0%A4%A4%E0%A5%8B%E0%A4%B0%E0%A4%A3+%E0%A4%A6%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B0+-+%E0%A4%97%E0%A5%87%E0%A4%9F%E0%A4%B5%E0%A5%87+%E0%A4%91%E0%A4%AB%E0%A4%BC+%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8),+Jawahar+Circle,+Chainpura,+Jagatpura,+Jaipur,+Rajasthan+302018/@27.2022101,75.0623827,198289m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0x396db5e797fdee63:0x44e4246c5fe4680c!2m2!1d75.8022919!2d26.8382077"
