@@ -30,11 +30,13 @@ const AdminShop = () => {
   const [loading, setLoading] = useState(false);
   const [activeCategory, setActiveCategory] = useState("");
   const [searchTerm, setSearchTerm] = useState(""); // 🔹 Search state
+  const [orders, setOrders] = useState([]);
+  const [viewMode, setViewMode] = useState("products");
 
   const load = async () => {
     try {
       const res = await axios.get(
-        `${process.env.REACT_APP_BACKEND_URL}/shop/products`,
+        `${process.env.REACT_APP_BACKEND_URL}/shop/admin/products`,
         { withCredentials: true }
       );
       setProducts(res.data.products || []);
@@ -43,9 +45,48 @@ const AdminShop = () => {
     }
   };
 
+  const loadOrders = async () => {
+    try {
+      const res = await axios.get(
+        `${process.env.REACT_APP_BACKEND_URL}/shop/admin/orders`,
+        { withCredentials: true }
+      );
+      setOrders(res.data.orders || []);
+    } catch {
+      setOrders([]);
+    }
+  };
+
   useEffect(() => {
     load();
+    loadOrders();
   }, []);
+
+  const toggleActive = async (p) => {
+    try {
+      await axios.put(
+        `${process.env.REACT_APP_BACKEND_URL}/shop/admin/products/${p._id}`,
+        { isActive: !p.isActive },
+        { withCredentials: true }
+      );
+      await load();
+    } catch (e) {
+      setError(e?.response?.data?.message || "Failed to update product status");
+    }
+  };
+
+  const updateOrderStatus = async (orderId, status) => {
+    try {
+      await axios.patch(
+        `${process.env.REACT_APP_BACKEND_URL}/shop/admin/orders/${orderId}/status`,
+        { status },
+        { withCredentials: true }
+      );
+      await loadOrders();
+    } catch (e) {
+      setError(e?.response?.data?.message || "Failed to update order status");
+    }
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -133,16 +174,82 @@ const AdminShop = () => {
         <div className="d-flex align-items-center justify-content-between flex-wrap gap-3">
           <div>
             <h2 className="mb-1">Shop Owner Dashboard</h2>
-            <div className="opacity-75">Add, edit, and manage your products</div>
+            <div className="opacity-75">Add, edit, and manage your products &amp; orders</div>
           </div>
-          <button
-            className="btn btn-primary"
-            onClick={() => (window.location.href = "/shop")}
-          >
-            View Shop
-          </button>
+          <div className="d-flex gap-2">
+            <button
+              className={`btn ${viewMode === "products" ? "btn-light" : "btn-outline-light"}`}
+              onClick={() => setViewMode("products")}
+            >
+              Products ({products.length})
+            </button>
+            <button
+              className={`btn ${viewMode === "orders" ? "btn-light" : "btn-outline-light"}`}
+              onClick={() => setViewMode("orders")}
+            >
+              Orders ({orders.length})
+            </button>
+            <button
+              className="btn btn-primary"
+              onClick={() => (window.location.href = "/shop")}
+            >
+              View Shop
+            </button>
+          </div>
         </div>
       </div>
+
+      {viewMode === "orders" ? (
+        <div className="card p-3 shadow-sm">
+          <h5 className="mb-3">Recent Orders</h5>
+          {orders.length === 0 ? (
+            <p className="text-muted mb-0">No orders placed yet.</p>
+          ) : (
+            <div className="table-responsive">
+              <table className="table table-sm align-middle">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Hostel / Room</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {orders.map((ord) => (
+                    <tr key={ord._id}>
+                      <td>
+                        <div>{ord.customerName}</div>
+                        <small className="text-muted">{ord.user?.email}</small>
+                      </td>
+                      <td>{ord.hostel} — {ord.room}</td>
+                      <td>
+                        {ord.items?.map((it, idx) => (
+                          <div key={idx}>{it.name} x{it.quantity}</div>
+                        ))}
+                      </td>
+                      <td>₹{ord.totalAmount}</td>
+                      <td>
+                        <select
+                          className="form-select form-select-sm"
+                          value={ord.status}
+                          onChange={(e) => updateOrderStatus(ord._id, e.target.value)}
+                        >
+                          <option value="pending">Pending</option>
+                          <option value="confirmed">Confirmed</option>
+                          <option value="cancelled">Cancelled</option>
+                        </select>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      ) : (
+        <>
 
       {/* Category Dropdown + Search + Add Button */}
       <div className="d-flex flex-wrap gap-2 align-items-center mb-3">
@@ -341,12 +448,18 @@ const AdminShop = () => {
                     {p.name}
                   </div>
                   <div className="text-muted small mb-2">₹{p.price}</div>
-                  <div className="mt-auto d-flex gap-2">
+                  <div className="mt-auto d-flex gap-2 flex-wrap">
                     <button
                       className="btn btn-sm btn-outline-primary"
                       onClick={() => onEdit(p)}
                     >
                       Edit
+                    </button>
+                    <button
+                      className="btn btn-sm btn-outline-secondary"
+                      onClick={() => toggleActive(p)}
+                    >
+                      {p.isActive ? "Deactivate" : "Activate"}
                     </button>
                     <button
                       className="btn btn-sm btn-outline-danger"
@@ -361,6 +474,8 @@ const AdminShop = () => {
           ))
         )}
       </div>
+        </>
+      )}
       <link rel="stylesheet" href="/css/shop.css" />
     </div>
   );

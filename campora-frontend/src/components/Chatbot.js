@@ -24,14 +24,15 @@ const Chatbot = ({ onClose }) => {
 
   const sendMessage = async (e) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    const trimmedMessage = input.trim();
+    if (!trimmedMessage) return;
     setInput(''); // clear input
     scrollToBottom(); // scroll to bottom
 
     const userMsg = {
       id: Date.now(),
       from: 'user',
-      text: input,
+      text: trimmedMessage,
       timestamp: new Date(),
     };
 
@@ -42,14 +43,26 @@ const Chatbot = ({ onClose }) => {
       const res = await fetch(`${process.env.REACT_APP_BACKEND_URL}/bot/chatbot`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: input }),
+        body: JSON.stringify({ message: trimmedMessage }),
       });
 
-      const data = await res.json();
+      let data = {};
+      try {
+        data = await res.json();
+      } catch {
+        data = {};
+      }
+
+      const replyText =
+        data.reply ||
+        data.error ||
+        data.message ||
+        (res.ok ? 'No response received from Genie.' : 'Error contacting Genie. Please try again.');
+
       const botMsg = {
         id: Date.now() + 1,
         from: 'bot',
-        text: data.reply,
+        text: replyText,
         timestamp: new Date(),
       };
 
@@ -66,7 +79,6 @@ const Chatbot = ({ onClose }) => {
       ]);
     }
 
-    setInput('');
     setLoading(false);
   };
 
@@ -106,7 +118,6 @@ const Chatbot = ({ onClose }) => {
           <i className="fas fa-paper-plane"></i>
         </button>
       </div>
-      <link rel="stylesheet" href="/css/chatbot.css" />
     </div>
   );
 };

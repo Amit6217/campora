@@ -178,6 +178,8 @@ const AdminMarketplaceListingItem = () => {
                 <option value="Electronics">Electronics</option>
                 <option value="Stationery">Stationery</option>
                 <option value="Sports">Sports</option>
+                <option value="Clothings">Clothings</option>
+                <option value="Cosmetics">Cosmetics</option>
                 <option value="Others">Others</option>
               </select>
               <div className="invalid-feedback">Please select category</div>
@@ -328,9 +330,9 @@ const AdminMarketplaceListingItem = () => {
                 required
               >
                 <option value="">Select Category</option>
-                <option value="Electronics">Electronics</option>
-                <option value="Stationery">Stationery</option>
-                <option value="Sports">Sports</option>
+                <option value="Academics">Academics</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Non-Fiction">Non-Fiction</option>
                 <option value="Others">Others</option>
               </select>
               <div className="invalid-feedback">Please select category</div>

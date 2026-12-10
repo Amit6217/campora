@@ -4,9 +4,6 @@ import { useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 
 const MarketPlace = () => {
-  const [currentUser, setCurrentUser] = useState(null); // You can set from auth later
-  const [isAdmin, setIsAdmin] = useState(false); // You can update this from auth later
-
   const [, setOurProducts] = useState([]);
   const [books, setBooks] = useState([]);
   const [resellProducts, setResellProducts] = useState([]);
@@ -53,7 +50,9 @@ const MarketPlace = () => {
       ]);
 
       setOurProducts(
-        Array.isArray(ourRes.data) ? ourRes.data : ourRes.data.ourProducts || []
+        Array.isArray(ourRes.data)
+          ? ourRes.data
+          : ourRes.data.products || ourRes.data.ourProducts || []
       );
       setBooks(
         Array.isArray(bookRes.data.products) ? bookRes.data.products : []
@@ -64,9 +63,6 @@ const MarketPlace = () => {
           ? resellRes.data.resellProducts
           : []
       );
-
-      setCurrentUser(resellRes.data.currentUser || null); // Optional
-      setIsAdmin(resellRes.data.isAdmin || false); // Optional
     } catch (err) {
       console.error("Error fetching data:", err);
       setError("Failed to fetch marketplace data.");
@@ -87,7 +83,7 @@ const MarketPlace = () => {
     }
   }, [successMessage]);
 
-  const ProductCard = ({ product, isRental = true, onDelete }) => {
+  const ProductCard = ({ product, isRental = true }) => {
     const navigate = useNavigate();
     const handleCardClick = (e) => {
       // Prevent navigation if clicking the WhatsApp button
@@ -125,10 +121,6 @@ const MarketPlace = () => {
           >
             <i className="fab fa-whatsapp me-2"></i>Contact Seller
           </a>
-          {isAdmin ||
-            (currentUser &&
-              product.owner &&
-              product.owner._id === currentUser._id)}
         </div>
       </div>
     );

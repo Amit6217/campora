@@ -89,7 +89,11 @@ const AdminMarketplaceOurProduct = () => {
         withCredentials: true,
       })
       .then((res) => {
-        setProducts(Array.isArray(res.data) ? res.data : res.data.data || []);
+        setProducts(
+          Array.isArray(res.data)
+            ? res.data
+            : res.data.products || res.data.data || []
+        );
       })
       .catch((err) => {
         console.error(err);

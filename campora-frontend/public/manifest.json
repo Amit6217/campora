@@ -53,7 +53,7 @@
       "name": "Freshers Guide",
       "short_name": "Freshers",
       "description": "A complete guide for freshers joining MNIT Jaipur",
-      "url": "/freshers-guide",
+      "url": "/freshersguide",
       "icons": [{ "src": "images/campora-logo.png", "sizes": "192x192" }]
     },
     {

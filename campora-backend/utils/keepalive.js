@@ -1,6 +1,10 @@
 const fetch = require("node-fetch");
 
 function keepAlive() {
+  if (process.env.NODE_ENV !== "production") {
+    return;
+  }
+
   const url = process.env.BACKEND_URL;
 
   if (!url) {
@@ -11,11 +15,11 @@ function keepAlive() {
   setInterval(async () => {
     try {
       const res = await fetch(`${url}/ping`);
-      console.log("✅ made by Amit ", res.status);
+      console.log("✅ KeepAlive ping status:", res.status);
     } catch (err) {
       console.error("❌ Ping failed:", err.message);
     }
-  }, 12 * 60 * 1000); // every 10 minutes
+  }, 12 * 60 * 1000); // every 12 minutes
 }
 
 module.exports = keepAlive;

@@ -74,7 +74,7 @@ const AddUserProductForm = () => {
         data.append("rentalPeriod", formData.rentalPeriod);
       }
 
-      const API_BASE_URL = `${process.env.REACT_APP_BACKEND_URL}/admin/marketplace`;
+      const API_BASE_URL = `${process.env.REACT_APP_BACKEND_URL}/marketplace`;
 
       let apiUrl = "";
       if (type === "resell") {

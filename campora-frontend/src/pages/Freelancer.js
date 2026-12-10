@@ -460,7 +460,7 @@ const Freelancer = () => {
           </div>
         </div>
       )}
-      <link href="/css/freelancer.css" rel="stylesheet" />"
+      <link href="/css/freelancer.css" rel="stylesheet" />
     </div>
   );
 };

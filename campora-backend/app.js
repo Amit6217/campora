@@ -2,11 +2,15 @@ const express = require("express");
 const mongoose = require("mongoose");
 const helmet = require("helmet");
 const cors = require("cors");
+const rateLimit = require("express-rate-limit");
 const methodOverride = require("method-override");
 const cookieParser = require("cookie-parser");
 const path = require("path");
 const keepAlive = require("./utils/keepalive");
 require("dotenv").config();
+
+const isLoggedIn = require("./middleware/isLoggedIn");
+const isAdmin = require("./middleware/isAdmin");
 
 const app = express();
 
@@ -29,6 +33,11 @@ cloudinary.config({
 
 
 // ====== Middlewares ======
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  })
+);
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -63,14 +72,33 @@ mongoose
   .then(() => console.log("✅ Connected to MongoDB"))
   .catch((err) => console.error("❌ MongoDB connection error:", err));
 
+// ====== Rate Limiters ======
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: "Too many auth requests, please try again later." },
+});
+
+const botLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { reply: "Too many messages sent. Please wait a minute and try again." },
+});
+
+app.use(["/login", "/register", "/verify-otp", "/resend-otp", "/forgot-password", "/reset-password"], authLimiter);
+
 // ====== Routes Mounting ======
 app.use("/", authRoutes);
 app.use("/admin", adminUsersRoutes);
-app.use("/admin/marketplace", marketplaceRoutes);
+app.use("/admin/marketplace", isLoggedIn, isAdmin, marketplaceRoutes);
 app.use("/admin/freelancer", freelancerRoutes);
 app.use("/freelancer", freelancerRoutes);
 app.use("/marketplace", marketplaceRoutes);
-app.use("/bot", botRoutes);
+app.use("/bot", botLimiter, botRoutes);
 app.use("/shop", shopRoutes);
 
 // ====== Root Route ======

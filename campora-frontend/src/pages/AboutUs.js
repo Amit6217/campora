@@ -77,12 +77,16 @@ const AboutUs = () => (
             <div className="uiverse-img-card">
               <img src={maker.avatar} alt={maker.name} className="uiverse-img-bg" />
               <div className="uiverse-img-overlay">
-                <a href={maker.instagram} target="_blank" rel="noopener noreferrer" className="uiverse-overlay-icon">
-                  {instagramSvg}
-                </a>
-                <a href={maker.linkedin} target="_blank" rel="noopener noreferrer" className="uiverse-overlay-icon">
-                  {linkedinSvg}
-                </a>
+                {maker.instagram && maker.instagram !== "#" && (
+                  <a href={maker.instagram} target="_blank" rel="noopener noreferrer" className="uiverse-overlay-icon">
+                    {instagramSvg}
+                  </a>
+                )}
+                {maker.linkedin && maker.linkedin !== "#" && (
+                  <a href={maker.linkedin} target="_blank" rel="noopener noreferrer" className="uiverse-overlay-icon">
+                    {linkedinSvg}
+                  </a>
+                )}
               </div>
             </div>
             <div className="uiverse-card-bio text-center">

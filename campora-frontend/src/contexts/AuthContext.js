@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { Navigate } from "react-router-dom";
 const AuthContext = createContext();
 
 export const useAuth = () => {
@@ -8,22 +7,6 @@ export const useAuth = () => {
     throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
-};
-
-const ProtectedRoute = ({ children, allowedRoles }) => {
-  const { user, loading } = useAuth();
-
-  if (loading) return null; // You can replace this with a loading spinner
-
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
-
-  if (!allowedRoles.includes(user.role)) {
-    return <Navigate to="/unauthorized" replace />;
-  }
-
-  return children;
 };
 
 export const AuthProvider = ({ children }) => {
@@ -220,4 +203,4 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-export default ProtectedRoute;
+export default AuthContext;

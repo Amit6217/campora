@@ -87,12 +87,17 @@ const Navbar = ({
               </li>
               <li className="nav-item">
                 <Link className="nav-link" to="/admin/pending-freelancers">
-                  <i class="fa-solid fa-hourglass-half"></i> Pending Approval
+                  <i className="fa-solid fa-hourglass-half"></i> Pending Approval
                 </Link>
               </li>
               <li className="nav-item">
                 <Link className="nav-link" to="/admin/freelancer">
                   <i className="fas fa-user-tie"></i> Campus Freelance
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link className="nav-link" to="/admin/shop">
+                  <i className="fas fa-shopping-bag"></i> Uphaar Shop
                 </Link>
               </li>
 
@@ -107,7 +112,7 @@ const Navbar = ({
                     aria-expanded="false"
                   >
                     <i className="fas fa-user-circle me-1"></i>
-                    {user.username || user.email}
+                    {user.name || user.email}
                   </a>
                   <ul className="dropdown-menu" aria-labelledby="userDropdown">
                     <li>

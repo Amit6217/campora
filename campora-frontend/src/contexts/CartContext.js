@@ -11,7 +11,8 @@ export const useCart = () => {
 
 export const CartProvider = ({ children }) => {
   const { user } = useAuth();
-  const storageKey = user?.id ? `campora_shop_cart_${user.id}` : "campora_shop_cart_guest";
+  const userId = user?.id || user?._id;
+  const storageKey = userId ? `campora_shop_cart_${userId}` : "campora_shop_cart_guest";
 
   const [cart, setCart] = useState(() => {
     try {

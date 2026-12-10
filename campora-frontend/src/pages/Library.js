@@ -104,15 +104,21 @@ const Library = () => {
                       <h3>{subject.name}</h3>
                       <p className="subject-code">{subject.code}</p>
                       <div className="subject-links">
-                        <a
-                          href={subject.url}
-                          className="btn btn-primary"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <i className="fas fa-book"></i> Notes
-                        </a>
-                        {subject.pyq && (
+                        {subject.url && subject.url !== "/notes" ? (
+                          <a
+                            href={subject.url}
+                            className="btn btn-primary"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <i className="fas fa-book"></i> Notes
+                          </a>
+                        ) : (
+                          <button type="button" className="btn btn-secondary" disabled title="Coming soon">
+                            <i className="fas fa-book"></i> Notes (Soon)
+                          </button>
+                        )}
+                        {subject.pyq && subject.pyq !== "/notes" && (
                           <a
                             href={subject.pyq}
                             className="btn btn-info"

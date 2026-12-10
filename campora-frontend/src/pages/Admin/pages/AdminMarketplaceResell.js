@@ -151,7 +151,7 @@ const AdminMarketplaceResell = () => {
 
   return (
     <div className="container py-5">
-      <h1 className="mb-4">Our Products</h1>
+      <h1 className="mb-4">Resell Items</h1>
 
       {loading ? (
         <p>Loading products...</p>

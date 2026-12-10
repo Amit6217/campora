@@ -126,7 +126,7 @@ const AllBook = () => {
   const fetchProducts = () => {
     setLoading(true);
     axios
-      .get(`${process.env.REACT_APP_BACKEND_URL}/admin/marketplace/book-rentals`, {
+      .get(`${process.env.REACT_APP_BACKEND_URL}/marketplace/book-rentals`, {
         withCredentials: true,
       })
       .then((res) => {
@@ -155,7 +155,7 @@ const AllBook = () => {
 
     try {
       const response = await axios.delete(
-        `${process.env.REACT_APP_BACKEND_URL}/admin/marketplace/book-rentals/${selectedProductId}`,
+        `${process.env.REACT_APP_BACKEND_URL}/marketplace/book-rentals/${selectedProductId}`,
         { withCredentials: true }
       );
 
@@ -177,7 +177,7 @@ const AllBook = () => {
   const toggleActiveStatus = async (productId) => {
     try {
       const res = await axios.patch(
-        `${process.env.REACT_APP_BACKEND_URL}/admin/marketplace/book-rentals/${productId}/toggle-active`,
+        `${process.env.REACT_APP_BACKEND_URL}/marketplace/book-rentals/${productId}/toggle-active`,
         {},
         { withCredentials: true }
       );

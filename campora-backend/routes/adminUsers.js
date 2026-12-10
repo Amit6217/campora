@@ -12,10 +12,22 @@ router.get("/all-users", isLoggedIn, isAdmin, getAllUsers);
 router.put("/user/:id", isLoggedIn, isAdmin, async (req, res) => {
   try {
     const { name, email, department, phone, role, isVerified } = req.body;
+    const allowedRoles = ["user", "shopowner", "admin"];
+    if (role !== undefined && !allowedRoles.includes(role)) {
+      return res.status(400).json({ success: false, message: "Invalid role value" });
+    }
+
+    const update = {};
+    if (name !== undefined) update.name = name;
+    if (email !== undefined) update.email = email;
+    if (department !== undefined) update.department = department;
+    if (phone !== undefined) update.phone = phone;
+    if (role !== undefined) update.role = role;
+    if (isVerified !== undefined) update.isVerified = isVerified;
 
     const user = await User.findByIdAndUpdate(
       req.params.id,
-      { name, email, department, phone, role, isVerified },
+      update,
       { new: true, runValidators: true }
     );
 

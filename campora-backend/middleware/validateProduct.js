@@ -1,79 +1,39 @@
-const { body, validationResult } = require('express-validator');
-
-const validateProduct = [
-    body('product.name')
-        .trim()
-        .notEmpty()
-        .withMessage('Product name is required')
-        .isLength({ max: 100 })
-        .withMessage('Product name cannot be more than 100 characters'),
-    
-    body('product.description')
-        .optional()
-        .trim()
-        .isLength({ max: 1000 })
-        .withMessage('Description cannot be more than 1000 characters'),
-    
-    body('product.category')
-        .trim()
-        .notEmpty()
-        .withMessage('Category is required')
-        .isIn(['Books', 'Electronics', 'Stationery', 'Sports', 'Others'])
-        .withMessage('Invalid category'),
-    
-    body('product.price')
-        .notEmpty()
-        .withMessage('Price is required')
-        .isFloat({ min: 0, max: 1000000 })
-        .withMessage('Price must be between 0 and 10,00,000'),
-    
-    body('product.rentalPeriod')
-        .optional()
-        .isIn(['Daily', 'Weekly', 'Monthly', 'Semester', 'Yearly'])
-        .withMessage('Invalid rental period'),
-    
-    body('product.condition')
-        .optional()
-        .isIn(['New', 'Like New', 'Good', 'Fair', 'Poor'])
-        .withMessage('Invalid condition'),
-    
-    body('product.phone')
-        .trim()
-        .notEmpty()
-        .withMessage('Phone number is required')
-        .matches(/^[0-9]{10}$/)
-        .withMessage('Phone number must be 10 digits'),
-    
-    body('product.images')
-        .isArray({ min: 1, max: 4 })
-        .withMessage('You must provide between 1 and 4 images')
-        .custom((images) => {
-            if (!images.every(img => /^https?:\/\/.+\..+/.test(img))) {
-                throw new Error('Each image must be a valid URL');
-            }
-            return true;
-        }),
-
-    (req, res, next) => {
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            req.flash('error', errors.array().map(err => err.msg).join(', '));
-            return res.redirect('back');
-        }
-        next();
-    }
-];
-
+/**
+ * Validates flat req.body fields for marketplace listings after Multer parses multipart form data.
+ */
 module.exports = (req, res, next) => {
-    const data = req.body.product;
-    if (req.baseUrl.includes('resell')) {
-        if (!data || !data.name || !data.category || !data.price || !data.condition || !data.images || !data.phone) {
-            return res.status(400).send('All fields are required for resell product.');
-        }
-    } else if (req.baseUrl.includes('book-rentals')) {
-        if (!data || !data.name || !data.price || !data.rentalPeriod || !data.images || !data.phone) {
-            return res.status(400).send('All fields are required for book rental.');
-        }
+  const { name, category, price, phone, condition, rentalPeriod, author } = req.body;
+  const errors = [];
+
+  if (!name || !String(name).trim()) errors.push("Name is required");
+  if (!category || !String(category).trim()) errors.push("Category is required");
+
+  const numPrice = Number(price);
+  if (price === undefined || price === "" || !Number.isFinite(numPrice) || numPrice < 0) {
+    errors.push("Valid non-negative price is required");
+  }
+
+  if (!phone || !/^[0-9]{10}$/.test(String(phone).trim())) {
+    errors.push("Phone number must be 10 digits");
+  }
+
+  if (req.path.includes("resell") && (!condition || !String(condition).trim())) {
+    errors.push("Condition is required for resell items");
+  }
+
+  if (req.path.includes("book-rentals")) {
+    if (!rentalPeriod || !String(rentalPeriod).trim()) {
+      errors.push("Rental period is required for book rentals");
     }
-    next();
+  }
+
+  if (errors.length > 0) {
+    return res.status(400).json({
+      success: false,
+      error: errors.join(", "),
+      message: errors.join(", "),
+    });
+  }
+
+  next();
 };

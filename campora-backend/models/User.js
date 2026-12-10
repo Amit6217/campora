@@ -43,7 +43,7 @@ const userSchema = new mongoose.Schema(
     year: {
       type: Number,
       min: 2014,
-      max: 2025,
+      max: 2030,
       required: false,
     },
     // Optional phone number (10 digits)

@@ -1,11 +1,17 @@
 const BookRentalProduct = require("../models/BookRentalProduct");
 
+function parseIsActive(value) {
+  if (value === undefined || value === null || value === "") return true;
+  if (typeof value === "boolean") return value;
+  return String(value).toLowerCase() === "true";
+}
+
 // List all book rental products
 module.exports.index = async (req, res) => {
   try {
     const products = await BookRentalProduct.find({}).populate(
       "owner",
-      "username email"
+      "name email phone"
     );
     const currentUser = req.user || null;
 
@@ -33,13 +39,11 @@ module.exports.create = async (req, res) => {
     const missingFields = [];
 
     if (!name) missingFields.push("Name");
-    if (!author) missingFields.push("Author");
     if (!description) missingFields.push("Description");
-    if (!price) missingFields.push("Price");
+    if (price === undefined || price === "") missingFields.push("Price");
     if (!rentalPeriod) missingFields.push("Rental Period");
     if (!phone) missingFields.push("Contact Number");
     if (!category) missingFields.push("Category");
-    if (!isActive) missingFields.push("isActive");
     // Handling multiple image uploads
     const imagePaths = req.files ? req.files.map(file => file.path) : [];
     if (imagePaths.length < 1 || imagePaths.length > 4) {
@@ -54,13 +58,13 @@ module.exports.create = async (req, res) => {
 
     const product = new BookRentalProduct({
       name,
-      author,
+      author: author || "",
       description,
-      price,
+      price: Number(price),
       rentalPeriod,
       phone,
       category,
-      isActive,
+      isActive: parseIsActive(isActive),
       images: imagePaths,
       owner: req.user._id,
     });

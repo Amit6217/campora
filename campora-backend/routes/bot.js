@@ -18,7 +18,11 @@ router.post('/chatbot', async (req, res) => {
   }
 
   try {
-    const response = await axios.post(CHAT_BOT, { question: userMessage });
+    const response = await axios.post(
+      CHAT_BOT,
+      { question: userMessage },
+      { timeout: 60000 }
+    );
     console.log('User:', userMessage);
     // console.log('Chatbot response:', response.data);
     const answer = response.data?.answer;
@@ -30,7 +34,7 @@ router.post('/chatbot', async (req, res) => {
 
     return res.json({ reply: answer });
   } catch (error) {
-    console.error('Chatbot error:', error.message);
+    console.error('Chatbot error:', error.response?.data || error.message);
     return res.status(500).json({ reply: 'Error processing your request. Please try again later.' });
   }
 });

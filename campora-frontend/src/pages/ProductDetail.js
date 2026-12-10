@@ -28,6 +28,9 @@ const ProductDetail = () => {
   if (loading) return <div className="text-center py-5">Loading...</div>;
   if (!product) return <div className="text-center py-5">Product not found.</div>;
 
+  const rawPhone = String(product.owner?.phone || product.phone || "").replace(/\D/g, "");
+  const waNumber = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
+
   return (
     <div className="container py-4">
       <div className="shop-hero mb-3">
@@ -90,15 +93,21 @@ const ProductDetail = () => {
               {product.description || "No description available."}
             </p>
             <div className="d-grid gap-2 mt-3">
-              <a href={`https://wa.me/+91${product.owner?.phone || product.phone}`} className="btn btn-success" target="_blank" rel="noopener noreferrer">
-                <i className="fab fa-whatsapp me-2"></i>Chat on WhatsApp
-              </a>
-              <a href={`tel:${product.owner?.phone || product.phone}`} className="btn btn-outline-secondary">
-                <i className="fa-solid fa-phone me-2"></i>Call Seller
-              </a>
-              <a href={`mailto:${product.owner?.email}`} className="btn btn-outline-primary">
-                <i className="fa-solid fa-envelope me-2"></i>Email Seller
-              </a>
+              {waNumber && (
+                <a href={`https://wa.me/${waNumber}`} className="btn btn-success" target="_blank" rel="noopener noreferrer">
+                  <i className="fab fa-whatsapp me-2"></i>Chat on WhatsApp
+                </a>
+              )}
+              {(product.owner?.phone || product.phone) && (
+                <a href={`tel:${product.owner?.phone || product.phone}`} className="btn btn-outline-secondary">
+                  <i className="fa-solid fa-phone me-2"></i>Call Seller
+                </a>
+              )}
+              {product.owner?.email && (
+                <a href={`mailto:${product.owner.email}`} className="btn btn-outline-primary">
+                  <i className="fa-solid fa-envelope me-2"></i>Email Seller
+                </a>
+              )}
             </div>
             <hr />
             <div className="small text-muted">

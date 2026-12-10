@@ -121,7 +121,7 @@ const AllResellItem = () => {
   const fetchProducts = () => {
     setLoading(true);
     axios
-      .get(`${process.env.REACT_APP_BACKEND_URL}/admin/marketplace/resell`, {
+      .get(`${process.env.REACT_APP_BACKEND_URL}/marketplace/resell`, {
         withCredentials: true,
       })
       .then((res) => {
@@ -142,7 +142,7 @@ const AllResellItem = () => {
   const toggleActiveStatus = async (productId) => {
     try {
       const res = await axios.patch(
-        `${process.env.REACT_APP_BACKEND_URL}/admin/marketplace/resell/${productId}/toggle-active`,
+        `${process.env.REACT_APP_BACKEND_URL}/marketplace/resell/${productId}/toggle-active`,
         {},
         { withCredentials: true }
       );
@@ -166,7 +166,7 @@ const AllResellItem = () => {
 
     try {
       const response = await axios.delete(
-        `${process.env.REACT_APP_BACKEND_URL}/admin/marketplace/resell/${selectedProductId}`,
+        `${process.env.REACT_APP_BACKEND_URL}/marketplace/resell/${selectedProductId}`,
         { withCredentials: true }
       );
 

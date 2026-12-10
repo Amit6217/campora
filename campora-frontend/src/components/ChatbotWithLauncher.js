@@ -33,7 +33,6 @@ const ChatbotWithLauncher = () => {
       </button>
 
       </div>
-      <link rel="stylesheet" href="/css/chatbot.css" />
     </>
   );
 };

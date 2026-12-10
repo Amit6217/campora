@@ -151,6 +151,12 @@ function AppContent() {
           }
         />
         <Route
+          path="freshers-guide"
+          element={
+              <FreshersGuide />
+          }
+        />
+        <Route
           path="marketplace/add"
           element={
             <ProtectedRoute allowedRoles={["user", "shopowner", "admin"]}>
@@ -160,11 +166,7 @@ function AppContent() {
         />
         <Route
           path="aboutus"
-          element={
-            <ProtectedRoute allowedRoles={["user", "shopowner", "admin"]}>
-              <AboutUs />
-            </ProtectedRoute>
-          }
+          element={<AboutUs />}
         />
         <Route path="/marketplace/product/:id" element={<ProductDetail />} />
       </Route>

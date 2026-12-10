@@ -265,9 +265,6 @@ const Home = () => {
           </div>
         </div>
       </section>
-
-      {/* Include the chatbot CSS */}
-      <link rel="stylesheet" href="/css/chatbot.css" />
     </>
   );
 };

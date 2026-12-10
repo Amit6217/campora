@@ -3,10 +3,20 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom"; // Add this import
 
 const ProductCard = ({ product, isRental = false }) => {
+  const navigate = useNavigate();
+  const handleCardClick = (e) => {
+    if (e.target.closest(".contact-seller")) return;
+    navigate(`/marketplace/product/${product._id}`);
+  };
+
   return (
-    <div className="product-card">
+    <div
+      className="product-card"
+      style={{ cursor: "pointer" }}
+      onClick={handleCardClick}
+    >
       <div className="product-image">
-        <img src={product.images[0]} alt={product.name} />
+        <img src={product.images?.[0]} alt={product.name} />
         <span className="category-badge">
           {isRental ? "Book" : product.category || "Resell"}
         </span>
@@ -75,21 +85,23 @@ const AllOurProduct = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [successMessage,] = useState("");
-  const [,] = useState(null);
-  const [, setSelectedProductId] = useState(null);
-  const [showInactive,] = useState(false); // admin toggle
+  const [successMessage] = useState("");
+  const [showInactive] = useState(false);
 
   const navigate = useNavigate();
 
   const fetchProducts = () => {
     setLoading(true);
     axios
-      .get(`${process.env.REACT_APP_BACKEND_URL}/admin/marketplace/our-products`, {
+      .get(`${process.env.REACT_APP_BACKEND_URL}/marketplace/our-products`, {
         withCredentials: true,
       })
       .then((res) => {
-        setProducts(Array.isArray(res.data) ? res.data : res.data.data || []);
+        setProducts(
+          Array.isArray(res.data)
+            ? res.data
+            : res.data.products || res.data.data || []
+        );
       })
       .catch((err) => {
         console.error(err);
@@ -152,8 +164,6 @@ const AllOurProduct = () => {
                     <ProductCard
                       key={product._id}
                       product={product}
-                      isAdmin={true}
-                      onDeleteClick={setSelectedProductId}
                     />
                   ))}
               </div>

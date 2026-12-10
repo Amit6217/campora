@@ -1,6 +1,5 @@
 const express = require("express");
 const router = express.Router();
-const passport = require("passport");
 const User = require("../models/User");
 const { body, validationResult } = require("express-validator");
 // removed nodemailer require
@@ -11,8 +10,17 @@ const { OAuth2Client } = require("google-auth-library");
 
 const isLoggedIn = require("../middleware/isLoggedIn");
 
-// import the SendGrid mailer wrapper you created
+// import the unified mailer wrapper
 const { sendMail } = require("../models/mailer");
+
+function getAuthCookieOptions() {
+  const isProd = process.env.NODE_ENV === "production";
+  return {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? "None" : "Lax",
+  };
+}
 
 // ============ Validation Middleware ============
 const validateRegistration = [
@@ -55,8 +63,8 @@ const validateRegistration = [
   body("year")
     .notEmpty()
     .withMessage("Year is required")
-    .isInt({ min: 2014, max: 2025 })
-    .withMessage("Year must be between 1 and 4"),
+    .isInt({ min: 2014, max: 2030 })
+    .withMessage("Year must be between 2014 and 2030"),
 
   // body("phone")
   //   .trim()
@@ -89,29 +97,44 @@ router.post("/register", validateRegistration, async (req, res) => {
   const year = Number(req.body.year);
   try {
     let user = await User.findOne({ email });
-    if (user) {
+    if (user && user.isVerified) {
       return res.status(400).json({
         success: false,
         message: "Email already registered. Please log in.",
       });
     }
+
+    const isNewUser = !user;
     // Generate OTP
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     const otpExpires = Date.now() + 15 * 60 * 1000; // 15 minutes
-    user = new User({
-      email,
-      name,
-      department,
-      year,
-      phone,
-      isVerified: false,
-      otp,
-      otpExpires,
-      role: "user",
-    });
-    await User.register(user, password);
 
-    // Send OTP email via SendGrid wrapper
+    if (isNewUser) {
+      user = new User({
+        email,
+        name,
+        department,
+        year,
+        phone,
+        isVerified: false,
+        otp,
+        otpExpires,
+        role: "user",
+      });
+      await User.register(user, password);
+    } else {
+      // Allow unverified user to re-register and receive a fresh OTP
+      user.name = name;
+      user.department = department;
+      user.year = year;
+      user.phone = phone;
+      user.otp = otp;
+      user.otpExpires = otpExpires;
+      await user.setPassword(password);
+      await user.save();
+    }
+
+    // Send OTP email
     const subject = "Campora - Email Verification OTP";
     const htmlContent = `<p>Welcome to Campora</p>
       <p>Your OTP for Campora registration is: <strong>${otp}</strong>.</p>
@@ -120,21 +143,26 @@ router.post("/register", validateRegistration, async (req, res) => {
     try {
       const sendResult = await sendMail(email, subject, htmlContent);
       if (!sendResult.success) {
-        // Log and continue — user created but email failed
         console.error("Failed to send OTP email:", sendResult.error);
+        if (isNewUser) {
+          await User.deleteOne({ _id: user._id });
+        }
         return res.status(500).json({
           success: false,
           message:
-            "Registration succeeded but failed to send OTP email. Please contact support.",
+            "Failed to send OTP email. Please check email configuration or try again later.",
           error: sendResult.error,
         });
       }
     } catch (mailErr) {
       console.error("Unexpected error sending OTP email:", mailErr);
+      if (isNewUser) {
+        await User.deleteOne({ _id: user._id });
+      }
       return res.status(500).json({
         success: false,
         message:
-          "Registration succeeded but failed to send OTP email. Please contact support.",
+          "Failed to send OTP email. Please try again later.",
         error: mailErr.message || mailErr,
       });
     }
@@ -194,11 +222,9 @@ router.post("/login", async (req, res) => {
       expiresIn: "7d",
     });
 
-    // ✅ Set secure cookie
+    // ✅ Set cookie
     res.cookie("token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production", // true in prod (HTTPS only)
-      sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax", // allow cross-origin in prod
+      ...getAuthCookieOptions(),
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     });
 
@@ -227,21 +253,13 @@ router.post("/login", async (req, res) => {
 
 // ============ GET: Logout ============
 router.get("/logout", (req, res) => {
-  res.clearCookie("token", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "Strict",
-  });
+  res.clearCookie("token", getAuthCookieOptions());
   res.status(200).json({ success: true, message: "Logged out successfully." });
 });
 
 // ============ POST: Logout (for frontend) ============
 router.post("/logout", (req, res) => {
-  res.clearCookie("token", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "Strict",
-  });
+  res.clearCookie("token", getAuthCookieOptions());
   res.status(200).json({ success: true, message: "Logged out successfully." });
 });
 
@@ -306,6 +324,43 @@ router.post("/verify-otp", async (req, res) => {
   }
 });
 
+// ============ POST: Resend OTP ============
+router.post("/resend-otp", async (req, res) => {
+  const { email } = req.body;
+  if (!email) {
+    return res.status(400).json({ success: false, message: "Email is required." });
+  }
+  try {
+    const user = await User.findOne({ email });
+    if (!user) {
+      return res.status(400).json({ success: false, message: "User not found." });
+    }
+    if (user.isVerified) {
+      return res.status(400).json({ success: false, message: "User already verified." });
+    }
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    user.otp = otp;
+    user.otpExpires = Date.now() + 15 * 60 * 1000;
+    await user.save();
+
+    const sendResult = await sendMail(
+      email,
+      "Campora - Email Verification OTP",
+      `<p>Your new OTP for Campora verification is: <strong>${otp}</strong>.</p><p>It is valid for 15 minutes.</p>`
+    );
+    if (!sendResult.success) {
+      return res.status(500).json({
+        success: false,
+        message: "Failed to send OTP email.",
+        error: sendResult.error,
+      });
+    }
+    return res.status(200).json({ success: true, message: "OTP resent to your email." });
+  } catch (e) {
+    return res.status(500).json({ success: false, message: "Failed to resend OTP." });
+  }
+});
+
 // ============ POST: Forgot Password ============
 router.post("/forgot-password", async (req, res) => {
   const { email } = req.body;
@@ -363,6 +418,12 @@ router.post("/forgot-password", async (req, res) => {
 // ============ POST: Reset Password ============
 router.post("/reset-password", async (req, res) => {
   const { email, otp, newPassword } = req.body;
+  if (!newPassword || String(newPassword).trim().length < 6) {
+    return res.status(400).json({
+      success: false,
+      message: "New password must be at least 6 characters.",
+    });
+  }
   try {
     const user = await User.findOne({ email });
     if (
@@ -444,11 +505,9 @@ router.post("/auth/google", async (req, res) => {
       expiresIn: "7d",
     });
 
-    // Set secure cookie (same as regular login)
+    // Set cookie (same as regular login)
     res.cookie("token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax",
+      ...getAuthCookieOptions(),
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     });
 

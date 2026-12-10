@@ -1,11 +1,17 @@
 const ResellProduct = require("../models/ResellProduct");
 
+function parseIsActive(value) {
+  if (value === undefined || value === null || value === "") return true;
+  if (typeof value === "boolean") return value;
+  return String(value).toLowerCase() === "true";
+}
+
 // Get all resell products
 module.exports.index = async (req, res) => {
   try {
     const products = await ResellProduct.find({}).populate(
       "owner",
-      "username email"
+      "name email phone"
     );
     const isAdmin = req.user && req.user.role === "admin";
 
@@ -28,10 +34,9 @@ module.exports.create = async (req, res) => {
     const missingFields = [];
     if (!name) missingFields.push("Name");
     if (!category) missingFields.push("Category");
-    if (!price) missingFields.push("Price");
+    if (price === undefined || price === "") missingFields.push("Price");
     if (!condition) missingFields.push("Condition");
     if (!phone) missingFields.push("Contact Number");
-    if (!isActive) missingFields.push("isActive");
 
     // Handling multiple image uploads
     const imagePaths = req.files ? req.files.map(file => file.path) : [];
@@ -49,11 +54,11 @@ module.exports.create = async (req, res) => {
       name,
       description,
       category,
-      price,
+      price: Number(price),
       condition,
       images: imagePaths,
       phone,
-      isActive,
+      isActive: parseIsActive(isActive),
       owner: req.user._id,
     });
 

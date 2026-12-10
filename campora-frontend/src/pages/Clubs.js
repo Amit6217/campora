@@ -275,7 +275,7 @@ const Clubs = () => {
       whatsapp: "#"
     },
     {
-      icon: "fa-table-tennis-paddle-ball",
+      icon: "fas fa-table-tennis-paddle-ball",
       title: "Table Tennis",
       description: "Join the MNIT Table Tennis Club for regular practice, tournaments, and inter-college competitions. All skill levels welcome!",
       whatsapp: "#"
@@ -296,9 +296,15 @@ const Clubs = () => {
         </div>
         <h5 className="card-title fw-bold">{club.title}</h5>
         <p className="card-text">{club.description}</p>
-        <a href={club.whatsapp} className="btn btn-info text-white w-100" target="_blank" rel="noopener noreferrer">
-          Join WhatsApp
-        </a>
+        {club.whatsapp && club.whatsapp !== "#" ? (
+          <a href={club.whatsapp} className="btn btn-info text-white w-100" target="_blank" rel="noopener noreferrer">
+            Join WhatsApp
+          </a>
+        ) : (
+          <button type="button" className="btn btn-secondary w-100" disabled>
+            Link Coming Soon
+          </button>
+        )}
       </div>
     </div>
   );

@@ -151,16 +151,18 @@ const AdminPendingFreelancers = () => {
             <div className="col-md-4 mb-4" key={item._id}>
               <div className="card shadow-sm">
                 <div className="card-body text-center">
-                 <img
-          src={
-            item.avatar?.startsWith("http")
-              ? item.avatar
-              : `data:image/jpeg;base64,${item.avatar}`
-          }
-          className="card-img-top mx-auto mt-3 rounded-circle"
-          alt={item.name}
-          style={{ width: "80px", height: "80px", objectFit: "cover" }}
-        />
+                  <img
+                    src={
+                      item.avatar
+                        ? item.avatar.startsWith("http")
+                          ? item.avatar
+                          : `data:image/jpeg;base64,${item.avatar}`
+                        : "/images/user.jpg"
+                    }
+                    className="card-img-top mx-auto mt-3 rounded-circle"
+                    alt={item.name}
+                    style={{ width: "80px", height: "80px", objectFit: "cover" }}
+                  />
                   <h5>{item.name}</h5>
                   <p className="text-muted">{item.tagline}</p>
                   <p>

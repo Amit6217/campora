@@ -32,12 +32,26 @@ router.get("/approved", async (req, res) => {
   }
 });
 
+async function trySendEmail(fn, ...args) {
+  try {
+    const result = await fn(...args);
+    if (result && result.success === false) {
+      console.warn("⚠️ Email warning:", result.error);
+    }
+  } catch (mailErr) {
+    console.warn("⚠️ Email error (non-fatal):", mailErr.message || mailErr);
+  }
+}
+
 // ============ POST: Apply as freelancer ============
 router.post("/apply", upload.single("avatar"), async (req, res) => {
   try {
     const { name, tagline, experience, phone, instagram, category, email } = req.body;
+    if (!name || !phone || !instagram || !category || !email) {
+      return res.status(400).json({ success: false, message: "All required fields must be filled." });
+    }
 
-    const existing = await Freelancer.findOne({ phone });
+    const existing = await Freelancer.findOne({ $or: [{ phone }, { email }] });
     if (existing) {
       return res.status(400).json({ success: false, message: "You have already applied." });
     }
@@ -54,8 +68,8 @@ router.post("/apply", upload.single("avatar"), async (req, res) => {
       status: "pending",
     });
 
-    await sendThanksEmail(email, name);
-    await sendNewFreelancerEmail(newFreelancer);
+    await trySendEmail(sendThanksEmail, email, name);
+    await trySendEmail(sendNewFreelancerEmail, newFreelancer);
 
     res.status(201).json({
       success: true,
@@ -100,7 +114,7 @@ router.put("/approve/:id",isLoggedIn, isAdmin, async (req, res) => {
       return res.status(404).json({ success: false, message: "Freelancer not found" });
     }
 
-    await sendApprovalEmail(freelancer.email, freelancer.name);
+    await trySendEmail(sendApprovalEmail, freelancer.email, freelancer.name);
     res.json({ success: true, message: "Freelancer approved", freelancer });
   } catch (err) {
     res.status(500).json({ success: false, message: "Approval failed" });
@@ -120,7 +134,7 @@ router.put("/reject/:id",isLoggedIn, isAdmin, async (req, res) => {
       return res.status(404).json({ success: false, message: "Freelancer not found" });
     }
 
-    await sendRejectionEmail(freelancer.email, freelancer.name);
+    await trySendEmail(sendRejectionEmail, freelancer.email, freelancer.name);
     res.json({ success: true, message: "Freelancer rejected", freelancer });
   } catch (err) {
     res.status(500).json({ success: false, message: "Rejection failed" });
@@ -134,6 +148,9 @@ router.put("/:id",isLoggedIn, isAdmin, async (req, res) => {
       new: true,
       runValidators: true,
     });
+    if (!updated) {
+      return res.status(404).json({ success: false, message: "Freelancer not found" });
+    }
     res.json({ success: true, freelancer: updated });
   } catch (err) {
     res.status(500).json({ success: false, message: "Error updating freelancer" });
@@ -143,7 +160,10 @@ router.put("/:id",isLoggedIn, isAdmin, async (req, res) => {
 // ============ DELETE: Remove freelancer ============
 router.delete("/:id",isLoggedIn, isAdmin, async (req, res) => {
   try {
-    await Freelancer.findByIdAndDelete(req.params.id);
+    const deleted = await Freelancer.findByIdAndDelete(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ success: false, message: "Freelancer not found" });
+    }
     res.json({ success: true, message: "Freelancer deleted" });
   } catch (err) {
     res.status(500).json({ success: false, message: "Error deleting freelancer" });

@@ -75,7 +75,11 @@ router.post("/orders", isLoggedIn, async (req, res) => {
       if (!doc || !doc.isActive) {
         return res.status(400).json({ success: false, message: `Product unavailable: ${it.productId}` });
       }
-      const quantity = Math.max(1, Number(it.quantity || 1));
+      const rawQty = Number(it.quantity ?? 1);
+      if (!Number.isFinite(rawQty) || rawQty < 1) {
+        return res.status(400).json({ success: false, message: `Invalid quantity for product: ${doc.name}` });
+      }
+      const quantity = Math.floor(rawQty);
       const subtotal = doc.price * quantity;
       totalAmount += subtotal;
       orderItems.push({
@@ -174,6 +178,40 @@ router.delete("/admin/products/:id", isLoggedIn, isShopOwner, async (req, res) =
     res.json({ success: true, message: "Product deleted" });
   } catch (err) {
     res.status(500).json({ success: false, message: "Failed to delete product" });
+  }
+});
+
+// ===== Admin (Shop Owner) Order Management =====
+router.get("/admin/orders", isLoggedIn, isShopOwner, async (req, res) => {
+  try {
+    const orders = await Order.find({})
+      .populate("user", "name email")
+      .sort({ createdAt: -1 });
+    res.json({ success: true, orders });
+  } catch (err) {
+    console.error("Fetch orders error:", err);
+    res.status(500).json({ success: false, message: "Failed to load orders" });
+  }
+});
+
+router.patch("/admin/orders/:id/status", isLoggedIn, isShopOwner, async (req, res) => {
+  try {
+    const { status } = req.body;
+    if (!["pending", "confirmed", "cancelled"].includes(status)) {
+      return res.status(400).json({ success: false, message: "Invalid order status" });
+    }
+    const order = await Order.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { new: true, runValidators: true }
+    );
+    if (!order) {
+      return res.status(404).json({ success: false, message: "Order not found" });
+    }
+    res.json({ success: true, order });
+  } catch (err) {
+    console.error("Update order status error:", err);
+    res.status(500).json({ success: false, message: "Failed to update order status" });
   }
 });
 

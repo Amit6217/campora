@@ -273,9 +273,9 @@ const Layout = ({
                 <li><a href="mailto:teamcampora@gmail.com">
                   <i className="fas fa-envelope me-3"></i> teamcampora@gmail.com
                 </a></li>
-                <li><a href="/AboutUs">
+                <li><Link to="/aboutus" onClick={handleNavLinkClick}>
                   <i className="fas fa-users me-3"></i>
-                  AboutUs</a></li>
+                  AboutUs</Link></li>
 
               </ul>
             </div>
