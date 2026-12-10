@@ -1,0 +1,146 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: #888;
+    cursor: pointer;
+}
+
+.close-button:hover {
+    color: #000;
+}
+
+/* Uniform freelancer card size and tagline clamp */
+.freelancer-card {
+    min-height: 300px;
+    max-width: 300px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(20,30,97,0.10);
+    transition: transform 0.18s cubic-bezier(.4, 0, .2, 1), box-shadow 0.18s cubic-bezier(.4, 0, .2, 1);
+    overflow: hidden;
+}
+
+.freelancer-card .card-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 1rem 1rem;
+}
+
+.freelancer-card .card-title {
+    font-size: 1.13rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #141E61;
+    text-overflow: ellipsis;
+    white-space: normal;
+    word-break: break-word;
+    overflow: hidden;
+}
+
+.freelancer-card .card-text {
+    color: #222;
+    margin-bottom: 0.7rem;
+    font-size: 0.93rem;
+    opacity: 0.85;
+    max-height: 4.7rem;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.freelancer-card .btn {
+    font-size: 0.97rem;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.freelancer-card .btn-outline-success:hover {
+    background: #25D366;
+    color: #fff;
+    border-color: #25D366;
+}
+
+.freelancer-card .btn-outline-primary:hover {
+    background: #405DE6;
+    color: #fff;
+    border-color: #405DE6;
+}
+
+/* Responsive styles for mobile */
+@media (max-width: 768px) {
+    .category-section h2{
+        font-size: 1rem;
+    }
+    .freelancer-header{
+        h1{
+            font-size: 1.5rem;
+        }
+        p{
+            font-size: 0.8rem
+        }
+        h4{
+            font-size: 1rem;
+        }
+        button{
+            font-size: 0.8rem;
+        }
+    }
+    .freelancer-card {
+        min-height: 220px;
+        max-width: 180px;
+        padding: 0;
+    }
+    .freelancer-card .card-body {
+        padding: 0.5rem 0.7rem 0.5rem;
+    }
+    .freelancer-card .card-title {
+        font-size: 1rem;
+    }
+    .freelancer-card .card-text {
+        font-size: 0.8rem;
+        max-height: 3.7rem;
+        -webkit-line-clamp: 3;
+    }
+    .freelancer-card .btn {
+        font-size: 0.85rem;
+        padding: 0.3rem 0.5rem;
+    }
+}

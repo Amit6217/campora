@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://campora.co.in/sitemap.xml

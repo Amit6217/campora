@@ -1,0 +1,149 @@
+/* ==========================================================================
+   About Us Page Styles
+   ========================================================================== */
+.about-hero-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    padding: 15vh 0 15vh 0;
+    min-height: 40vh;
+    height: fit-content;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(20, 30, 97, 0.12);
+    overflow: hidden;
+    border-radius:0 0 5% 5%;
+    p{
+        font-size: 1.1rem;
+    }
+}
+
+.about-hero-section h1,
+.about-hero-section p,
+.about-hero-section .lead {
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(20, 30, 97, 0.18);
+}
+
+.about-hero-section .lead {
+    opacity: 0.92;
+}
+
+/* Uiverse Glassy Glowing Card Styles for About Us */
+.uiverse-img-card {
+    position: relative;
+    width: 100%;
+    height: 25vw;
+    min-height: 200px;
+    max-height: 350px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    margin: 1rem 0.5rem 0.5rem 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+}
+
+.uiverse-img-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    transition: transform 0.4s, filter 0.4s;
+}
+
+.uiverse-img-card:hover .uiverse-img-bg {
+    filter: brightness(0.5) blur(1px);
+    transform: scale(1.04);
+}
+
+.uiverse-img-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background: rgba(20, 30, 97, 0.60);
+    opacity: 0;
+    z-index: 2;
+    transition: opacity 0.4s;
+    cursor: pointer;
+}
+
+.uiverse-img-card:hover .uiverse-img-overlay {
+    opacity: 1;
+}
+
+.uiverse-overlay-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #141E61 60%, #2962ff 100%);
+    padding: 10px;
+    font-size: 2.2rem;
+    color: #fff;
+    box-shadow: 0 2px 12px rgba(20, 30, 97, 0.18);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.uiverse-overlay-icon:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 24px rgba(20, 30, 97, 0.25);
+}
+
+.uiverse-card-bio {
+    padding: 1rem 1.2rem;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(20, 30, 97, 0.08);
+    color: #141E61;
+    font-size: 1rem;
+    max-width: 260px;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.uiverse-card-bio strong {
+    color: #141E61;
+    font-size: 1.08rem;
+    margin-bottom: 0.3rem;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 768px) {
+    .about-hero-section {
+        min-height: 18rem;
+        height: fit-content;
+        padding: 2rem 1rem;
+        h1 {
+            font-size: 1.5rem;
+        }
+
+        p {
+            font-size: 0.8rem;
+        }
+    }
+    .uiverse-card-bio {
+        min-height: 200px;
+        p{
+            font-size: 0.8rem;
+        }
+    }
+}

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Homepage -->
+  <url>
+    <loc>https://campora.co.in/</loc>
+    <lastmod>2025-09-08</lastmod>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Library -->
+  <url>
+    <loc>https://campora.co.in/library</loc>
+    <lastmod>2025-09-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Marketplace -->
+  <url>
+    <loc>https://campora.co.in/marketplace</loc>
+    <lastmod>2025-09-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Shop -->
+  <url>
+    <loc>https://campora.co.in/shop</loc>
+    <lastmod>2025-09-08</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Freelancer -->
+  <url>
+    <loc>https://campora.co.in/freelancer</loc>
+    <lastmod>2025-09-08</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Freshers Guide -->
+  <url>
+    <loc>https://campora.co.in/freshers-guide</loc>
+    <lastmod>2025-09-08</lastmod>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Clubs -->
+  <url>
+    <loc>https://campora.co.in/clubs</loc>
+    <lastmod>2025-09-08</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>
