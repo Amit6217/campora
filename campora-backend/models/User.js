@@ -1,28 +1,29 @@
 const mongoose = require("mongoose");
-const passportLocalMongoose = require("passport-local-mongoose");
 
 const userSchema = new mongoose.Schema(
   {
-    // User's MNIT email (must be unique)
+    // User's email (must be unique)
     email: {
       type: String,
       required: true,
       unique: true,
-      // match: /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/,
+      lowercase: true,
+      trim: true,
     },
-    // Google OAuth ID (for users who sign in with Google)
+    // Google OAuth ID
     googleId: {
       type: String,
       default: null,
     },
-    // Name (not unique, 3-60 chars)
+    // Display name (1-60 chars)
     name: {
       type: String,
       required: true,
-      minlength: 3,
+      trim: true,
+      minlength: 1,
       maxlength: 60,
     },
-    // Department (CSE, ECE, etc.) - optional for Google OAuth users
+    // Department (CSE, ECE, etc.) - optional
     department: {
       type: String,
       enum: [
@@ -39,7 +40,7 @@ const userSchema = new mongoose.Schema(
       ],
       required: false,
     },
-    // Year of study - optional for Google OAuth users
+    // Year of study - optional
     year: {
       type: Number,
       min: 2014,
@@ -50,23 +51,11 @@ const userSchema = new mongoose.Schema(
     phone: {
       type: String,
       match: /^[0-9]{10}$/,
-      // required: true,
-    },
-    // User is verified after OTP verification
-    isVerified: {
-      type: Boolean,
-      default: false,
-    },
-    // OTP for email verification
-    otp: {
-      type: String,
-    },
-    // OTP expiration time
-    otpExpires: {
-      type: Date,
     },
     role: {
       type: String,
+      enum: ["user", "shopowner", "admin"],
+      default: "user",
       required: true,
     },
     // Account creation date
@@ -81,19 +70,7 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-// Full-text search on email and username
+// Full-text search on email
 userSchema.index({ email: "text" });
-
-// Add passport-local-mongoose plugin
-userSchema.plugin(passportLocalMongoose, {
-  usernameField: "email",
-  errorMessages: {
-    UserExistsError: "A user with the given email is already registered",
-    MissingPasswordError: "No password was given",
-    IncorrectPasswordError: "Password or email is incorrect",
-    IncorrectUsernameError: "Password or email is incorrect",
-    MissingUsernameError: "No email was given",
-  },
-});
 
 module.exports = mongoose.model("User", userSchema);

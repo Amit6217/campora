@@ -1,6 +1,6 @@
 # Campora Backend (`campora-backend`)
 
-Node.js and Express REST API powering **Campora** — handling authentication (JWT HTTP-only cookies + Google OAuth + OTP verification), user management, Uphaar shop & orders, student marketplace listings, freelancer applications, Cloudinary image uploads, and the `/bot/chatbot` proxy.
+Node.js and Express REST API powering **Campora** — handling authentication (JWT HTTP-only cookies + Google OAuth), user management, Uphaar shop & orders, student marketplace listings, freelancer applications, Cloudinary image uploads, and the `/bot/chatbot` proxy.
 
 ---
 
@@ -25,18 +25,16 @@ campora-backend/
 │   ├── Product.js                   # Collection: ourproducts
 │   ├── ResellProduct.js
 │   ├── ShopProduct.js
-│   └── User.js                      # passport-local-mongoose + Google OAuth fields
+│   └── User.js                      # User schema with Google OAuth fields
 ├── routes/
 │   ├── adminUsers.js                # /admin/* user management
-│   ├── auth.js                      # /register, /login, /logout, /me, OTP, Google OAuth
+│   ├── auth.js                      # /auth/google, /logout, /me
 │   ├── bot.js                       # /bot/chatbot proxy to campora-chatbot
 │   ├── freelancer.js                # /freelancer/* & /admin/freelancer/*
 │   ├── marketplace.js               # /marketplace/* & /admin/marketplace/*
 │   └── shop.js                      # /shop/* products & orders
 ├── utils/
-│   ├── freelancerMail.js            # Freelancer application/approval/rejection emails
-│   ├── keepalive.js                 # Production-only /ping keepalive
-│   └── mailer.js                    # Unified SendGrid + Nodemailer SMTP fallback
+│   └── keepalive.js                 # Production-only /ping keepalive
 ├── tests/
 │   └── smoke.test.js                # Offline API & authorization smoke tests
 ├── .env.example
@@ -75,12 +73,8 @@ Copy `.env.example` to `.env` and configure:
 | `CLOUDINARY_CLOUD_NAME` | Yes | Cloudinary cloud name |
 | `CLOUDINARY_API_KEY` | Yes | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | Yes | Cloudinary API secret |
-| `ADMIN_EMAIL` | No | Admin email address for notifications / fallback admin check |
+| `ADMIN_EMAIL` | No | Admin email address for auto-admin on Google OAuth sign-in / fallback admin check |
 | `SHOP_OWNER_WHATSAPP` | For Orders | 10-digit WhatsApp number required for Uphaar `POST /shop/orders` checkout links |
-| `SENDGRID_API_KEY` | Optional | SendGrid API key (takes priority if set) |
-| `EMAIL_USER` / `EMAIL_PASS` | Optional | Gmail/SMTP credentials used as fallback when `SENDGRID_API_KEY` is unset |
-| `SMTP_HOST` / `SMTP_PORT` | Optional | SMTP server (`smtp.gmail.com`, `465`) |
-| `EMAIL_FROM` | Optional | Sender email address override |
 
 ---
 
@@ -91,15 +85,9 @@ Copy `.env.example` to `.env` and configure:
 - `GET /ping` — Health check (`{ message: "pong" }`)
 
 ### Auth (`/`)
-- `POST /register` — Register user & send 6-digit verification OTP
-- `POST /verify-otp` — Verify account OTP
-- `POST /resend-otp` — Resend verification OTP
-- `POST /login` — Authenticate with email & password; sets HTTP-only `token` cookie
-- `POST /auth/google` — Verify Google ID token (`{ credential }`); sets `token` cookie
+- `POST /auth/google` — Verify Google ID token (`{ credential }`), register or sign in user; sets HTTP-only `token` cookie
 - `GET /me` — Get current authenticated user (`isLoggedIn`)
 - `POST /logout` / `GET /logout` — Clear `token` cookie
-- `POST /forgot-password` — Send password reset OTP
-- `POST /reset-password` — Reset password using OTP (minimum 6 characters)
 
 ### Chatbot (`/bot`)
 - `POST /bot/chatbot` — Accepts `{ message }`, proxies `{ question }` to `CHAT_BOT`, returns `{ reply }` (rate-limited: 60 req/min)

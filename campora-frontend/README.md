@@ -24,7 +24,7 @@ campora-frontend/
 │   │   ├── ProtectedRoute.js    # Role-based route guard
 │   │   └── ScrollToTop.js
 │   ├── contexts/
-│   │   ├── AuthContext.js       # Cookie auth state, login, register, OTP, Google OAuth
+│   │   ├── AuthContext.js       # Cookie auth state, Google OAuth, logout
 │   │   └── CartContext.js       # Per-user localStorage shopping cart
 │   ├── data/
 │   │   └── libraryDepartments.js # Department/semester subject & link catalog
@@ -45,7 +45,6 @@ campora-frontend/
 │   │   ├── AllResellItem.js
 │   │   ├── Cart.js
 │   │   ├── Clubs.js
-│   │   ├── ForgotPassword.js
 │   │   ├── Freelancer.js
 │   │   ├── FreshersGuide.js
 │   │   ├── Home.js
@@ -54,7 +53,6 @@ campora-frontend/
 │   │   ├── Marketplace.js
 │   │   ├── NotFound.js
 │   │   ├── ProductDetail.js
-│   │   ├── Register.js
 │   │   ├── Shop.js
 │   │   └── Surprise.js
 │   ├── App.js                   # Route definitions
@@ -94,7 +92,7 @@ REACT_APP_GOOGLE_CLIENT_ID=your_google_oauth_client_id
 | Route | Access | Page |
 |---|---|---|
 | `/` | Public | `Home` |
-| `/login`, `/register`, `/forgot-password` | Public | Authentication & OTP verification |
+| `/login` | Public | Google OAuth Sign In & Registration |
 | `/clubs`, `/freshersguide`, `/freshers-guide`, `/aboutus`, `/surprise` | Public | Campus info & guides |
 | `/cart` | Public (`checkout` requires login) | `Cart` |
 | `/marketplace/product/:id` | Public | `ProductDetail` |

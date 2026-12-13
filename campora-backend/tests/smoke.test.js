@@ -6,6 +6,7 @@ const backendRoot = path.resolve(__dirname, "..");
 const jwt = require("jsonwebtoken");
 const mongoose = require("mongoose");
 const express = require("express");
+const { OAuth2Client } = require("google-auth-library");
 
 async function runSmokeTests() {
   let mockBotServer;
@@ -42,21 +43,52 @@ async function runSmokeTests() {
     process.env.MONGO_URI = "mongodb://127.0.0.1:27017/campora_ci";
     process.env.ADMIN_EMAIL = "admin@mnit.ac.in";
     process.env.SHOP_OWNER_WHATSAPP = "9876543210";
+    process.env.GOOGLE_CLIENT_ID = "test-google-client-id";
+
+    OAuth2Client.prototype.verifyIdToken = async ({ idToken }) => {
+      if (idToken === "valid-existing-token") {
+        return {
+          getPayload: () => ({
+            sub: "google-sub-1",
+            email: "student@mnit.ac.in",
+            email_verified: true,
+            name: "Student One",
+          }),
+        };
+      }
+      if (idToken === "valid-new-token") {
+        return {
+          getPayload: () => ({
+            sub: "google-sub-new",
+            email: "newstudent@mnit.ac.in",
+            email_verified: true,
+            name: "New Student",
+          }),
+        };
+      }
+      throw new Error("Invalid Google token");
+    };
+
+    const makeSaveable = (u) => ({
+      ...u,
+      save: async function () {
+        return this;
+      },
+    });
 
     const users = {
-      user1: {
+      user1: makeSaveable({
         _id: "user1",
         email: "student@mnit.ac.in",
         name: "Student One",
         department: "CSE",
         year: 2024,
         role: "user",
-        isVerified: true,
-        authenticate: async (pw) => ({ user: pw === "secret123" ? users.user1 : false }),
-      },
-      user2: { _id: "user2", email: "other@mnit.ac.in", name: "Student Two", role: "user", isVerified: true },
-      admin1: { _id: "admin1", email: "admin@mnit.ac.in", name: "Admin User", role: "admin", isVerified: true },
-      shop1: { _id: "shop1", email: "shop@mnit.ac.in", name: "Shop Owner", role: "shopowner", isVerified: true },
+        googleId: null,
+      }),
+      user2: makeSaveable({ _id: "user2", email: "other@mnit.ac.in", name: "Student Two", role: "user", googleId: "g2" }),
+      admin1: makeSaveable({ _id: "admin1", email: "admin@mnit.ac.in", name: "Admin User", role: "admin", googleId: "g3" }),
+      shop1: makeSaveable({ _id: "shop1", email: "shop@mnit.ac.in", name: "Shop Owner", role: "shopowner", googleId: "g4" }),
     };
 
     const resellDoc = {
@@ -77,7 +109,25 @@ async function runSmokeTests() {
 
     require.cache[path.join(backendRoot, "models/User.js")] = {
       exports: {
-        findOne: async (q) => Object.values(users).find((u) => u.email === q.email) || null,
+        findOne: async (q) => {
+          if (q.$or) {
+            return (
+              Object.values(users).find((u) =>
+                q.$or.some(
+                  (cond) =>
+                    (cond.googleId !== undefined && cond.googleId !== null && u.googleId === cond.googleId) ||
+                    (cond.email !== undefined && u.email === cond.email)
+                )
+              ) || null
+            );
+          }
+          return Object.values(users).find((u) => u.email === q.email) || null;
+        },
+        create: async (doc) => {
+          const id = `user_${Object.keys(users).length + 1}`;
+          users[id] = makeSaveable({ _id: id, ...doc });
+          return users[id];
+        },
         findById: async (id) => users[id] || null,
         find: () => ({ select: async () => Object.values(users) }),
         findByIdAndUpdate: async (id, upd) => (users[id] ? { ...users[id], ...upd } : null),
@@ -167,18 +217,32 @@ async function runSmokeTests() {
     assert.strictEqual(botOk.json.reply, "Echoed: Tell me about MNIT");
     assert.strictEqual((await req("POST", "/bot/chatbot", { body: { message: "" } })).status, 400);
 
-    // Auth cookie flow
-    const loginRes = await req("POST", "/login", { body: { email: "student@mnit.ac.in", password: "secret123" } });
+    // Google OAuth registration, login & cookie flow
+    assert.strictEqual((await req("POST", "/auth/google", { body: {} })).status, 400);
+    assert.strictEqual((await req("POST", "/auth/google", { body: { credential: "bad-token" } })).status, 401);
+
+    const loginRes = await req("POST", "/auth/google", { body: { credential: "valid-existing-token" } });
     assert.strictEqual(loginRes.status, 200);
+    assert.strictEqual(users.user1.googleId, "google-sub-1");
     const userCookie = loginRes.headers.get("set-cookie").split(";")[0];
     assert.strictEqual((await req("GET", "/me", { cookie: userCookie })).status, 200);
     assert.ok((await req("POST", "/logout", { cookie: userCookie })).headers.get("set-cookie").includes("SameSite=Lax"));
 
-    // Validation & Role Gating
-    assert.strictEqual(
-      (await req("POST", "/reset-password", { body: { email: "student@mnit.ac.in", otp: "123456", newPassword: "123" } })).status,
-      400
-    );
+    const registerRes = await req("POST", "/auth/google", { body: { credential: "valid-new-token" } });
+    assert.strictEqual(registerRes.status, 200);
+    assert.strictEqual(registerRes.json.user.email, "newstudent@mnit.ac.in");
+    assert.strictEqual(registerRes.json.user.role, "user");
+    const newUserCookie = registerRes.headers.get("set-cookie").split(";")[0];
+    const meNew = await req("GET", "/me", { cookie: newUserCookie });
+    assert.strictEqual(meNew.status, 200);
+    assert.strictEqual(meNew.json.user.email, "newstudent@mnit.ac.in");
+
+    // Legacy email/password & OTP routes are removed
+    for (const legacyPath of ["/login", "/register", "/verify-otp", "/resend-otp", "/forgot-password", "/reset-password"]) {
+      assert.strictEqual((await req("POST", legacyPath, { body: {} })).status, 404);
+    }
+
+    // Role Gating
     assert.strictEqual((await req("GET", "/admin/marketplace/our-products")).status, 401);
     assert.strictEqual((await req("GET", "/admin/marketplace/our-products", { cookie: tokenFor("user1") })).status, 403);
     assert.strictEqual((await req("GET", "/admin/marketplace/our-products", { cookie: tokenFor("admin1") })).status, 200);

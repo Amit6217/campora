@@ -36,32 +36,6 @@ export const AuthProvider = ({ children }) => {
     }
   }, [BASE_URL]);
 
-  const login = async (email, password) => {
-    try {
-      const response = await fetch(`${BASE_URL}/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ email, password }),
-      });
-
-      const data = await response.json();
-      if (response.ok && data.success) {
-        setUser(data.user);
-        return {
-          success: true,
-          message: data.message,
-          role: data.user?.role,
-        };
-      } else {
-        return { success: false, message: data.message || "Login failed." };
-      }
-    } catch (error) {
-      console.error("Login error:", error);
-      return { success: false, message: "Network error. Please try again." };
-    }
-  };
-
   const logout = async () => {
     try {
       await fetch(`${BASE_URL}/logout`, {
@@ -72,84 +46,6 @@ export const AuthProvider = ({ children }) => {
       console.error("Logout error:", error);
     } finally {
       setUser(null);
-    }
-  };
-
-  const register = async (userData) => {
-    try {
-      const response = await fetch(`${BASE_URL}/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include", // optional: include cookies if needed
-        body: JSON.stringify(userData),
-      });
-
-      const data = await response.json();
-      // Check both HTTP status and backend success flag
-      if (response.ok && data.success) {
-        return { success: true, message: data.message };
-      } else {
-        return {
-          success: false,
-          message: data.message || "Registration failed.",
-        };
-      }
-    } catch (error) {
-      console.error("Registration error:", error);
-      return { success: false, message: "Network error. Please try again." };
-    }
-  };
-
-  const verifyOTP = async (email, otp) => {
-    try {
-      const response = await fetch(`${BASE_URL}/verify-otp`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, otp }),
-      });
-
-      const data = await response.json();
-      if (response.ok && data.success) {
-        return { success: true, message: data.message };
-      } else {
-        return {
-          success: false,
-          message: data.message || "OTP verification failed.",
-        };
-      }
-    } catch (error) {
-      console.error("OTP verification error:", error);
-      return { success: false, message: "Network error. Please try again." };
-    }
-  };
-
-  const forgotPassword = async (email) => {
-    try {
-      const response = await fetch(`${BASE_URL}/forgot-password`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-
-      const data = await response.json();
-      return { success: response.ok, message: data.message };
-    } catch (error) {
-      return { success: false, message: "Network error. Please try again." };
-    }
-  };
-
-  const resetPassword = async (email, otp, newPassword) => {
-    try {
-      const response = await fetch(`${BASE_URL}/reset-password`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, otp, newPassword }),
-      });
-
-      const data = await response.json();
-      return { success: response.ok, message: data.message };
-    } catch (error) {
-      return { success: false, message: "Network error. Please try again." };
     }
   };
 
@@ -175,10 +71,10 @@ export const AuthProvider = ({ children }) => {
           role: data.user?.role,
         };
       } else {
-        return { success: false, message: data.message || "Google login failed." };
+        return { success: false, message: data.message || "Google authentication failed." };
       }
     } catch (error) {
-      console.error("Google login error:", error);
+      console.error("Google auth error:", error);
       return { success: false, message: "Network error. Please try again." };
     }
   };
@@ -186,13 +82,8 @@ export const AuthProvider = ({ children }) => {
   const value = {
     user,
     loading,
-    login,
     googleLogin,
     logout,
-    register,
-    verifyOTP,
-    forgotPassword,
-    resetPassword,
     checkAuthStatus,
   };
 

@@ -14,8 +14,6 @@ import ChatbotWithLauncher from "./components/ChatbotWithLauncher";
 // User Pages
 import Home from "./pages/Home";
 import Login from "./pages/Login";
-import Register from "./pages/Register";
-import ForgotPassword from "./pages/ForgotPassword";
 import Library from "./pages/Library";
 import Marketplace from "./pages/Marketplace";
 import Clubs from "./pages/Clubs";
@@ -70,8 +68,6 @@ function AppContent() {
     <Routes>
       {/* ========= Public & User Layout ========= */}
       <Route path="login" element={<Login />} />
-      <Route path="register" element={<Register />} />
-      <Route path="forgot-password" element={<ForgotPassword />} />
 
       <Route path="/" element={<Layout currentUser={user} />}>
         <Route index element={<Home />} />

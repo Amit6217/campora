@@ -1,22 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
-import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { Helmet } from "react-helmet";
 import { GoogleLogin } from "@react-oauth/google";
 
 const Login = () => {
-  const { login, googleLogin, user } = useAuth();
+  const { googleLogin, user } = useAuth();
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
   const [errors, setErrors] = useState([]);
   const [success, setSuccess] = useState("");
-  const [isValidated, setIsValidated] = useState(false);
-  const [, setLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   // Redirect if already logged in
   useEffect(() => {
@@ -29,84 +22,39 @@ const Login = () => {
     }
   }, [user, navigate]);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const validateForm = () => {
-    const newErrors = [];
-
-    // Email validation
-    // const emailPattern = /^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$/;
-    if (!formData.email) {
-      newErrors.push("Email is required");
-    // } else if (!emailPattern.test(formData.email)) {
-    //   newErrors.push("Please enter a valid MNIT email address");
+  const handleGoogleSuccess = async (credentialResponse) => {
+    if (!credentialResponse?.credential) {
+      setErrors(["Google authentication did not return a credential."]);
+      return;
     }
 
-    // Password validation
-    if (!formData.password) {
-      newErrors.push("Password is required");
-    } else if (formData.password.length < 6) {
-      newErrors.push("Password must be at least 6 characters");
-    }
-
-    return newErrors;
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsValidated(true);
-    setSuccess("");
+    setLoading(true);
     setErrors([]);
+    setSuccess("");
 
-    const formErrors = validateForm();
-    setErrors(formErrors);
-
-    if (formErrors.length === 0) {
-      setLoading(true);
-      try {
-        const result = await login(formData.email, formData.password);
-        // console.log("role : ", result.role);
-
-        if (result.success) {
-          setSuccess("Login successful! Redirecting...");
-          setErrors([]);
-
-          // ✅ Role-based redirection
-          if (result.role === "admin") {
-            navigate("/admin/marketplace");
-          } else {
-            navigate("/");
-          }
+    try {
+      const result = await googleLogin(credentialResponse.credential);
+      if (result.success) {
+        setSuccess(result.message || "Authentication successful! Redirecting...");
+        if (result.role === "admin") {
+          navigate("/admin/marketplace");
         } else {
-          // Show specific error for unverified account
-          if (
-            result.message &&
-            result.message.toLowerCase().includes("not verified")
-          ) {
-            setErrors([
-              "Your account is not verified. Please check your email for the OTP or register again after 1hr",
-            ]);
-          } else {
-            setErrors([result.message || "Login failed. Please try again."]);
-          }
+          navigate("/");
         }
-      } catch (err) {
-        setErrors(["Network error. Please try again later."]);
-      } finally {
-        setLoading(false);
+      } else {
+        setErrors([result.message || "Google authentication failed."]);
       }
+    } catch (err) {
+      setErrors(["Google authentication failed. Please try again."]);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className="login-page">
       <Helmet>
-        <title>Login-campora</title>
+        <title>Sign In - Campora</title>
       </Helmet>
       <section
         className="auth-hero py-5"
@@ -125,13 +73,13 @@ const Login = () => {
                   className="display-4 fw-bold mb-3"
                   style={{ textShadow: "2px 2px 4px rgba(0,0,0,0.3)" }}
                 >
-                  Welcome Back!
+                  Welcome to Campora
                 </h1>
                 <p
                   className="lead mb-4"
                   style={{ fontSize: "1.25rem", opacity: 0.95 }}
                 >
-                  Access your MNIT community dashboard
+                  Sign in or create an account to access your MNIT community dashboard
                 </p>
                 <div className="features-list text-start">
                   <div className="feature-item d-flex align-items-center mb-3">
@@ -190,14 +138,16 @@ const Login = () => {
                       }}
                     >
                       <i
-                        className="fas fa-sign-in-alt text-white"
+                        className="fas fa-user-check text-white"
                         style={{ fontSize: "2rem" }}
                       ></i>
                     </div>
                     <h2 className="fw-bold mb-2" style={{ color: "#1a237e" }}>
-                      Sign In
+                      Sign In / Register
                     </h2>
-                    <p className="text-muted">Welcome back to MNIT Community</p>
+                    <p className="text-muted">
+                      Continue with your Google account to sign in or register
+                    </p>
                   </div>
 
                   {errors.length > 0 && (
@@ -212,142 +162,36 @@ const Login = () => {
                     <div className="alert alert-success">{success}</div>
                   )}
 
-                  <form
-                    onSubmit={handleSubmit}
-                    className={`needs-validation ${isValidated ? "was-validated" : ""
-                      }`}
-                    noValidate
-                  >
-                    <div className="mb-3">
-                      <label
-                        htmlFor="email"
-                        className="form-label fw-semibold"
-                        style={{ color: "#1a237e" }}
-                      >
-                        <i className="fas fa-envelope me-2"></i>Your Email
-                      </label>
-                      <input
-                        type="email"
-                        className="form-control form-control-lg rounded-3"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        // pattern="^[a-zA-Z0-9._%+-]+@mnit\.ac\.in$"
-                        placeholder="Enter your email address"
+                  {loading ? (
+                    <div className="text-center py-3">
+                      <div className="spinner-border text-primary" role="status">
+                        <span className="visually-hidden">Signing in...</span>
+                      </div>
+                      <p className="text-muted mt-2 mb-0">Completing sign-in...</p>
+                    </div>
+                  ) : (
+                    <div className="d-flex justify-content-center my-4">
+                      <GoogleLogin
+                        onSuccess={handleGoogleSuccess}
+                        onError={() => {
+                          setErrors(["Google authentication failed. Please try again."]);
+                        }}
+                        theme="outline"
+                        size="large"
+                        width="300"
+                        text="continue_with"
                       />
-                      <div className="invalid-feedback">
-                        Please enter a valid MNIT email address.
-                      </div>
                     </div>
-
-                    <div className="mb-4">
-                      <label
-                        htmlFor="password"
-                        className="form-label fw-semibold"
-                        style={{ color: "#1a237e" }}
-                      >
-                        <i className="fas fa-lock me-2"></i>Password
-                      </label>
-                      <div className="input-group">
-                        <input
-                          type={showPassword ? "text" : "password"}
-                          className="form-control form-control-lg rounded-start-3"
-                          id="password"
-                          name="password"
-                          value={formData.password}
-                          onChange={handleChange}
-                          required
-                          minLength="6"
-                          placeholder="Enter your password"
-                        />
-                        <span
-                          className="input-group-text bg-white rounded-end-3"
-                          style={{ cursor: "pointer" }}
-                          onClick={() => setShowPassword((prev) => !prev)}
-                        >
-                          {showPassword ? <FaEyeSlash /> : <FaEye />}
-                        </span>
-                      </div>
-
-                      <div className="invalid-feedback">
-                        Password must be at least 6 characters.
-                      </div>
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="btn btn-lg w-100 rounded-3 fw-bold"
-                      style={{
-                        background: "linear-gradient(135deg, #1a237e, #ffc107)",
-                        color: "white",
-                        border: "none",
-                        padding: "12px",
-                      }}
-                    >
-                      <i className="fas fa-sign-in-alt me-2"></i>Sign In
-                    </button>
-                  </form>
-
-                  {/* ====== OR Divider ====== */}
-                  <div className="d-flex align-items-center my-4">
-                    <hr className="flex-grow-1" style={{ borderColor: "#dee2e6" }} />
-                    <span className="px-3 text-muted fw-semibold" style={{ fontSize: "0.9rem" }}>OR</span>
-                    <hr className="flex-grow-1" style={{ borderColor: "#dee2e6" }} />
-                  </div>
-
-                  {/* ====== Google Sign-In Button ====== */}
-                  <div className="d-flex justify-content-center">
-                    <GoogleLogin
-                      onSuccess={async (credentialResponse) => {
-                        try {
-                          const result = await googleLogin(credentialResponse.credential);
-                          if (result.success) {
-                            setSuccess("Google login successful! Redirecting...");
-                            setErrors([]);
-                            if (result.role === "admin") {
-                              navigate("/admin/marketplace");
-                            } else {
-                              navigate("/");
-                            }
-                          } else {
-                            setErrors([result.message || "Google login failed."]);
-                          }
-                        } catch (err) {
-                          setErrors(["Google login failed. Please try again."]);
-                        }
-                      }}
-                      onError={() => {
-                        setErrors(["Google login failed. Please try again."]);
-                      }}
-                      theme="outline"
-                      size="large"
-                      width="100%"
-                      text="signin_with"
-                    />
-                  </div>
-
-                  <div className="text-center mt-3">
-                    <Link
-                      to="/forgot-password"
-                      style={{ color: "#1a237e", textDecoration: "underline" }}
-                    >
-                      Forgot Password?
-                    </Link>
-                  </div>
+                  )}
 
                   <div className="text-center mt-4">
-                    <p className="mb-0" style={{ color: "#6c757d" }}>
-                      Don't have an account?{" "}
-                      <a
-                        href="/register"
-                        className="fw-semibold"
-                        style={{ color: "#1a237e", textDecoration: "none" }}
-                      >
-                        Create Account
-                      </a>
-                    </p>
+                    <Link
+                      to="/"
+                      className="fw-semibold"
+                      style={{ color: "#1a237e", textDecoration: "none" }}
+                    >
+                      <i className="fas fa-arrow-left me-2"></i>Back to Home
+                    </Link>
                   </div>
                 </div>
               </div>
