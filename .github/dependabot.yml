@@ -11,6 +11,11 @@ updates:
         versions: [">= 2.0.0"]
     groups:
       backend-dependencies:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      backend-security-updates:
+        applies-to: security-updates
         patterns:
           - "*"
 
@@ -21,6 +26,11 @@ updates:
     open-pull-requests-limit: 5
     groups:
       frontend-dependencies:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      frontend-security-updates:
+        applies-to: security-updates
         patterns:
           - "*"
 
@@ -31,6 +41,11 @@ updates:
     open-pull-requests-limit: 5
     groups:
       chatbot-dependencies:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      chatbot-security-updates:
+        applies-to: security-updates
         patterns:
           - "*"
 
@@ -41,5 +56,10 @@ updates:
     open-pull-requests-limit: 3
     groups:
       github-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      github-actions-security:
+        applies-to: security-updates
         patterns:
           - "*"
