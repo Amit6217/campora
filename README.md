@@ -26,7 +26,7 @@ Campora is an open-source, full-stack campus platform built for **MNIT Jaipur** 
                ▼
 ┌─────────────────────────────┐
 │       campora-backend       │  Node.js / Express REST API (http://localhost:5000)
-│  Auth · Shop · Market · Bot │  MongoDB Atlas · Cloudinary · SendGrid / SMTP
+│  Auth · Shop · Market · Bot │  MongoDB Atlas · Cloudinary · Google OAuth
 └──────────────┬──────────────┘
                │ POST /query { question } -> { answer }
                ▼
@@ -65,8 +65,7 @@ See each service's dedicated README for detailed APIs, routes, and architecture:
 - **MongoDB** URI (MongoDB Atlas or local MongoDB)
 - **Google Gemini API Key** from [Google AI Studio](https://aistudio.google.com/apikey) (`GEMINI_API_KEY`)
 - **Cloudinary** account (for marketplace & shop image uploads)
-- **Google OAuth Client ID** (for Google Sign-In)
-- **Email Provider** (optional for local UI testing): `SENDGRID_API_KEY` or Gmail SMTP (`EMAIL_USER` / `EMAIL_PASS`)
+- **Google OAuth Client ID** (for Google Sign-In & Registration)
 
 ---
 
@@ -149,7 +148,7 @@ Invoke-RestMethod -Uri http://localhost:5000/bot/chatbot -Method POST -ContentTy
 
 Then verify in the browser:
 1. Click **Ask Genie** and send `"hi"` and a campus question.
-2. Test **Sign In / Register / Google OAuth** and confirm refresh keeps you logged in (`GET /me`).
+2. Test **Sign In / Register with Google OAuth** and confirm refresh keeps you logged in (`GET /me`).
 3. Browse **Uphaar Shop** (`/shop`), add to **Cart** (`/cart`), and submit checkout to verify WhatsApp link generation.
 4. Browse **Marketplace** (`/marketplace`) and list/view a Book or Resell item.
 5. Visit **Campus Freelance** (`/freelancer`) and test application submission.

@@ -140,11 +140,15 @@ const Layout = ({
                         {currentUser.email}
                       </span>
                     </li>
-                    <li>
-                      <span className="dropdown-item-text small">
-                        {currentUser.department} - {currentUser.year}
-                      </span>
-                    </li>
+                    {(currentUser.department || currentUser.year) && (
+                      <li>
+                        <span className="dropdown-item-text small">
+                          {[currentUser.department, currentUser.year]
+                            .filter(Boolean)
+                            .join(" - ")}
+                        </span>
+                      </li>
+                    )}
                     <li>
                       <hr className="dropdown-divider" />
                     </li>
@@ -156,18 +160,11 @@ const Layout = ({
                   </ul>
                 </li>
               ) : (
-                <>
-                  <li className="nav-item">
-                    <Link className="nav-link" to="/register" onClick={handleNavLinkClick}>
-                      Register
-                    </Link>
-                  </li>
-                  <li className="nav-item">
-                    <Link className="nav-link" to="/login" onClick={handleNavLinkClick}>
-                      Login
-                    </Link>
-                  </li>
-                </>
+                <li className="nav-item">
+                  <Link className="nav-link" to="/login" onClick={handleNavLinkClick}>
+                    Login
+                  </Link>
+                </li>
               )}
             </ul>
           </div>

@@ -38,19 +38,8 @@ Explore these popular spots near MNIT Jaipur:
 - It is 80 km from MNIT.
 
 Q: # Campora Account Management
-## Registration
-To join the MNIT Community on Campora, you will need to provide the following details:
-* First Name
-* Last Name
-* MNIT Email (your.email@mnit.ac.in format)
-* Password (create)
-* Confirm Password
-* Branch (select)
-* Year (select)
-* Phone Number
-If you already have an account, you can sign in.
-## Sign In
-Welcome back to the MNIT Community. To sign in, enter your MNIT Email (your.email@mnit.ac.in format) and your password. Options are available for "Forgot Password?" and "Create Account" if you don't have one.
+## Registration & Sign In
+To join or sign in to the MNIT Community on Campora, go to the Login page (`/login`) and click **Continue with Google** using your Google account. New accounts are registered automatically on first Google sign-in.
 
 - # Campora Library Portal
 Welcome Future Leaders of MNIT Jaipur!

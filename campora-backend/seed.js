@@ -22,20 +22,17 @@ if (process.env.NODE_ENV === "production") {
 const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/campora_dev";
 const shouldReset = process.argv.includes("--reset");
 
-async function ensureUser({ email, name, department, year, phone, role, password }) {
+async function ensureUser({ email, name, department, year, phone, role }) {
   const existing = await User.findOne({ email });
   if (existing) return existing;
-  const user = new User({
+  return User.create({
     email,
     name,
     department,
     year,
     phone,
     role,
-    isVerified: true,
   });
-  await User.register(user, password);
-  return user;
 }
 
 async function seed() {
@@ -60,7 +57,6 @@ async function seed() {
     year: 2024,
     phone: "9876543210",
     role: "user",
-    password: "password123",
   });
 
   await ensureUser({
@@ -70,7 +66,6 @@ async function seed() {
     year: 2023,
     phone: "9876543211",
     role: "shopowner",
-    password: "password123",
   });
 
   const admin = await ensureUser({
@@ -80,7 +75,6 @@ async function seed() {
     year: 2023,
     phone: "9876543212",
     role: "admin",
-    password: "password123",
   });
 
   const placeholderImg = "https://via.placeholder.com/600x400?text=Campora+Sample";
@@ -161,7 +155,7 @@ async function seed() {
     });
   }
 
-  console.log("✅ Seed completed. Demo accounts (password: password123):");
+  console.log("✅ Seed completed. Seeded accounts (sign in via Google OAuth):");
   console.log("   - student@mnit.ac.in (role: user)");
   console.log("   - shopowner@mnit.ac.in (role: shopowner)");
   console.log("   - admin@mnit.ac.in (role: admin)");

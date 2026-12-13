@@ -93,14 +93,13 @@ const AllUsers = () => {
               <th>Department</th>
               <th>Phone No.</th>
               <th>Role</th>
-              <th>Verified</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
             {users.length === 0 ? (
               <tr>
-                <td colSpan="8" className="text-center">
+                <td colSpan="7" className="text-center">
                   No users found.
                 </td>
               </tr>
@@ -192,27 +191,6 @@ const AllUsers = () => {
                         </select>
                       ) : (
                         user.role
-                      )}
-                    </td>
-                    <td>
-                      {isEditing ? (
-                        <select
-                          className="form-select"
-                          value={editedUser.isVerified}
-                          onChange={(e) =>
-                            setEditedUser({
-                              ...editedUser,
-                              isVerified: e.target.value === "true",
-                            })
-                          }
-                        >
-                          <option value="true">Yes</option>
-                          <option value="false">No</option>
-                        </select>
-                      ) : user.isVerified ? (
-                        <span className="badge bg-success">Yes</span>
-                      ) : (
-                        <span className="badge bg-danger">No</span>
                       )}
                     </td>
                     <td>

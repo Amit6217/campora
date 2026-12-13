@@ -89,7 +89,7 @@ const botLimiter = rateLimit({
   message: { reply: "Too many messages sent. Please wait a minute and try again." },
 });
 
-app.use(["/login", "/register", "/verify-otp", "/resend-otp", "/forgot-password", "/reset-password"], authLimiter);
+app.use(["/auth/google"], authLimiter);
 
 // ====== Routes Mounting ======
 app.use("/", authRoutes);

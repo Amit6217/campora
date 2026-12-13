@@ -22,4 +22,4 @@ You can expect an acknowledgment within 48 hours and updates as we investigate a
 
 - All secrets must be loaded from `.env` files (excluded via `.gitignore`) and never committed to source control.
 - Sensitive endpoints (`auth`, `admin`, `marketplace`, `shop`) enforce JWT HTTP-only cookie authentication, role/ownership middleware, `helmet`, and rate limiting.
-- Production deployments should rotate all secrets (`MONGO_URI`, `JWT_SECRET`, `CLOUDINARY_*`, `GEMINI_API_KEY`, `GOOGLE_CLIENT_ID`, SMTP/SendGrid keys) and enable HTTPS (`NODE_ENV=production`).
+- Production deployments should rotate all secrets (`MONGO_URI`, `JWT_SECRET`, `CLOUDINARY_*`, `GEMINI_API_KEY`, `GOOGLE_CLIENT_ID`) and enable HTTPS (`NODE_ENV=production`).

@@ -125,11 +125,13 @@ const Navbar = ({
                         {user.email}
                       </span>
                     </li>
-                    <li>
-                      <span className="dropdown-item-text small">
-                        {user.department} - {user.year}
-                      </span>
-                    </li>
+                    {(user.department || user.year) && (
+                      <li>
+                        <span className="dropdown-item-text small">
+                          {[user.department, user.year].filter(Boolean).join(" - ")}
+                        </span>
+                      </li>
+                    )}
                     <li>
                       <hr className="dropdown-divider" />
                     </li>

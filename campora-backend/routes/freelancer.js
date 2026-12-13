@@ -3,12 +3,6 @@ const router = express.Router();
 const multer = require("multer");
 const Freelancer = require("../models/Freelancer");
 const isAdmin = require("../middleware/isAdmin");
-const {
-  sendThanksEmail,
-  sendNewFreelancerEmail,
-  sendApprovalEmail,
-  sendRejectionEmail,
-} = require("../utils/freelancerMail");
 const isLoggedIn = require("../middleware/isLoggedIn");
 
 // ============ Multer Setup ============
@@ -41,17 +35,6 @@ router.get("/approved", async (req, res) => {
   }
 });
 
-async function trySendEmail(fn, ...args) {
-  try {
-    const result = await fn(...args);
-    if (result && result.success === false) {
-      console.warn("⚠️ Email warning:", result.error);
-    }
-  } catch (mailErr) {
-    console.warn("⚠️ Email error (non-fatal):", mailErr.message || mailErr);
-  }
-}
-
 // ============ POST: Apply as freelancer ============
 router.post("/apply", upload.single("avatar"), async (req, res) => {
   try {
@@ -65,7 +48,7 @@ router.post("/apply", upload.single("avatar"), async (req, res) => {
       return res.status(400).json({ success: false, message: "You have already applied." });
     }
 
-    const newFreelancer = await Freelancer.create({
+    await Freelancer.create({
       name,
       tagline,
       experience,
@@ -76,9 +59,6 @@ router.post("/apply", upload.single("avatar"), async (req, res) => {
       avatar: req.file ? req.file.buffer.toString("base64") : undefined,
       status: "pending",
     });
-
-    await trySendEmail(sendThanksEmail, email, name);
-    await trySendEmail(sendNewFreelancerEmail, newFreelancer);
 
     res.status(201).json({
       success: true,
@@ -123,7 +103,6 @@ router.put("/approve/:id",isLoggedIn, isAdmin, async (req, res) => {
       return res.status(404).json({ success: false, message: "Freelancer not found" });
     }
 
-    await trySendEmail(sendApprovalEmail, freelancer.email, freelancer.name);
     res.json({ success: true, message: "Freelancer approved", freelancer });
   } catch (err) {
     res.status(500).json({ success: false, message: "Approval failed" });
@@ -143,7 +122,6 @@ router.put("/reject/:id",isLoggedIn, isAdmin, async (req, res) => {
       return res.status(404).json({ success: false, message: "Freelancer not found" });
     }
 
-    await trySendEmail(sendRejectionEmail, freelancer.email, freelancer.name);
     res.json({ success: true, message: "Freelancer rejected", freelancer });
   } catch (err) {
     res.status(500).json({ success: false, message: "Rejection failed" });
